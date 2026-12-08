@@ -1,0 +1,6 @@
+[
+  { "id": "missing-canonical-entry", "mutation": "remove_entry", "key": "Fu", "expected_reason": "exactly the 35 canonical keys" },
+  { "id": "display-text-is-not-pronunciation", "mutation": "use_display_text", "key": "Do", "expected_reason": "display text is not a pronunciation" },
+  { "id": "missing-provenance", "mutation": "clear_provenance", "expected_reason": "provenance must be nonempty" },
+  { "id": "unknown-canonical-entry", "mutation": "add_unknown_entry", "expected_reason": "exactly the 35 canonical keys" }
+]

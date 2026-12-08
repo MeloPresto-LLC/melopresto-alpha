@@ -1,0 +1,1207 @@
+{
+  "source": [
+    {
+      "name": "Do",
+      "path": "sources/note060-do.wav",
+      "sha256": "191c3ee5e68d80f7d569ce9a1a5f8aa234ae499e007d00b47eb82de1041a4f81",
+      "start": 0.045,
+      "end": 0.56
+    },
+    {
+      "name": "Re",
+      "path": "sources/note062-re.wav",
+      "sha256": "536eb46a7ab51d80a69aa6a41ab6127c4a995764dc540148ef48f572550de74b",
+      "start": 0.145,
+      "end": 0.63
+    },
+    {
+      "name": "Mi",
+      "path": "sources/note064-mi.wav",
+      "sha256": "7d7fd4be926b6d5e2c931fc8ea906e254cc6be771126d5958ce9b32df3cedaf5",
+      "start": 0.14,
+      "end": 0.71
+    },
+    {
+      "name": "Fa",
+      "path": "sources/note065-fa.wav",
+      "sha256": "f47236a2fd8b2e6995bd9fc35a1fa8080db881a882a3bb1538ba8a4f1def1837",
+      "start": 0.263,
+      "end": 0.81
+    },
+    {
+      "name": "So",
+      "path": "sources/note067-so.wav",
+      "sha256": "6615b4e91e57258c440778b2a4d71f4d9bd07733a4b309ce22684068963933d7",
+      "start": 0.325,
+      "end": 0.89
+    },
+    {
+      "name": "La",
+      "path": "sources/note069-la.wav",
+      "sha256": "6cd597b81da57b540e734196bd6ebbf0e5055931ec5d2694bb407fc66d0a3735",
+      "start": 0.18,
+      "end": 0.79
+    },
+    {
+      "name": "Ti",
+      "path": "sources/note071-ti.wav",
+      "sha256": "5b42787a02a61feae5d92e0741b93c6ec5fb72b031334b189274c1bcd9b901a2",
+      "start": 0.1,
+      "end": 0.74
+    },
+    {
+      "name": "DoHigh",
+      "path": "sources/note072-do.wav",
+      "sha256": "71ab3dc04bc416d5cdd9aaa508e1c415fd1f3ae84f9062de29d77c7edda85c41",
+      "start": 0.062,
+      "end": 0.68
+    }
+  ],
+  "classes": {
+    "-17": "Fu",
+    "-16": "Du",
+    "-15": "Su",
+    "-14": "Ru",
+    "-13": "Lu",
+    "-12": "Mu",
+    "-11": "Tu",
+    "-10": "Fe",
+    "-9": "De",
+    "-8": "Se",
+    "-7": "Ra",
+    "-6": "Le",
+    "-5": "Me",
+    "-4": "Te",
+    "-3": "Fa",
+    "-2": "Do",
+    "-1": "So",
+    "0": "Re",
+    "1": "La",
+    "2": "Mi",
+    "3": "Ti",
+    "4": "Fi",
+    "5": "Di",
+    "6": "Si",
+    "7": "Ri",
+    "8": "Li",
+    "9": "My",
+    "10": "Ty",
+    "11": "Fy",
+    "12": "Dy",
+    "13": "Sy",
+    "14": "Ry",
+    "15": "Ly",
+    "16": "Mw",
+    "17": "Tw"
+  },
+  "mapping": [
+    [
+      3,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      4
+    ]
+  ],
+  "preparation": "Praat pitch-synchronous overlap-add; target pitch constant; natural source envelope retained with one scalar",
+  "parselmouth_version": "0.4.7",
+  "duration": 1.4,
+  "bank_sha256": "0aa823dc8d6f8aaee959da50fe08c7f9cfd4d38e66c26840203f6e93ea8d5875",
+  "measurements": [
+    {
+      "key": 60,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.9664567427725319
+    },
+    {
+      "key": 60,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9584035893766053
+    },
+    {
+      "key": 60,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9868377571147122
+    },
+    {
+      "key": 60,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9794103010205374
+    },
+    {
+      "key": 60,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9972613786952235
+    },
+    {
+      "key": 60,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.976276365170896
+    },
+    {
+      "key": 60,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9849889327461268
+    },
+    {
+      "key": 60,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9969658598914808
+    },
+    {
+      "key": 61,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.9684968414086099
+    },
+    {
+      "key": 61,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.959609062172304
+    },
+    {
+      "key": 61,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9880723735188816
+    },
+    {
+      "key": 61,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9796406369054717
+    },
+    {
+      "key": 61,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9970120625943621
+    },
+    {
+      "key": 61,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9767797168670891
+    },
+    {
+      "key": 61,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.985493502056377
+    },
+    {
+      "key": 61,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9970306309128261
+    },
+    {
+      "key": 62,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.9739281978147056
+    },
+    {
+      "key": 62,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9561989250527282
+    },
+    {
+      "key": 62,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9878664225215877
+    },
+    {
+      "key": 62,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9810800407926573
+    },
+    {
+      "key": 62,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9969501030762794
+    },
+    {
+      "key": 62,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9770216956911604
+    },
+    {
+      "key": 62,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9858062104401087
+    },
+    {
+      "key": 62,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9970350599249284
+    },
+    {
+      "key": 63,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.9787362155584949
+    },
+    {
+      "key": 63,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.960303154666421
+    },
+    {
+      "key": 63,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9878922910223341
+    },
+    {
+      "key": 63,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9829203976552732
+    },
+    {
+      "key": 63,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9967872532294355
+    },
+    {
+      "key": 63,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9766502816193026
+    },
+    {
+      "key": 63,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9851623613889006
+    },
+    {
+      "key": 63,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.996934055165933
+    },
+    {
+      "key": 64,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.9834647520600964
+    },
+    {
+      "key": 64,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9611330977309707
+    },
+    {
+      "key": 64,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9897005771861223
+    },
+    {
+      "key": 64,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9805755211831018
+    },
+    {
+      "key": 64,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9972760012380197
+    },
+    {
+      "key": 64,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9784325811564222
+    },
+    {
+      "key": 64,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9847123458051128
+    },
+    {
+      "key": 64,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9969332442770421
+    },
+    {
+      "key": 65,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.988185423459416
+    },
+    {
+      "key": 65,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9658959267536888
+    },
+    {
+      "key": 65,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9896975644502184
+    },
+    {
+      "key": 65,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9835414294708318
+    },
+    {
+      "key": 65,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9973049644050344
+    },
+    {
+      "key": 65,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9783605828256047
+    },
+    {
+      "key": 65,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9858299455769534
+    },
+    {
+      "key": 65,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.996888845439959
+    },
+    {
+      "key": 66,
+      "nucleus": 0,
+      "donor": "Do",
+      "loop_correlation": 0.991139507894201
+    },
+    {
+      "key": 66,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.966478546944287
+    },
+    {
+      "key": 66,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9892776222617471
+    },
+    {
+      "key": 66,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9809134875386049
+    },
+    {
+      "key": 66,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9971720652589192
+    },
+    {
+      "key": 66,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9774815659738183
+    },
+    {
+      "key": 66,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9847476168429137
+    },
+    {
+      "key": 66,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.997030744636325
+    },
+    {
+      "key": 67,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9966163684267487
+    },
+    {
+      "key": 67,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9699402862300566
+    },
+    {
+      "key": 67,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9886963242010783
+    },
+    {
+      "key": 67,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9821626236684355
+    },
+    {
+      "key": 67,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9971421748513973
+    },
+    {
+      "key": 67,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9776692714474455
+    },
+    {
+      "key": 67,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.985763133494017
+    },
+    {
+      "key": 67,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9971647349275006
+    },
+    {
+      "key": 68,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9972036257532969
+    },
+    {
+      "key": 68,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9727017344600473
+    },
+    {
+      "key": 68,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9898265487386856
+    },
+    {
+      "key": 68,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9793272183390819
+    },
+    {
+      "key": 68,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.997373932325837
+    },
+    {
+      "key": 68,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.978565238725014
+    },
+    {
+      "key": 68,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9878502661670105
+    },
+    {
+      "key": 68,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.997022379026017
+    },
+    {
+      "key": 69,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9968366043173735
+    },
+    {
+      "key": 69,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9687320171048492
+    },
+    {
+      "key": 69,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.987241466758842
+    },
+    {
+      "key": 69,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9772356423757161
+    },
+    {
+      "key": 69,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9971524277732601
+    },
+    {
+      "key": 69,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9777841966980607
+    },
+    {
+      "key": 69,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9852728037479707
+    },
+    {
+      "key": 69,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.996783595122763
+    },
+    {
+      "key": 70,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9969480248724759
+    },
+    {
+      "key": 70,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9703361154042293
+    },
+    {
+      "key": 70,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9885769080822182
+    },
+    {
+      "key": 70,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9785166555584968
+    },
+    {
+      "key": 70,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.997548830028315
+    },
+    {
+      "key": 70,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9786836807072563
+    },
+    {
+      "key": 70,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9876293073277006
+    },
+    {
+      "key": 70,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.997348646159598
+    },
+    {
+      "key": 71,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9968761365693521
+    },
+    {
+      "key": 71,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9711262581168925
+    },
+    {
+      "key": 71,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9875109493381043
+    },
+    {
+      "key": 71,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9764295455727549
+    },
+    {
+      "key": 71,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9978017087993497
+    },
+    {
+      "key": 71,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9772622655321661
+    },
+    {
+      "key": 71,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9861441302553872
+    },
+    {
+      "key": 71,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9974795309582158
+    },
+    {
+      "key": 72,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9967552065732324
+    },
+    {
+      "key": 72,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.967055456346446
+    },
+    {
+      "key": 72,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9875933260719083
+    },
+    {
+      "key": 72,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9733870313844157
+    },
+    {
+      "key": 72,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9979286405381856
+    },
+    {
+      "key": 72,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9773610281912803
+    },
+    {
+      "key": 72,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9866071334328465
+    },
+    {
+      "key": 72,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9976283440412181
+    },
+    {
+      "key": 73,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9968718126091244
+    },
+    {
+      "key": 73,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9635146365350391
+    },
+    {
+      "key": 73,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9877802675358893
+    },
+    {
+      "key": 73,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9730267453290911
+    },
+    {
+      "key": 73,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9979024162775151
+    },
+    {
+      "key": 73,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9778787143301594
+    },
+    {
+      "key": 73,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9842367700840452
+    },
+    {
+      "key": 73,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9973702910014597
+    },
+    {
+      "key": 74,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9966691223092875
+    },
+    {
+      "key": 74,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9636784126104802
+    },
+    {
+      "key": 74,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.989186585099636
+    },
+    {
+      "key": 74,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9731931577712059
+    },
+    {
+      "key": 74,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9979362117221191
+    },
+    {
+      "key": 74,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9792480679547433
+    },
+    {
+      "key": 74,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.986884735089198
+    },
+    {
+      "key": 74,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9972871630202792
+    },
+    {
+      "key": 75,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9969532045240924
+    },
+    {
+      "key": 75,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9629700141653867
+    },
+    {
+      "key": 75,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9890556714268767
+    },
+    {
+      "key": 75,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9707340655634826
+    },
+    {
+      "key": 75,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9980516683178455
+    },
+    {
+      "key": 75,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9797325919194606
+    },
+    {
+      "key": 75,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9853935978052593
+    },
+    {
+      "key": 75,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.997182601433084
+    },
+    {
+      "key": 76,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9971313305437776
+    },
+    {
+      "key": 76,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9590247262858135
+    },
+    {
+      "key": 76,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9909320695310985
+    },
+    {
+      "key": 76,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9693593616234364
+    },
+    {
+      "key": 76,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9982104749497925
+    },
+    {
+      "key": 76,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9819471123922462
+    },
+    {
+      "key": 76,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.987722324855036
+    },
+    {
+      "key": 76,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9970700753256101
+    },
+    {
+      "key": 77,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9971986138872863
+    },
+    {
+      "key": 77,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9562030663284689
+    },
+    {
+      "key": 77,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9921809471931593
+    },
+    {
+      "key": 77,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9725358763651714
+    },
+    {
+      "key": 77,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9982701826853881
+    },
+    {
+      "key": 77,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9824682952172418
+    },
+    {
+      "key": 77,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9892937947912137
+    },
+    {
+      "key": 77,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9969935443794545
+    },
+    {
+      "key": 78,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9974374645007845
+    },
+    {
+      "key": 78,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9595609695445801
+    },
+    {
+      "key": 78,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9919575461249343
+    },
+    {
+      "key": 78,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9756811427180957
+    },
+    {
+      "key": 78,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9982288717894072
+    },
+    {
+      "key": 78,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9827995193973729
+    },
+    {
+      "key": 78,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9873226497169018
+    },
+    {
+      "key": 78,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9968948137899721
+    },
+    {
+      "key": 79,
+      "nucleus": 0,
+      "donor": "DoHigh",
+      "loop_correlation": 0.9975732265790952
+    },
+    {
+      "key": 79,
+      "nucleus": 1,
+      "donor": "Re",
+      "loop_correlation": 0.9613873350044608
+    },
+    {
+      "key": 79,
+      "nucleus": 2,
+      "donor": "Fa",
+      "loop_correlation": 0.9924261469563805
+    },
+    {
+      "key": 79,
+      "nucleus": 3,
+      "donor": "Mi",
+      "loop_correlation": 0.9763836420391836
+    },
+    {
+      "key": 79,
+      "nucleus": 4,
+      "donor": "U",
+      "loop_correlation": 0.9984942438568336
+    },
+    {
+      "key": 79,
+      "nucleus": 5,
+      "donor": "So",
+      "loop_correlation": 0.9829437378764672
+    },
+    {
+      "key": 79,
+      "nucleus": 6,
+      "donor": "La",
+      "loop_correlation": 0.9895357893072488
+    },
+    {
+      "key": 79,
+      "nucleus": 7,
+      "donor": "Ti",
+      "loop_correlation": 0.9966656746719134
+    }
+  ],
+  "consonants": "byte-identical old units",
+  "experimental_u": "Slowed human o with pitch restored; not a newly recorded oo."
+}

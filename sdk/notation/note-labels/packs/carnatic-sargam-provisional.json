@@ -1,0 +1,63 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "carnatic-sargam-provisional",
+  "display_name": "Carnatic sargam provisional",
+  "tradition": "Carnatic sargam MeloPresto extension",
+  "description": "Provisional MeloPresto extension borrowing Carnatic root names and alteration direction markers.",
+  "language": "sa",
+  "script": "Latn",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "Ma↓↓",
+    "Du": "Sa↓↓",
+    "Su": "Pa↓↓",
+    "Ru": "Ri↓↓",
+    "Lu": "Dha↓↓",
+    "Mu": "Ga↓↓",
+    "Tu": "Ni↓↓",
+    "Fe": "Ma↓",
+    "De": "Sa↓",
+    "Se": "Pa↓",
+    "Ra": "Ri↓",
+    "Le": "Dha↓",
+    "Me": "Ga↓",
+    "Te": "Ni↓",
+    "Fa": "Ma",
+    "Do": "Sa",
+    "So": "Pa",
+    "Re": "Ri",
+    "La": "Dha",
+    "Mi": "Ga",
+    "Ti": "Ni",
+    "Fi": "Ma↑",
+    "Di": "Sa↑",
+    "Si": "Pa↑",
+    "Ri": "Ri↑",
+    "Li": "Dha↑",
+    "My": "Ga↑",
+    "Ty": "Ni↑",
+    "Fy": "Ma↑↑",
+    "Dy": "Sa↑↑",
+    "Sy": "Pa↑↑",
+    "Ry": "Ri↑↑",
+    "Ly": "Dha↑↑",
+    "Mw": "Ga↑↑",
+    "Tw": "Ni↑↑"
+  },
+  "source_notes": [
+    "Derived from Results_NoteNameResearch.md section 3.2.",
+    "The report calls this a substantial constructed adaptation, so it is provisional.",
+    "Research table used the old m5=+10 Di canonical reference; this pack keys that note class as Ty."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "review_status": "provisional",
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 3.2"
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "canonical_serialization": {
+    "byte_order": "network",
+    "bytes_hex": "6d656c6f2e6b65726e656c2e74756e696e672d70726f66696c652e7631000000000100000000ffffffc00000003fffffffef00000011000000000000000040725aa2e3af0b213ff00000000000003fe2b803473f7ad1",
+    "digest": "SHA-256",
+    "digest_hex": "2370b92a9ae0096007d7f23939e6c87101d548609a90e324365044de293aabf3"
+  },
+  "contract": "melo.vst3.dynamic-tonality-profile",
+  "parameters": [
+    {
+      "flags": 0,
+      "param_id": 1246757120,
+      "stable_id": "melo.profile.capability",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757121,
+      "stable_id": "melo.profile.slot",
+      "step_count": 1
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757122,
+      "stable_id": "melo.profile.generation",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757123,
+      "stable_id": "melo.profile.schemaVersion",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757124,
+      "stable_id": "melo.profile.flags",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757125,
+      "stable_id": "melo.profile.nPerMin",
+      "step_count": 127
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757126,
+      "stable_id": "melo.profile.nPerMax",
+      "step_count": 127
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757127,
+      "stable_id": "melo.profile.nGenMin",
+      "step_count": 34
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757128,
+      "stable_id": "melo.profile.nGenMax",
+      "step_count": 34
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757129,
+      "stable_id": "melo.profile.originNPer",
+      "step_count": 127
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757130,
+      "stable_id": "melo.profile.originNGen",
+      "step_count": 34
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757131,
+      "stable_id": "melo.profile.originFrequencyHi",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757132,
+      "stable_id": "melo.profile.originFrequencyLo",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757133,
+      "stable_id": "melo.profile.periodLog2Hi",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757134,
+      "stable_id": "melo.profile.periodLog2Lo",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757135,
+      "stable_id": "melo.profile.generatorLog2Hi",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757136,
+      "stable_id": "melo.profile.generatorLog2Lo",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757137,
+      "stable_id": "melo.profile.digestWord0",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757138,
+      "stable_id": "melo.profile.digestWord1",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757139,
+      "stable_id": "melo.profile.digestWord2",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757140,
+      "stable_id": "melo.profile.digestWord3",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757141,
+      "stable_id": "melo.profile.digestWord4",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757142,
+      "stable_id": "melo.profile.digestWord5",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757143,
+      "stable_id": "melo.profile.digestWord6",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757144,
+      "stable_id": "melo.profile.digestWord7",
+      "step_count": 0
+    },
+    {
+      "flags": 0,
+      "param_id": 1246757145,
+      "stable_id": "melo.profile.commit",
+      "step_count": 0
+    }
+  ],
+  "reserved_param_id_end": 1246757247,
+  "reserved_param_id_start": 1246757120,
+  "schema": "melo.vst3.dynamic-tonality-profile.conformance.v1",
+  "valid_transaction": [
+    {
+      "normalized": 0.000015258789066052714,
+      "param_id": 1246757120,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 1.0,
+      "param_id": 1246757121,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 1.6298145059565582e-9,
+      "param_id": 1246757122,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 2.3283064370807974e-10,
+      "param_id": 1246757123,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.0,
+      "param_id": 1246757124,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.0,
+      "param_id": 1246757125,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 1.0,
+      "param_id": 1246757126,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.0,
+      "param_id": 1246757127,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 1.0,
+      "param_id": 1246757128,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.5039370078740157,
+      "param_id": 1246757129,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.5,
+      "param_id": 1246757130,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.251744904148333,
+      "param_id": 1246757131,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.8893897016275184,
+      "param_id": 1246757132,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.24975585943315082,
+      "param_id": 1246757133,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.0,
+      "param_id": 1246757134,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.24955320433935924,
+      "param_id": 1246757135,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.2783123742040043,
+      "param_id": 1246757136,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.13843877104540328,
+      "param_id": 1246757137,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.6049810276844029,
+      "param_id": 1246757138,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.03063882725095349,
+      "param_id": 1246757139,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.2261777187758539,
+      "param_id": 1246757140,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.007160685958145346,
+      "param_id": 1246757141,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.6037733044018441,
+      "param_id": 1246757142,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.2121623079786455,
+      "param_id": 1246757143,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.16105150877522573,
+      "param_id": 1246757144,
+      "sample_offset": 64
+    },
+    {
+      "normalized": 0.5000000008731149,
+      "param_id": 1246757145,
+      "sample_offset": 64
+    }
+  ],
+  "vectors": [
+    {
+      "host_expectation": "unsupported",
+      "id": "absent-capability",
+      "plugin_expectation": "silent"
+    },
+    {
+      "host_expectation": "supported",
+      "id": "supported-v1-0",
+      "plugin_expectation": "commit"
+    },
+    {
+      "host_expectation": "unsupported",
+      "id": "unsupported-major",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "unsupported",
+      "id": "unknown-required-flag",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "unsupported",
+      "id": "duplicate-param-id",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "unsupported",
+      "id": "colliding-param-id",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-commit",
+      "id": "missing-field",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "malformed-normalized-integer",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "nonfinite-binary64",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "invalid-bounds",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "origin-outside-bounds",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "digest-mismatch",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "advance-generation",
+      "id": "stale-generation",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "advance-generation",
+      "id": "repeated-generation",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "send",
+      "id": "wrapped-generation",
+      "plugin_expectation": "commit"
+    },
+    {
+      "host_expectation": "send",
+      "id": "skipped-generation",
+      "plugin_expectation": "commit"
+    },
+    {
+      "host_expectation": "use-noncurrent-slot",
+      "id": "write-current-slot",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "send",
+      "id": "reordered-queues-same-offset",
+      "plugin_expectation": "commit"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "field-after-commit",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "do-not-send",
+      "id": "two-commits-one-offset",
+      "plugin_expectation": "reject"
+    },
+    {
+      "host_expectation": "send-complete-profile",
+      "id": "instantiate-before-first-note",
+      "plugin_expectation": "authorize"
+    },
+    {
+      "host_expectation": "recommit-new-generation",
+      "id": "playback-restart",
+      "plugin_expectation": "authorize"
+    },
+    {
+      "host_expectation": "send-atomic-offset",
+      "id": "mid-block-change",
+      "plugin_expectation": "publish-at-offset"
+    },
+    {
+      "host_expectation": "recommit",
+      "id": "restore-without-recommit",
+      "plugin_expectation": "silent"
+    },
+    {
+      "host_expectation": "recommit",
+      "id": "reset-or-reconnect",
+      "plugin_expectation": "silent"
+    },
+    {
+      "host_expectation": "discard-note",
+      "id": "old-profile-note-after-commit",
+      "plugin_expectation": "reject-note"
+    }
+  ],
+  "wire_major": 1,
+  "wire_minor": 0
+}

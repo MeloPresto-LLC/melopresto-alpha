@@ -1,0 +1,17 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "melopresto-singer-in-jammer-0-1",
+  "display_name": "MeloPresto Singer (AAP plug-in in MeloPresto Jammer 0.1)",
+  "profile_kind": "built_in",
+  "category": "melo_compatible",
+  "voice_allocation_policy": "omit_new_note",
+  "voice_count": 32,
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "com.melopresto.jammer/urn:org.melopresto/singer", "firmware_prefix": "0.1.0 (1)", "route_prefix": "aap"},
+  "facts": [
+    {"domain": "protocols", "key": "aap_midi_ump", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.ready.cases.ready_note"},
+    {"domain": "protocols", "key": "midi2", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.lattice"},
+    {"domain": "microtuning", "key": "melo_native_midi2", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.lattice; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.blue_axis; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.blue_axis_other; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.key_change"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/android-aap/results/part1-facts.json#melopresto-singer-in-jammer-0-1", "sdk/conformance/realtime-export/android-aap/results/part2-e2e.json#melopresto-singer-in-jammer-0-1"]
+}

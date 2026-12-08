@@ -1,0 +1,27 @@
+[package]
+name = "melo-staff"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+schemars = { version = "=1.2.2", optional = true }
+dt-geometry = { path = "../dt-geometry" }
+dt-lattice = { path = "../dt-lattice" }
+melo-defaults = { path = "../melo-defaults" }
+dt-tuning = { path = "../dt-tuning" }
+melo-intervals = { path = "../melo-intervals" }
+melo-note-class = { path = "../melo-note-class" }
+melo-octave = { path = "../melo-octave" }
+melo-scale = { path = "../melo-scale" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+json-schema = ["dep:schemars"]

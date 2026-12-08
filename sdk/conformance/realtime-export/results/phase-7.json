@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "phase": 7,
+  "gate": "rust_uniffi_wasm_bytes_match_and_platform_lifecycle_never_sticks_or_replays_stale_motion",
+  "result": "pass",
+  "platforms": {
+    "android": {
+      "api_level": 36,
+      "debug_assembly": "pass",
+      "emulator": "pass",
+      "physical_device": "pending_no_device_attached",
+      "release_unit_tests": {
+        "passed": 59,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "apple": {
+      "coremidi_1": "compiled",
+      "coremidi_2": "compiled",
+      "osc_udp": "compiled",
+      "executable_checks": "pass"
+    },
+    "browser": {
+      "generated_wasm_execution": "pass",
+      "transport_tests": {
+        "passed": 3,
+        "failed": 0
+      },
+      "web_midi_2": "visible_unsupported"
+    }
+  },
+  "android_apk_sha256": "853979aac6edda775289bbdabf48a4be474a71ee22e6285d7c0ed25053170d7e",
+  "independent_receiver_or_audio_claim": false
+}

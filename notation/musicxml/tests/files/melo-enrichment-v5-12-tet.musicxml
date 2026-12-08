@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<score-partwise version="4.0" xmlns:melo="urn:melopresto:musicxml:5"><melo:reference-timeline>
+  <melo:initial-pitch step="D" alter="0" octave="4"/>
+  <melo:relative-key-change numerator="1" denominator="4" n-per="-1" n-gen="3"/>
+</melo:reference-timeline>
+<part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list>
+<part id="P1"><measure number="1"><attributes><divisions>7</divisions>
+<melo:staff-state>
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>0</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state>
+</attributes>
+<note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>7</duration><tie type="start"/></note>
+<note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-5"/><duration>7</duration><tie type="stop"/></note></measure>
+<measure number="2"><attributes><divisions>3</divisions></attributes>
+<note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>3</duration></note>
+<attributes><melo:staff-state>
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>5</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes>
+<note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="3" n-gen="-6"/><duration>3</duration></note></measure></part></score-partwise>

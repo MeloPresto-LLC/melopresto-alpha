@@ -1,0 +1,25 @@
+{
+  "sample_rate": 48000,
+  "units": [
+    {
+      "consonant": "f",
+      "source": "note065-fa.wav",
+      "source_sha256": "f47236a2fd8b2e6995bd9fc35a1fa8080db881a882a3bb1538ba8a4f1def1837",
+      "start_seconds": 0.1,
+      "duration_seconds": 0.066,
+      "target_rms": 0.075,
+      "samples": 3168
+    },
+    {
+      "consonant": "s",
+      "source": "note067-so.wav",
+      "source_sha256": "6615b4e91e57258c440778b2a4d71f4d9bd07733a4b309ce22684068963933d7",
+      "start_seconds": 0.12,
+      "duration_seconds": 0.071,
+      "target_rms": 0.1,
+      "samples": 3408
+    }
+  ],
+  "sha256": "67ccee1739922546408a8ba8234e9ba4f7709503963b27c118962f92f1521f77",
+  "method": "Natural unvoiced segments, one RMS scalar; no pitch or duration processing"
+}

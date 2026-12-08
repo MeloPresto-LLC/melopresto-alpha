@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0" xmlns:melo="urn:melopresto:musicxml:4">
+  <work><work-title>Frère Jacques — SATB round (MeloStaff)</work-title></work>
+  <identification>
+    <creator type="composer">Traditional French round</creator>
+    <encoding><software>MeloPresto musicxml-melo SATB MeloStaff fixture</software></encoding>
+    <melo:melody-part>soprano</melo:melody-part>
+  </identification>
+  <part-list>
+    <score-part id="P1"><part-name>Soprano (MeloStaff)</part-name><part-abbreviation>S</part-abbreviation></score-part>
+    <score-part id="P2"><part-name>Alto (MeloStaff)</part-name><part-abbreviation>A</part-abbreviation></score-part>
+    <score-part id="P3"><part-name>Tenor (MeloStaff)</part-name><part-abbreviation>T</part-abbreviation></score-part>
+    <score-part id="P4"><part-name>Bass (MeloStaff)</part-name><part-abbreviation>B</part-abbreviation></score-part>
+  </part-list>
+
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line></clef>
+        <melo:staff-state>
+          <melo:scale>
+            <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+            <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+            <melo:step>M2</melo:step>
+          </melo:scale>
+          <melo:collection-rotation>0</melo:collection-rotation>
+          <melo:mode-rotation>0</melo:mode-rotation>
+          <melo:generator-cents>700.0</melo:generator-cents>
+          <melo:period-cents>1200.0</melo:period-cents>
+          <melo:embedding large-steps="5" small-steps="2"/>
+          <melo:extent lower-n-per="1" lower-n-gen="-1" upper-n-per="1" upper-n-gen="1"/>
+          <melo:tonic-ambit>tonic-centered</melo:tonic-ambit>
+          <melo:reference><melo:reference-pitch key-number="62"/></melo:reference>
+        </melo:staff-state>
+      </attributes>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><melo:pitch n-per="1" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><melo:pitch n-per="0" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="2">
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><melo:pitch n-per="1" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><melo:pitch n-per="0" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="3">
+      <note><pitch><step>E</step><octave>5</octave></pitch><melo:pitch n-per="0" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>5</octave></pitch><melo:pitch n-per="3" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="4">
+      <note><pitch><step>E</step><octave>5</octave></pitch><melo:pitch n-per="0" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>5</octave></pitch><melo:pitch n-per="3" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="5">
+      <note><pitch><step>G</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>5</octave></pitch><melo:pitch n-per="1" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>5</octave></pitch><melo:pitch n-per="3" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><melo:pitch n-per="0" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="6">
+      <note><pitch><step>G</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>5</octave></pitch><melo:pitch n-per="1" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>5</octave></pitch><melo:pitch n-per="3" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><melo:pitch n-per="0" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="7">
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="8">
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><melo:pitch n-per="2" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="9"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="10"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="11"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="12"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="13"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="14"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note><barline location="right"><bar-style>light-heavy</bar-style></barline></measure>
+  </part>
+
+  <part id="P2">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line></clef>
+        <melo:staff-state>
+          <melo:scale>
+            <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+            <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+            <melo:step>M2</melo:step>
+          </melo:scale>
+          <melo:collection-rotation>0</melo:collection-rotation>
+          <melo:mode-rotation>0</melo:mode-rotation>
+          <melo:generator-cents>700.0</melo:generator-cents>
+          <melo:period-cents>1200.0</melo:period-cents>
+          <melo:embedding large-steps="5" small-steps="2"/>
+          <melo:extent lower-n-per="0" lower-n-gen="-1" upper-n-per="0" upper-n-gen="1"/>
+          <melo:tonic-ambit>tonic-centered</melo:tonic-ambit>
+          <melo:reference><melo:reference-pitch key-number="62"/></melo:reference>
+        </melo:staff-state>
+      </attributes>
+      <note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note>
+    </measure>
+    <measure number="2"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="3">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="4">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="5">
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="6">
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="7">
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="8">
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="9">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="10">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="11"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="12"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="13"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="14"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note><barline location="right"><bar-style>light-heavy</bar-style></barline></measure>
+  </part>
+
+  <part id="P3">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef>
+        <melo:staff-state>
+          <melo:scale>
+            <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+            <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+            <melo:step>M2</melo:step>
+          </melo:scale>
+          <melo:collection-rotation>0</melo:collection-rotation>
+          <melo:mode-rotation>0</melo:mode-rotation>
+          <melo:generator-cents>700.0</melo:generator-cents>
+          <melo:period-cents>1200.0</melo:period-cents>
+          <melo:embedding large-steps="5" small-steps="2"/>
+          <melo:extent lower-n-per="0" lower-n-gen="-1" upper-n-per="0" upper-n-gen="1"/>
+          <melo:tonic-ambit>tonic-centered</melo:tonic-ambit>
+          <melo:reference><melo:reference-pitch key-number="62"/></melo:reference>
+        </melo:staff-state>
+      </attributes>
+      <note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note>
+    </measure>
+    <measure number="2"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="3"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="4"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="5">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="6">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="7">
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="8">
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="9">
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="10">
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>4</octave></pitch><melo:pitch n-per="0" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>4</octave></pitch><melo:pitch n-per="2" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="11">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="12">
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="13"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="14"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note><barline location="right"><bar-style>light-heavy</bar-style></barline></measure>
+  </part>
+
+  <part id="P4">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>F</sign><line>4</line></clef>
+        <melo:staff-state>
+          <melo:scale>
+            <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+            <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+            <melo:step>M2</melo:step>
+          </melo:scale>
+          <melo:collection-rotation>0</melo:collection-rotation>
+          <melo:mode-rotation>0</melo:mode-rotation>
+          <melo:generator-cents>700.0</melo:generator-cents>
+          <melo:period-cents>1200.0</melo:period-cents>
+          <melo:embedding large-steps="5" small-steps="2"/>
+          <melo:extent lower-n-per="-1" lower-n-gen="-1" upper-n-per="-1" upper-n-gen="1"/>
+          <melo:tonic-ambit>tonic-centered</melo:tonic-ambit>
+          <melo:reference><melo:reference-pitch key-number="62"/></melo:reference>
+        </melo:staff-state>
+      </attributes>
+      <note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note>
+    </measure>
+    <measure number="2"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="3"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="4"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="5"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="6"><note><rest measure="yes"/><duration>16</duration><voice>1</voice><type>whole</type></note></measure>
+    <measure number="7">
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>3</octave></pitch><melo:pitch n-per="-1" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>3</octave></pitch><melo:pitch n-per="-2" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="8">
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>3</octave></pitch><melo:pitch n-per="-1" n-gen="0"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>3</octave></pitch><melo:pitch n-per="-2" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="9">
+      <note><pitch><step>E</step><octave>3</octave></pitch><melo:pitch n-per="-2" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>3</octave></pitch><melo:pitch n-per="1" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="10">
+      <note><pitch><step>E</step><octave>3</octave></pitch><melo:pitch n-per="-2" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>F</step><octave>3</octave></pitch><melo:pitch n-per="1" n-gen="-3"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="11">
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>3</octave></pitch><melo:pitch n-per="-1" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>3</octave></pitch><melo:pitch n-per="1" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>3</octave></pitch><melo:pitch n-per="-2" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="12">
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>A</step><octave>3</octave></pitch><melo:pitch n-per="-1" n-gen="1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-1"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>F</step><octave>3</octave></pitch><melo:pitch n-per="1" n-gen="-3"/><duration>2</duration><voice>1</voice><type>eighth</type></note>
+      <note><pitch><step>E</step><octave>3</octave></pitch><melo:pitch n-per="-2" n-gen="2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+    </measure>
+    <measure number="13">
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>2</octave></pitch><melo:pitch n-per="-1" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+    </measure>
+    <measure number="14">
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>2</octave></pitch><melo:pitch n-per="-1" n-gen="-1"/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>3</octave></pitch><melo:pitch n-per="0" n-gen="-2"/><duration>8</duration><voice>1</voice><type>half</type></note>
+      <barline location="right"><bar-style>light-heavy</bar-style></barline>
+    </measure>
+  </part>
+</score-partwise>

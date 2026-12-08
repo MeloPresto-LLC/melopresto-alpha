@@ -1,0 +1,104 @@
+{
+ "format": "CLAP",
+ "name": "Dexed",
+ "vendor": "Digital Suburban",
+ "version": "1.1.0",
+ "note_dialects_supported": 2,
+ "note_dialect_preferred": 2,
+ "sample_rate": 48000,
+ "plugin_file": "Dexed.clap",
+ "measured": [
+  {
+   "name": "k0_midi_mpe_as_loaded_2400",
+   "what": "no MPE configuration message; bends one sample after the note-ons, sized for 2400 cents (+50 and -31.2 if MPE is on as loaded with that range; +100 and -62.4 if the range is 4800)",
+   "peak": 0.254775,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.917,
+     "cents_from_key": 50.09
+    },
+    {
+     "hz": 432.175,
+     "cents_from_key": -31.06
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 431.975,
+     "cents_from_key": -31.87
+    },
+    {
+     "hz": 452.62,
+     "cents_from_key": 48.96
+    }
+   ]
+  },
+  {
+   "name": "k1_midi_mpe_bend_before",
+   "what": "MPE configuration message sent; bends 5 ms before the note-ons, sized for 4800 cents",
+   "peak": 0.270494,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.0,
+     "cents_from_key": -0.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.823,
+     "cents_from_key": -0.69
+    }
+   ]
+  },
+  {
+   "name": "k2_midi_mpe_bend_after",
+   "what": "MPE on; bends one sample after the note-ons, sized for 4800 cents",
+   "peak": 0.242824,
+   "early_0.3_0.9s": [
+    {
+     "hz": 446.386,
+     "cents_from_key": 24.95
+    },
+    {
+     "hz": 436.055,
+     "cents_from_key": -15.59
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 436.075,
+     "cents_from_key": -15.51
+    },
+    {
+     "hz": 446.296,
+     "cents_from_key": 24.6
+    }
+   ]
+  },
+  {
+   "name": "k3_midi_mpe_range_1200",
+   "what": "MPE on; bend range set to 1200 cents by message on both member channels; bends one sample after the note-ons, sized for 1200 cents",
+   "peak": 0.259281,
+   "early_0.3_0.9s": [
+    {
+     "hz": 466.135,
+     "cents_from_key": 99.89
+    },
+    {
+     "hz": 424.422,
+     "cents_from_key": -62.4
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 424.502,
+     "cents_from_key": -62.08
+    },
+    {
+     "hz": 465.977,
+     "cents_from_key": 99.31
+    }
+   ]
+  }
+ ]
+}

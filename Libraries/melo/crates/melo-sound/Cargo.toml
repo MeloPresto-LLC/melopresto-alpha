@@ -1,0 +1,22 @@
+[package]
+name = "melo-sound"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+description = "Loads MeloPresto Sound instrument files + body/temperament libraries and places modes (cents -> Hz) for dt-synth::ModalVoice."
+
+[dependencies]
+dt-synth = { path = "../dt-synth" }
+dt-sound = { path = "../dt-sound" }
+dt-tuning = { path = "../dt-tuning" }
+melo-defaults = { path = "../melo-defaults" }
+melo-note-class = { path = "../melo-note-class" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+dt-tuning = { path = "../dt-tuning", features = ["reference-2032-tables"] }

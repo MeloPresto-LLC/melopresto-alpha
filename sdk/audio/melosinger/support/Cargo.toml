@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+[package]
+name = "melosinger-support"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "MeloSinger under MeloPresto Support: the singing instrument driven by a stated tuning state and each note's place on the lattice. Every pitch comes from the Kernel through melo-api; no platform code."
+publish = false
+[dependencies]
+melosinger = { path = ".." }
+# The Kernel's front door (DEP-006): the stated-state functions give every pitch.
+melo-api = { path = "../../../../Libraries/melo/crates/melo-api" }

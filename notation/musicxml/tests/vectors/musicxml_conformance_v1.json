@@ -1,0 +1,3099 @@
+{
+  "contract_version": "melostaff-v2",
+  "regenerate_with": "cargo run -p melo-staff --example export_conformance > crates/melo-staff/tests/fixtures/musicxml_conformance_v1.json",
+  "units": [
+    "ordinate: normalized period fraction, Do-relative, in [0, 1)",
+    "cents: hundredths of the 1200-cent version-1 period",
+    "score time: MusicXML divisions",
+    "collision front order: ascending |nGen|, ties by ascending nGen"
+  ],
+  "cents_tolerance": 1e-6,
+  "coincidence_epsilon": 1e-9,
+  "fallback_anchor_provenance": "Re0-to-D4 compatibility anchor (JiMS convention): used only to derive standard MusicXML display pitch when no reference is bound; reported as inferred and never written back as an authoritative JiMS reference.",
+  "staff_line_cases": [
+    {
+      "label": "diatonic-5L2S-12tet",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_lines": [
+        {
+          "ordinate": 0.0,
+          "lanes": [
+            {
+              "nGen": -2,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.0833333333333337,
+          "lanes": [
+            {
+              "nGen": 5,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.16666666666666674,
+          "lanes": [
+            {
+              "nGen": 0,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.24999999999999978,
+          "lanes": [
+            {
+              "nGen": -5,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.3333333333333335,
+          "lanes": [
+            {
+              "nGen": 2,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.41666666666666674,
+          "lanes": [
+            {
+              "nGen": -3,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.5000000000000002,
+          "lanes": [
+            {
+              "nGen": 4,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.5833333333333334,
+          "lanes": [
+            {
+              "nGen": -1,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.6666666666666667,
+          "lanes": [
+            {
+              "nGen": -6,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.7500000000000001,
+          "lanes": [
+            {
+              "nGen": 1,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.8333333333333333,
+          "lanes": [
+            {
+              "nGen": -4,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.9166666666666667,
+          "lanes": [
+            {
+              "nGen": 3,
+              "scale_role": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "experimental-12L7S-31tet",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 696.7741935483871,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 12,
+          "small_steps": 7
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_lines": [
+        {
+          "ordinate": 0.0,
+          "lanes": [
+            {
+              "nGen": -2,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.032258064516129004,
+          "lanes": [
+            {
+              "nGen": -14,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.06451612903225756,
+          "lanes": [
+            {
+              "nGen": 5,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.09677419354838701,
+          "lanes": [
+            {
+              "nGen": -7,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.12903225806451513,
+          "lanes": [
+            {
+              "nGen": 12,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.16129032258064502,
+          "lanes": [
+            {
+              "nGen": 0,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.1935483870967749,
+          "lanes": [
+            {
+              "nGen": -12,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.22580645161290303,
+          "lanes": [
+            {
+              "nGen": 7,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.2580645161290325,
+          "lanes": [
+            {
+              "nGen": -5,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.29032258064516103,
+          "lanes": [
+            {
+              "nGen": 14,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.32258064516129004,
+          "lanes": [
+            {
+              "nGen": 2,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.35483870967741993,
+          "lanes": [
+            {
+              "nGen": -10,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.38709677419354716,
+          "lanes": [
+            {
+              "nGen": 9,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.4193548387096775,
+          "lanes": [
+            {
+              "nGen": -3,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.45161290322580694,
+          "lanes": [
+            {
+              "nGen": -15,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.48387096774193505,
+          "lanes": [
+            {
+              "nGen": 4,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.516129032258065,
+          "lanes": [
+            {
+              "nGen": -8,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.5483870967741931,
+          "lanes": [
+            {
+              "nGen": 11,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.5806451612903225,
+          "lanes": [
+            {
+              "nGen": -1,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.6129032258064528,
+          "lanes": [
+            {
+              "nGen": -13,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.6451612903225801,
+          "lanes": [
+            {
+              "nGen": 6,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.67741935483871,
+          "lanes": [
+            {
+              "nGen": -6,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.7096774193548372,
+          "lanes": [
+            {
+              "nGen": 13,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.7419354838709675,
+          "lanes": [
+            {
+              "nGen": 1,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.774193548387097,
+          "lanes": [
+            {
+              "nGen": -11,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.8064516129032251,
+          "lanes": [
+            {
+              "nGen": 8,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.838709677419355,
+          "lanes": [
+            {
+              "nGen": -4,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.8709677419354831,
+          "lanes": [
+            {
+              "nGen": 15,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.9032258064516125,
+          "lanes": [
+            {
+              "nGen": 3,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.9354838709677429,
+          "lanes": [
+            {
+              "nGen": -9,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.9677419354838701,
+          "lanes": [
+            {
+              "nGen": 10,
+              "scale_role": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "diatonic-5L2S-collision-720",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 720.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_lines": [
+        {
+          "ordinate": 0.0,
+          "lanes": [
+            {
+              "nGen": -2,
+              "scale_role": true
+            },
+            {
+              "nGen": 3,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.19999999999999996,
+          "lanes": [
+            {
+              "nGen": 0,
+              "scale_role": true
+            },
+            {
+              "nGen": -5,
+              "scale_role": false
+            },
+            {
+              "nGen": 5,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.3999999999999999,
+          "lanes": [
+            {
+              "nGen": 2,
+              "scale_role": true
+            },
+            {
+              "nGen": -3,
+              "scale_role": true
+            }
+          ]
+        },
+        {
+          "ordinate": 0.5999999999999999,
+          "lanes": [
+            {
+              "nGen": -1,
+              "scale_role": true
+            },
+            {
+              "nGen": 4,
+              "scale_role": false
+            },
+            {
+              "nGen": -6,
+              "scale_role": false
+            }
+          ]
+        },
+        {
+          "ordinate": 0.7999999999999999,
+          "lanes": [
+            {
+              "nGen": 1,
+              "scale_role": true
+            },
+            {
+              "nGen": -4,
+              "scale_role": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scale_dot_cases": [
+    {
+      "label": "diatonic-12tet-dots",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_stacks": [
+        {
+          "ordinate": 0.0,
+          "front_to_back": [
+            -2
+          ]
+        },
+        {
+          "ordinate": 0.16666666666666674,
+          "front_to_back": [
+            0
+          ]
+        },
+        {
+          "ordinate": 0.3333333333333335,
+          "front_to_back": [
+            2
+          ]
+        },
+        {
+          "ordinate": 0.41666666666666663,
+          "front_to_back": [
+            -3
+          ]
+        },
+        {
+          "ordinate": 0.5833333333333334,
+          "front_to_back": [
+            -1
+          ]
+        },
+        {
+          "ordinate": 0.75,
+          "front_to_back": [
+            1
+          ]
+        },
+        {
+          "ordinate": 0.916666666666667,
+          "front_to_back": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "diatonic-collision-720-dots",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 720.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_stacks": [
+        {
+          "ordinate": 0.0,
+          "front_to_back": [
+            -2,
+            3
+          ]
+        },
+        {
+          "ordinate": 0.19999999999999996,
+          "front_to_back": [
+            0
+          ]
+        },
+        {
+          "ordinate": 0.3999999999999999,
+          "front_to_back": [
+            2,
+            -3
+          ]
+        },
+        {
+          "ordinate": 0.6,
+          "front_to_back": [
+            -1
+          ]
+        },
+        {
+          "ordinate": 0.7999999999999998,
+          "front_to_back": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "tonic_cases": [
+    {
+      "label": "white-do-mode",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_ordinate": 0.0,
+      "expected_nGen": -2
+    },
+    {
+      "label": "white-re-mode",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 1,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_ordinate": 0.16666666666666674,
+      "expected_nGen": 0
+    },
+    {
+      "label": "white-la-mode",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_ordinate": 0.75,
+      "expected_nGen": 1
+    },
+    {
+      "label": "grey-parallel-minor-do-tonic",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": -3,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "expected_ordinate": 0.0,
+      "expected_nGen": -2
+    }
+  ],
+  "notehead_classes": [
+    [
+      -17,
+      "square-edge-up"
+    ],
+    [
+      -16,
+      "square-edge-up"
+    ],
+    [
+      -15,
+      "square-edge-up"
+    ],
+    [
+      -14,
+      "square-edge-up"
+    ],
+    [
+      -13,
+      "square-edge-up"
+    ],
+    [
+      -12,
+      "square-edge-up"
+    ],
+    [
+      -11,
+      "square-edge-up"
+    ],
+    [
+      -10,
+      "triangle-vertex-down"
+    ],
+    [
+      -9,
+      "triangle-vertex-down"
+    ],
+    [
+      -8,
+      "triangle-vertex-down"
+    ],
+    [
+      -7,
+      "triangle-vertex-down"
+    ],
+    [
+      -6,
+      "triangle-vertex-down"
+    ],
+    [
+      -5,
+      "triangle-vertex-down"
+    ],
+    [
+      -4,
+      "triangle-vertex-down"
+    ],
+    [
+      -3,
+      "conventional"
+    ],
+    [
+      -2,
+      "conventional"
+    ],
+    [
+      -1,
+      "conventional"
+    ],
+    [
+      0,
+      "conventional"
+    ],
+    [
+      1,
+      "conventional"
+    ],
+    [
+      2,
+      "conventional"
+    ],
+    [
+      3,
+      "conventional"
+    ],
+    [
+      4,
+      "triangle-vertex-up"
+    ],
+    [
+      5,
+      "triangle-vertex-up"
+    ],
+    [
+      6,
+      "triangle-vertex-up"
+    ],
+    [
+      7,
+      "triangle-vertex-up"
+    ],
+    [
+      8,
+      "triangle-vertex-up"
+    ],
+    [
+      9,
+      "triangle-vertex-up"
+    ],
+    [
+      10,
+      "triangle-vertex-up"
+    ],
+    [
+      11,
+      "square-vertex-up"
+    ],
+    [
+      12,
+      "square-vertex-up"
+    ],
+    [
+      13,
+      "square-vertex-up"
+    ],
+    [
+      14,
+      "square-vertex-up"
+    ],
+    [
+      15,
+      "square-vertex-up"
+    ],
+    [
+      16,
+      "square-vertex-up"
+    ],
+    [
+      17,
+      "square-vertex-up"
+    ]
+  ],
+  "fallback_cases": [
+    {
+      "label": "re0-anchor",
+      "nPer": 0,
+      "nGen": 0,
+      "expected": {
+        "step": "D",
+        "alter": 0,
+        "octave": 4,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "do-below-anchor",
+      "nPer": 0,
+      "nGen": -2,
+      "expected": {
+        "step": "C",
+        "alter": 0,
+        "octave": 3,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "do-raised-one-period",
+      "nPer": 1,
+      "nGen": -2,
+      "expected": {
+        "step": "C",
+        "alter": 0,
+        "octave": 4,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "mi-two-fifths-up",
+      "nPer": 0,
+      "nGen": 2,
+      "expected": {
+        "step": "E",
+        "alter": 0,
+        "octave": 5,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "fi-sharp-edge-of-naturals",
+      "nPer": 0,
+      "nGen": 4,
+      "expected": {
+        "step": "F",
+        "alter": 1,
+        "octave": 6,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "te-flat-edge-of-naturals",
+      "nPer": 0,
+      "nGen": -4,
+      "expected": {
+        "step": "B",
+        "alter": -1,
+        "octave": 1,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "tw-double-sharp-edge",
+      "nPer": 0,
+      "nGen": 17,
+      "expected": {
+        "step": "B",
+        "alter": 2,
+        "octave": 13,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "fu-double-flat-edge",
+      "nPer": 0,
+      "nGen": -17,
+      "expected": {
+        "step": "F",
+        "alter": -2,
+        "octave": -6,
+        "anchor": "inferred-re0-d4"
+      }
+    }
+  ],
+  "note_projection_cases": [
+    {
+      "label": "base-fa",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": -3,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": -3,
+        "frequency_hz": 87.30705785825097,
+        "midi_key": 41,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 0,
+        "octave": 2,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": -2,
+        "frequency_hz": 130.8127826502993,
+        "midi_key": 48,
+        "cents_offset": 0.0,
+        "step": "C",
+        "alter": 0,
+        "octave": 3,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-sol",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": -1,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": -1,
+        "frequency_hz": 195.99771799087466,
+        "midi_key": 55,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": 0,
+        "octave": 3,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-re",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": 0,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 0,
+        "frequency_hz": 293.6647679174076,
+        "midi_key": 62,
+        "cents_offset": 0.0,
+        "step": "D",
+        "alter": 0,
+        "octave": 4,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-la",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": 1,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 1,
+        "frequency_hz": 440.0,
+        "midi_key": 69,
+        "cents_offset": 0.0,
+        "step": "A",
+        "alter": 0,
+        "octave": 4,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-mi",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": 2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 2,
+        "frequency_hz": 659.25511382574,
+        "midi_key": 76,
+        "cents_offset": 0.0,
+        "step": "E",
+        "alter": 0,
+        "octave": 5,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-ti",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 0,
+      "nGen": 3,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 3,
+        "frequency_hz": 987.7666025122483,
+        "midi_key": 83,
+        "cents_offset": 0.0,
+        "step": "B",
+        "alter": 0,
+        "octave": 5,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-upper-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 1,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 1,
+        "nGen": -2,
+        "frequency_hz": 261.6255653005986,
+        "midi_key": 60,
+        "cents_offset": 0.0,
+        "step": "C",
+        "alter": 0,
+        "octave": 4,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-chromatic-high-a",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": -6,
+      "nGen": 12,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -6,
+        "nGen": 12,
+        "frequency_hz": 587.3295358348151,
+        "midi_key": 74,
+        "cents_offset": 0.0,
+        "step": "C",
+        "alter": 2,
+        "octave": 5,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-chromatic-high-b",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": -2,
+      "nGen": 4,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -2,
+        "nGen": 4,
+        "frequency_hz": 369.9944227116344,
+        "midi_key": 66,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 1,
+        "octave": 4,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-chromatic-low-a",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 2,
+      "nGen": -4,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -4,
+        "frequency_hz": 233.081880759045,
+        "midi_key": 58,
+        "cents_offset": 0.0,
+        "step": "B",
+        "alter": -1,
+        "octave": 3,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "base-chromatic-low-b",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": "none"
+      },
+      "nPer": 6,
+      "nGen": -12,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 6,
+        "nGen": -12,
+        "frequency_hz": 146.8323839587038,
+        "midi_key": 50,
+        "cents_offset": 0.0,
+        "step": "E",
+        "alter": -2,
+        "octave": 3,
+        "reference": "none",
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "inferred-re0-d4"
+      }
+    },
+    {
+      "label": "key-down-before-a",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 62
+          }
+        }
+      },
+      "nPer": -4,
+      "nGen": 7,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -4,
+        "nGen": 7,
+        "frequency_hz": 311.1269837220809,
+        "midi_key": 63,
+        "cents_offset": 0.0,
+        "step": "D",
+        "alter": 1,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 62
+          }
+        },
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-before-b",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 62
+          }
+        }
+      },
+      "nPer": 3,
+      "nGen": -5,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 3,
+        "nGen": -5,
+        "frequency_hz": 311.1269837220809,
+        "midi_key": 63,
+        "cents_offset": 0.0,
+        "step": "E",
+        "alter": -1,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 62
+          }
+        },
+        "reference_key_number": 62,
+        "reference_frequency_hz": 293.6647679174076,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-a",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": -4,
+      "nGen": 7,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -4,
+        "nGen": 7,
+        "frequency_hz": 415.3046975799451,
+        "midi_key": 68,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": 1,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-b",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": 3,
+      "nGen": -5,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 3,
+        "nGen": -5,
+        "frequency_hz": 415.3046975799451,
+        "midi_key": 68,
+        "cents_offset": 0.0,
+        "step": "A",
+        "alter": -1,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": 1,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 1,
+        "nGen": -2,
+        "frequency_hz": 349.2282314330038,
+        "midi_key": 65,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 0,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-re",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": 0,
+      "nGen": 0,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 0,
+        "frequency_hz": 391.99543598174927,
+        "midi_key": 67,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": 0,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-mi",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": -1,
+      "nGen": 2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -1,
+        "nGen": 2,
+        "frequency_hz": 440.0,
+        "midi_key": 69,
+        "cents_offset": 0.0,
+        "step": "A",
+        "alter": 0,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-fa",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": 2,
+      "nGen": -3,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -3,
+        "frequency_hz": 466.16376151808987,
+        "midi_key": 70,
+        "cents_offset": 0.0,
+        "step": "B",
+        "alter": -1,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-down-after-upper-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        }
+      },
+      "nPer": 2,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -2,
+        "frequency_hz": 698.4564628660077,
+        "midi_key": 77,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 0,
+        "octave": 5,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 67
+          }
+        },
+        "reference_key_number": 67,
+        "reference_frequency_hz": 391.99543598174927,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-a",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": -4,
+      "nGen": 7,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -4,
+        "nGen": 7,
+        "frequency_hz": 207.65234878997256,
+        "midi_key": 56,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": 1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-b",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": 3,
+      "nGen": -5,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 3,
+        "nGen": -5,
+        "frequency_hz": 207.65234878997256,
+        "midi_key": 56,
+        "cents_offset": 0.0,
+        "step": "A",
+        "alter": -1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": 1,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 1,
+        "nGen": -2,
+        "frequency_hz": 174.6141157165019,
+        "midi_key": 53,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 0,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-re",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": 0,
+      "nGen": 0,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 0,
+        "frequency_hz": 195.99771799087463,
+        "midi_key": 55,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": 0,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-mi",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": -1,
+      "nGen": 2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -1,
+        "nGen": 2,
+        "frequency_hz": 220.0,
+        "midi_key": 57,
+        "cents_offset": 0.0,
+        "step": "A",
+        "alter": 0,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-fa",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": 2,
+      "nGen": -3,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -3,
+        "frequency_hz": 233.08188075904494,
+        "midi_key": 58,
+        "cents_offset": 0.0,
+        "step": "B",
+        "alter": -1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-up-after-upper-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 0,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        }
+      },
+      "nPer": 2,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -2,
+        "frequency_hz": 349.2282314330038,
+        "midi_key": 65,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 0,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 55
+          }
+        },
+        "reference_key_number": 55,
+        "reference_frequency_hz": 195.99771799087463,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-a",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": -4,
+      "nGen": 7,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -4,
+        "nGen": 7,
+        "frequency_hz": 184.9972113558172,
+        "midi_key": 54,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-b",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": 3,
+      "nGen": -5,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 3,
+        "nGen": -5,
+        "frequency_hz": 184.9972113558172,
+        "midi_key": 54,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": -1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": 1,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 1,
+        "nGen": -2,
+        "frequency_hz": 155.56349186104046,
+        "midi_key": 51,
+        "cents_offset": 0.0,
+        "step": "E",
+        "alter": -1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-re",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": 0,
+      "nGen": 0,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 0,
+        "nGen": 0,
+        "frequency_hz": 174.61411571650194,
+        "midi_key": 53,
+        "cents_offset": 0.0,
+        "step": "F",
+        "alter": 0,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-mi",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": -1,
+      "nGen": 2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": -1,
+        "nGen": 2,
+        "frequency_hz": 195.99771799087466,
+        "midi_key": 55,
+        "cents_offset": 0.0,
+        "step": "G",
+        "alter": 0,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-fa",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": 2,
+      "nGen": -3,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -3,
+        "frequency_hz": 207.65234878997256,
+        "midi_key": 56,
+        "cents_offset": 0.0,
+        "step": "A",
+        "alter": -1,
+        "octave": 3,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    },
+    {
+      "label": "key-mode-after-upper-do",
+      "state": {
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "collection_rotation": 0,
+        "mode_rotation": 5,
+        "generator_cents": 700.0,
+        "period_cents": 1200.0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nPer": 1,
+            "nGen": -2
+          },
+          "upper": {
+            "nPer": 2,
+            "nGen": -2
+          }
+        },
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        }
+      },
+      "nPer": 2,
+      "nGen": -2,
+      "expected": {
+        "schema": "melo.note-sounding-pitch.v1",
+        "nPer": 2,
+        "nGen": -2,
+        "frequency_hz": 311.1269837220809,
+        "midi_key": 63,
+        "cents_offset": 0.0,
+        "step": "E",
+        "alter": -1,
+        "octave": 4,
+        "reference": {
+          "reference-pitch": {
+            "key_number": 53
+          }
+        },
+        "reference_key_number": 53,
+        "reference_frequency_hz": 174.61411571650194,
+        "anchor": "explicit-reference"
+      }
+    }
+  ],
+  "trajectory_samples": [
+    {
+      "label": "linear-midpoint",
+      "trajectory": {
+        "segments": [
+          {
+            "start_divisions": 0,
+            "duration_divisions": 480,
+            "start_cents": 700.0,
+            "end_cents": 696.0,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "at_divisions": 240.0,
+      "expected_cents": 698.0
+    },
+    {
+      "label": "linear-end",
+      "trajectory": {
+        "segments": [
+          {
+            "start_divisions": 0,
+            "duration_divisions": 480,
+            "start_cents": 700.0,
+            "end_cents": 696.0,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "at_divisions": 480.0,
+      "expected_cents": 696.0
+    },
+    {
+      "label": "cubic-symmetric-midpoint",
+      "trajectory": {
+        "segments": [
+          {
+            "start_divisions": 0,
+            "duration_divisions": 480,
+            "start_cents": 700.0,
+            "end_cents": 696.0,
+            "interpolation": {
+              "cubic-bezier": {
+                "controls": [
+                  {
+                    "time": 0.25,
+                    "value_cents": 699.0
+                  },
+                  {
+                    "time": 0.75,
+                    "value_cents": 697.0
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "at_divisions": 240.0,
+      "expected_cents": 698.0
+    }
+  ]
+}

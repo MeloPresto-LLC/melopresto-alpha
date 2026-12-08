@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: 2026 Jim Plamondon -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+# MeloPresto Synth end-to-end oracle (MuseScore fork → MeloPresto Synth.vst3 → WAV)
+
+This directory holds the machine-checkable half of the MeloPresto Synth acceptance evidence: fixture scores for the MeloPresto MuseScore fork, the script that renders them offline through the installed `MeloSynth.vst3` and checks the host events and the audio against the Kernel, and the fixtures Jim plays by ear.
+
+- `make_fixtures.py` — generates the `.mscz` fixtures (MeloPresto Staff, 17-edo (the tuning that divides the octave into 17 equal steps) generator 705.8824 cents, Reference Pitch Re0 = D4). It writes no staff state of its own: it sends `melo-musescore-bridge` the requests MeloPresto Score sends (`default_staff_configuration`, `default_reference_timeline`, `staff_request`, `retune_generator`, the load-time `fit_extent`, `staff_configuration`, and `note_sounding_pitch` for every note) and stores what MeloPresto Score stores: the configuration in `<meloStateJson>` and the reference timeline in the `meloReferenceTimelineV1` metaTag. Each fixture also gets an `audiosettings.json` routing the part to MeloPresto Synth and selecting the instrument through a MeloPresto Synth component state produced by the Kernel (`cargo run -p melo-synth-bridge --example melo_synth_state -- --instrument Capiano`). `fixtures/*.mscz` are GENERATED artifacts: regenerate with `python3 make_fixtures.py fixtures` (the zip member timestamps are fixed so the bytes are reproducible); edit the generator, not the archives. `tools/tests/test_melo_synth_e2e_fixtures.py`, run by `tools/check_split_readiness.sh`, fails when a committed fixture's staff state, reference timeline or note projections differ from what the Kernel returns today, so the fixtures cannot fall behind the Kernel unnoticed; it needs no MeloPresto Score.
+- `melo_synth_e2e.py` — exports every fixture twice through the fork (`mscore -o out.wav fixture.mscz`, `MUSE_VST_EVENT_TRACE` on), derives every expected frequency/identity through `melo-musescore-bridge`'s `request` example (`note_sounding_pitch`), and checks transport precision (0.01 cent), lattice identity pairs, unique note ids, stable pitch (5 cents), the untouched dyad voice against its control render (1 cent), bend following, no re-attack during a retune, overlapping-unison lifetime, finiteness, and sample-identical determinism. Run from the Kernel worktree root with the project virtual environment:
+
+```bash
+python3 Libraries/melo/hosts/vst3/e2e/melo_synth_e2e.py --mscore <fork>/build.install610/mscore.app/Contents/MacOS/mscore
+```
+
+Renders, traces and the JSON report land under `Libraries/melo/target/melo-synth-vst3/e2e/` (ignored). `held_blue_axis.mscz` is the by-ear score for the held Blue Axis / arousal moves, which have no MuseScore automation: open it in the fork, open MeloPresto Synth's diagnostic editor from the mixer, and move Blue Axis / arousal while Te + Re are held.

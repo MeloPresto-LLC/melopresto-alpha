@@ -1,0 +1,119 @@
+{
+ "melosound_version": "0.1",
+ "meta": {
+  "name": "Fish piano",
+  "source": "Dynamic Tonality 2032 factory preset",
+  "authors": [
+   "Andrew Milne",
+   "Anthony Prechtl"
+  ],
+  "rights": {
+   "SPDX-FileCopyrightText": "Milne & Prechtl LLC",
+   "SPDX-License-Identifier": "CC-BY-4.0"
+  }
+ },
+ "tuning": {
+  "temperament": "syntonic",
+  "generator_cents": 700.0,
+  "period_cents": 1200.0,
+  "prime_limit": 2,
+  "reference_tone": 587.330017,
+  "tone_diamond": {
+   "x": 66.906471,
+   "y": 0.0
+  }
+ },
+ "exciter": {
+  "type": "impact",
+  "type_id": 0,
+  "impact": {
+   "hardness": 60
+  },
+  "pluck": {
+   "position": 96,
+   "size": 18
+  },
+  "bow": {
+   "attack": 0,
+   "decay": 112,
+   "sustain": 96,
+   "release": 0
+  },
+  "noise": {
+   "attack": 28,
+   "decay": 23,
+   "sustain": 164,
+   "release": 0
+  },
+  "continuous": {
+   "fade": 0,
+   "pitch": 8,
+   "q": 14
+  }
+ },
+ "resonator": {
+  "material": 48,
+  "brightness": 22,
+  "decay": 83,
+  "note_off_decay": 38
+ },
+ "body": {
+  "model": "PIANO W/SUS ON WOOD",
+  "model_index": 25,
+  "xfade": 31
+ },
+ "fx": {
+  "reverb": {
+   "mix": 0.101852,
+   "damping": 0.37037,
+   "room_size": 0.518519
+  },
+  "vibrato": {
+   "amount": 0.0,
+   "attack": 1015.09436,
+   "speed": 5.339622
+  }
+ },
+ "global": {
+  "volume": 0.307692
+ },
+ "expression": {
+  "arousal": {
+   "negative_scale": 0.25,
+   "retained_energy": 0.65,
+   "richness_band_boost_max": 4.0,
+   "doppelganger_width_erb_fraction_max": 0.35,
+   "doppelganger_width_exponent": 1.5,
+   "doppelganger_pair_energy_max": 0.8,
+   "doppelganger_pair_energy_ceiling": 0.95,
+   "brightness_offset_max": -120.0,
+   "brightness_tilt_divisor": 50.0,
+   "brightness_tilt_exponent": 0.35,
+   "master_gain_db_max": 6.0,
+   "resonator_brightness_depth": 0.8,
+   "resonator_decay_depth": 0.65,
+   "host_shimmer_depth": 0.85,
+   "host_shimmer_rate_hz": 4.1,
+   "doppelganger_shimmer_depth": 0.9,
+   "doppelganger_shimmer_rate_hz": 5.3,
+   "doppelganger_jitter_depth": 0.18,
+   "doppelganger_jitter_rate_hz": 6.7
+  },
+  "dynamics": {
+   "master_gain_depth": 0.15,
+   "volume_depth": 0.35,
+   "brightness_depth": 0.35,
+   "decay_depth": 0.2
+  },
+  "vibrato_intensity": {
+   "depth_max": 0.03,
+   "rate_min_hz": 4.5,
+   "rate_max_hz": 7.0
+  },
+  "tremolo_intensity": {
+   "depth_max": 0.75,
+   "rate_min_hz": 4.5,
+   "rate_max_hz": 7.0
+  }
+ }
+}

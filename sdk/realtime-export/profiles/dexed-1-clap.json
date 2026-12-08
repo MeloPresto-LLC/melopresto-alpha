@@ -1,0 +1,20 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "dexed-1-clap",
+  "display_name": "Dexed 1 (CLAP)",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "Dexed", "firmware_prefix": "1.", "route_prefix": "clap"},
+  "facts": [
+    {"domain": "microtuning", "key": "clap_tuning_expression", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed.measured.json#c1_key69_expr_plus50_at_start; sdk/conformance/realtime-export/results/stage2-probe/clap-dexed.measured.json#c3_key69_expr_plus50_at_1s"},
+    {"domain": "microtuning", "key": "mpe", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k0_midi_mpe_as_loaded_2400"},
+    {"domain": "microtuning", "key": "mpe_enable", "value": "already_on", "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k0_midi_mpe_as_loaded_2400"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 24, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k2_midi_mpe_bend_after"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_settable", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k3_midi_mpe_range_1200"},
+    {"domain": "ordering", "key": "mpe_pitch_bend_follows_note_on", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k1_midi_mpe_bend_before; sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k2_midi_mpe_bend_after"},
+    {"domain": "ordering", "key": "note_identity", "value": "channel_and_key", "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-dexed-mpe.measured.json#k0_midi_mpe_as_loaded_2400"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage2-facts.json#dexed-1-clap", "sdk/conformance/realtime-export/results/stage2-e2e.json#dexed-1-clap"]
+}

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-test-oscillator"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "A small polyphonic oscillator synth that audio hosts use to prove the path from a note event to the speaker before a MeloPresto Sound is loaded. A test tool, not part of the Kernel; it depends on no Kernel crate."
+workspace = "../../../Libraries/melo"
+
+[lib]
+path = "src/lib.rs"

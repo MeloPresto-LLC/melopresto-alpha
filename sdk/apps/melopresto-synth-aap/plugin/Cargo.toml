@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "melopresto-synth-aap"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "MeloPresto Synth as an AAP (Audio Plugins For Android) plug-in: the native library that ships inside MeloPresto Jammer's package, in its own process. It translates the AAP event buffer into melo-synth-bridge operations; the Kernel's sound-production component is reached only through melo-synth-bridge and melo-api."
+publish = false
+workspace = "../../../../Libraries/melo"
+
+[lib]
+path = "src/lib.rs"
+# cdylib: the library the AAP service opens by name; rlib: host-side tests.
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "melopresto_synth_aap_metadata"
+path = "src/bin/melopresto_synth_aap_metadata.rs"
+
+[features]
+# Fault points and test hooks (plugin::test_faults, the *_for_tests functions). Only this crate's
+# integration tests enable it, through the dev-dependency on itself below; MeloPresto Jammer's
+# cargo-ndk build enables no feature, and its package check refuses a native library built with this
+# one (the marker MELOPRESTO_SYNTH_TEST_HOOKS_ENABLED).
+test-hooks = []
+
+# The integration tests that use the hooks.
+[[test]]
+name = "aap_native"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "aap_review"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "hostile_host"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "hostile_threads"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "instance_cap"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "refusals"
+required-features = ["test-hooks"]
+
+# The same suites for MeloPresto Singer, the library's second plug-in.
+[[test]]
+name = "singer_hostile_host"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "singer_hostile_threads"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "singer_instance_cap"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "singer_refusals"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "singer_native"
+required-features = ["test-hooks"]
+
+[[test]]
+name = "output_stage"
+required-features = ["test-hooks"]
+
+[dependencies]
+melo-synth-bridge = { path = "../../../../Libraries/melo/crates/melo-synth-bridge" }
+melo-api = { path = "../../../../Libraries/melo/crates/melo-api" }
+# The stated state that prepares MeloPresto Support (an SDK crate, not the Kernel).
+melo-realtime-session = { path = "../../../realtime-export/session" }
+# MeloPresto Singer, the library's second plug-in: MeloSinger under MeloPresto Support
+# (the singing instrument's core and voice, in MeloSinger's own workspace).
+melosinger-support = { path = "../../../audio/melosinger/support" }
+
+[dev-dependencies]
+# The crate itself with its test hooks, for its integration tests (`cargo test`, also from the
+# workspace, runs them without naming the feature).
+melopresto-synth-aap = { path = ".", features = ["test-hooks"] }
+# MeloSinger's core, which the tests of MeloPresto Singer hold its output to.
+melosinger = { path = "../../../audio/melosinger" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+# The library-text hand-over from the app's ContentProvider (the version
+# MeloPresto Jammer's engine already uses).
+jni = "0.21"

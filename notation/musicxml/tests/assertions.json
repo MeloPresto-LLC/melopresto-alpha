@@ -1,0 +1,320 @@
+{
+  "41g-PartNoId.xml": {
+    "musicxml.xsd": "fail"
+  },
+  "74a-FiguredBass.xml": {
+    "musicxml.xsd": "fail"
+  },
+  "99d-AccordionInvalid.xml": {
+    "musicxml.xsd": "fail"
+  },
+  "repeats-jumps.musicxml": {
+    "repeats-jumps.sch": "pass"
+  },
+  "repeats-jumps-invalid.musicxml": {
+    "repeats-jumps.sch": "fail"
+  },
+  "parts-groups.musicxml": {
+    "parts-groups.sch": "pass",
+    "to40.xsl": "pass"
+  },
+  "parts-groups-invalid.musicxml": {
+    "parts-groups.sch": "fail"
+  },
+  "harmonic-element.musicxml": {
+    "to40.xsl": "pass"
+  },
+  "barline-multiple-coda.musicxml": {
+    "to40.xsl": "pass"
+  },
+  "accidentals.musicxml": {
+    "to40.xsl": "pass"
+  },
+  "melo-12tet-diatonic.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-12tet-chromatic.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-collision-720.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-31tet.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-grey-collection.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-mid-score-state-change.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-mid-bar-state-change.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-trajectory-linear.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-trajectory-cubic.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-multi-staff.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-none.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-pitch.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-pitch-class.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-hertz.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-provenance.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-foreign-namespace.musicxml": {
+    "musicxml.xsd": "skip",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-ngen-boundary-high-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-ngen-boundary-low-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-conflict-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-namespace-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-trajectory-invalid-controls.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-trajectory-invalid-duration.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-provenance-invalid-role.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-provenance-invalid-digest.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-fixed-lines-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-period-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-trajectory-discontinuous-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-staff-target-mismatch-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-v3-m5-mode.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-v3-m5-key-up.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-v3-m5-key-down.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-v3-m5-scale.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-v3-m5-key-mode.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-v3-m5-syshead.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-none-explicit.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-satb-frere-jacques.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-change-stale-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-change-direction-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-change-kind-order-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-change-kind-duplicate-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-change-missing-child-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-change-placement-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-change-terrain-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-name-tilde-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-none-multiple-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-concert-c-deferred-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-bass-degree-double-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-bass-degree-eight-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-bass-degree-zero-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-bass-syllable-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "skip",
+    "to40.xsl": "skip"
+  },
+  "melo-generated-chord-evidence.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-evidence-duplicate.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-chord-evidence-invalid-origin.musicxml": {
+    "musicxml.xsd": "fail",
+    "to40.xsl": "skip"
+  },
+  "melo-reference-v5-numeric-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "fail"
+  },
+  "melo-reference-v5-absolute-event-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "fail"
+  },
+  "melo-reference-v5-zero-time-invalid.musicxml": {
+    "musicxml.xsd": "fail",
+    "melo.sch": "fail"
+  },
+  "melo-reference-v5-zero-vector-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail"
+  },
+  "melo-reference-v5-duplicate-time-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail"
+  },
+  "melo-reference-v5-missing-root-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail"
+  },
+  "melo-tone-diamond-v5.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "pass"
+  },
+  "melo-tone-diamond-v5-outside-invalid.musicxml": {
+    "musicxml.xsd": "pass",
+    "melo.sch": "fail"
+  }
+}

@@ -1,0 +1,865 @@
+<!-- SPDX-FileCopyrightText: 2026 Jim Plamondon -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>MeloPresto™ Jammer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pane-w: 800px;
+      --pane-h: 360px;
+      --plate: #b9a860;
+      --plate-edge: #756c38;
+      --ink: #151716;
+      --label-dark: #151716;
+      --label-light: #f7f0dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-width: 100%;
+      min-height: 100%;
+      overflow: auto;
+      background: #242523;
+      color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+    }
+
+    #browser-shell {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 190px max-content;
+      align-items: start;
+      justify-content: start;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    #control-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 190px;
+    }
+
+    .control-button {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      min-height: 38px;
+      width: 100%;
+      padding: 0 14px;
+      background: #f1efe4;
+      color: #171917;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      font: 700 14px/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .control-button:active {
+      transform: translateY(1px);
+    }
+
+    #button-field-pane {
+      position: relative;
+      width: var(--pane-w);
+      height: var(--pane-h);
+      overflow: hidden;
+      border: 1px solid rgba(255, 246, 190, 0.22);
+      background:
+        radial-gradient(circle at 24% 18%, rgba(255, 255, 230, 0.28), transparent 22%),
+        linear-gradient(145deg, #847a3e 0%, var(--plate) 38%, #ded083 56%, var(--plate-edge) 100%);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      touch-action: none;
+    }
+
+    #button-field-pane::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(26deg, rgba(255, 255, 255, 0.10), transparent 18%, rgba(0, 0, 0, 0.09) 42%, transparent 62%),
+        repeating-linear-gradient(116deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 11px);
+      mix-blend-mode: soft-light;
+      opacity: 0.75;
+    }
+
+    #field {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .button-shadow {
+      fill: rgba(0, 0, 0, 0.40);
+      filter: blur(0.6px);
+    }
+
+    .button {
+      stroke: #050605;
+      stroke-width: 1.15;
+      vector-effect: non-scaling-stroke;
+      transition: fill 80ms ease, filter 80ms ease;
+    }
+
+    .button.natural {
+      fill: url(#ivory-button);
+    }
+
+    .button.chromatic {
+      fill: url(#dark-button);
+    }
+
+    .button.active {
+      fill: url(#active-button);
+      filter: drop-shadow(0 0 7px rgba(145, 211, 255, 0.75));
+    }
+
+    .label {
+      dominant-baseline: middle;
+      text-anchor: middle;
+      font-size: 9px;
+      font-weight: 760;
+      letter-spacing: 0;
+      pointer-events: none;
+    }
+
+    .label.natural {
+      fill: var(--label-dark);
+    }
+
+    .label.chromatic {
+      fill: var(--label-light);
+    }
+
+    .label.active {
+      fill: #071016;
+    }
+
+    .touch-disk {
+      fill: rgba(159, 215, 255, 0.10);
+      stroke: rgba(159, 215, 255, 0.55);
+      stroke-width: 1.4;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+
+    .rim {
+      fill: none;
+      stroke: rgba(21, 23, 22, 0.72);
+      stroke-width: 18;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+
+    .wasm-error {
+      position: absolute;
+      inset: 18px;
+      z-index: 3;
+      color: #fff8d8;
+      font: 700 14px/1.35 system-ui, sans-serif;
+      max-width: 560px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .wasm-error strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .wasm-error code {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <main id="browser-shell">
+    <aside id="control-pane" aria-label="Browser controls">
+      <button id="orientation-toggle" class="control-button" type="button">Orientation</button>
+      <button id="dimension-toggle" class="control-button" type="button">Dimensions</button>
+    </aside>
+    <section id="button-field-pane" aria-label="MeloPresto™ Jammer button-field pane">
+      <svg id="field" aria-label="MeloPresto™ Jammer button field"></svg>
+    </section>
+  </main>
+  <script src="../../web/melo-sound/wasm/melo_wasm.js"></script>
+  <script src="../../web/melo-sound/melo_sound_library_text.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const WICKI_WASM = "../../web/melo-sound/wasm/melo_wasm_bg.wasm";
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const PX_PER_MM = 160.0 / 25.4;
+      // The fingertip width comes from the Kernel once it has loaded. The Kernel lays out the field, draws the button outlines and decides which buttons a touch sounds.
+      let FINGER_WIDTH_MM = 0;
+      // The sound this example starts on (the same one the Android app starts on); the sound's own tuning applies with it.
+      const DEFAULT_SOUND = "Pipes";
+      const SCRIPT_BUFFER_SIZE = 1024;
+      const NOTE_PACK = "melo-canonical-solfa";
+      // Minimum-target device panes first, converted from physical diagonal + aspect ratio into this harness's 160 dpi layout units.
+      const BUCKETS = [
+        { id: "kicka4-4in", label: "Kicka 4 4in", width: 314, height: 558 },
+        { id: "tecno-5in-480x854", label: "Tecno 5in", width: 392, height: 697 },
+        { id: "itel-a22-5in", label: "A22 5in", width: 358, height: 716 },
+        { id: "smart2-5p45in", label: "Smart2 5.45in", width: 390, height: 780 },
+        { id: "phone-m", label: "Phone M", width: 360, height: 800 },
+        { id: "phone-l", label: "Phone L", width: 390, height: 844 },
+        { id: "phone-xl", label: "Phone XL", width: 412, height: 915 },
+        { id: "tablet-s", label: "Tablet S", width: 768, height: 1024 },
+        { id: "tablet-m", label: "Tablet M", width: 800, height: 1280 },
+        { id: "tablet-l", label: "Tablet L", width: 834, height: 1194 }
+      ];
+
+      const svg = document.getElementById("field");
+      const pane = document.getElementById("button-field-pane");
+      const orientationToggle = document.getElementById("orientation-toggle");
+      const dimensionToggle = document.getElementById("dimension-toggle");
+
+      let W = null;
+      let engine = null;
+      let audioContext = null;
+      let synthNode = null;
+      let masterNode = null;
+      let audioReady = null;
+      let orientation = "landscape";
+      let dimensionIndex = 0;
+      let lastLayout = null;
+      let lastLayoutJson = null;
+      let lastHitCount = 0;
+      let lastRenderedNonZero = false;
+      let harnessUpdateScheduled = false;
+      let buttonByKey = new Map();
+      let labelByKey = new Map();
+      let activeByPointer = new Map();
+      let pressedPointers = new Set();
+      let queuedPointerUpdates = new Map();
+      let pointerUpdateFrame = 0;
+      let pointerDisks = new Map();
+
+      function isLocalFilePage() {
+        return window.location.protocol === "file:";
+      }
+
+      const harness = {
+        paneW: 0,
+        paneH: 0,
+        orientation,
+        bucketId: BUCKETS[0].id,
+        buttonCount: 0,
+        edgeClippedButtonCount: 0,
+        fingerWidthMm: 0,
+        re0CenterDelta: null,
+        wasmReady: false,
+        engineReady: false,
+        instrument: "",
+        tuningSnapshot: null,
+        lastHitCount: 0,
+        lastRenderedNonZero: false,
+        activeVoiceCount: () => engine ? engine.active_voice_count() : 0,
+        renderProbe: () => {
+          if (!W) return { ready: false, note: -1, nonzero: false, activeVoices: 0 };
+          const note = W.dtf0_note_for_period_generator(0, 0);
+          if (note === undefined) {
+            return { ready: true, note, nonzero: false, activeVoices: harness.activeVoiceCount() };
+          }
+          const probe = new W.WasmModalEngine(globalThis.MELO_SOUND_LIBRARY_JSON);
+          probe.set_master(ENGINE_GAIN);
+          try {
+            probe.set_instrument(DEFAULT_SOUND);
+            probe.set_sample_rate(48000);
+            probe.note_on_2032(note, 0.8);
+            const samples = probe.render_interleaved(48000);
+            const nonzero = Array.from(samples).some((sample) => Math.abs(sample) > 0.000001);
+            probe.note_off_2032(note);
+            lastRenderedNonZero = lastRenderedNonZero || nonzero;
+            updateHarness();
+            return { ready: true, note, nonzero, activeVoices: harness.activeVoiceCount() };
+          } finally {
+            probe.free();
+          }
+        },
+        setDimension: (index) => {
+          dimensionIndex = ((index % BUCKETS.length) + BUCKETS.length) % BUCKETS.length;
+          rebuildField();
+        },
+        setOrientation: (next) => {
+          if (next === "portrait" || next === "landscape") {
+            orientation = next;
+            rebuildField();
+          }
+        },
+        cycleDimensions: () => cycleDimensions(),
+        toggleOrientation: () => toggleOrientation()
+      };
+      window.__wickiButtonFieldHarness = harness;
+
+      // The engine's own gain is 1.0. This app plays at a tenth of that, which
+      // keeps sustained sounds below the engine's hard clip.
+      const ENGINE_GAIN = 0.10;
+
+      function makeJammerEngineProxy(shadow) {
+        const pending = [];
+        let port = null;
+        let ready = false;
+        function post(msg) {
+          if (!port) {
+            pending.push(msg);
+          } else if (ready) {
+            port.postMessage(msg);
+          } else {
+            pending.push(msg);
+          }
+        }
+        function call(method, args) {
+          const result = shadow[method](...args);
+          post({ type: "call", method, args });
+          return result;
+        }
+        return {
+          active_voice_count: () => shadow.active_voice_count(),
+          current_instrument: () => shadow.current_instrument(),
+          set_instrument: (name) => call("set_instrument", [name]),
+          set_tuning_snapshot: (temperament, generator_cents, period_cents, reference_tone, prime_limit, tone_diamond_x, tone_diamond_y) =>
+            call("set_tuning_snapshot", [temperament, generator_cents, period_cents, reference_tone, prime_limit, tone_diamond_x, tone_diamond_y]),
+          set_sample_rate: (rate) => call("set_sample_rate", [rate]),
+          set_master: (gain) => call("set_master", [gain]),
+          note_on_2032: (note, velocity) => {
+            const result = shadow.note_on_2032(note, velocity);
+            post({ type: "note_on", note, velocity });
+            return result;
+          },
+          note_off_2032: (note) => {
+            const result = shadow.note_off_2032(note);
+            post({ type: "note_off", note });
+            return result;
+          },
+          all_off: () => {
+            shadow.all_off();
+            post({ type: "all_off" });
+          },
+          render_interleaved: (frames) => shadow.render_interleaved(frames),
+          attachWorkletNode: (node) => {
+            port = node.port;
+            port.onmessage = (event) => {
+              const msg = event.data || {};
+              if (msg.type === "ready") {
+                ready = true;
+                while (pending.length) port.postMessage(pending.shift());
+              } else if (msg.type === "rendered_nonzero") {
+                lastRenderedNonZero = true;
+                scheduleHarnessUpdate();
+              } else if (msg.type === "error") {
+                console.error("MeloPresto AudioWorklet error:", msg.message);
+              }
+            };
+          },
+          _shadow: shadow
+        };
+      }
+
+      function svgEl(name, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, name);
+        for (const [key, value] of Object.entries(attrs)) {
+          node.setAttribute(key, String(value));
+        }
+        return node;
+      }
+
+      function getCurrentScreenMetrics() {
+        const bucket = BUCKETS[dimensionIndex];
+        const landscape = orientation === "landscape";
+        return {
+          bucketId: bucket.id,
+          label: bucket.label,
+          bucketIndex: dimensionIndex,
+          bucketTotal: BUCKETS.length,
+          basePortraitWidth: bucket.width,
+          basePortraitHeight: bucket.height,
+          orientation,
+          width: landscape ? bucket.height : bucket.width,
+          height: landscape ? bucket.width : bucket.height,
+          pxPerMm: PX_PER_MM
+        };
+      }
+
+      function addDefs() {
+        const defs = svgEl("defs");
+        defs.innerHTML = [
+          '<radialGradient id="ivory-button" cx="36%" cy="26%" r="72%">',
+          '<stop offset="0%" stop-color="#fff9dc"/>',
+          '<stop offset="62%" stop-color="#e4d49c"/>',
+          '<stop offset="100%" stop-color="#7e713d"/>',
+          "</radialGradient>",
+          '<radialGradient id="dark-button" cx="35%" cy="25%" r="74%">',
+          '<stop offset="0%" stop-color="#596052"/>',
+          '<stop offset="48%" stop-color="#22261f"/>',
+          '<stop offset="100%" stop-color="#050605"/>',
+          "</radialGradient>",
+          '<radialGradient id="active-button" cx="38%" cy="26%" r="78%">',
+          '<stop offset="0%" stop-color="#ffffff"/>',
+          '<stop offset="45%" stop-color="#9fd7ff"/>',
+          '<stop offset="100%" stop-color="#40718d"/>',
+          "</radialGradient>"
+        ].join("");
+        svg.appendChild(defs);
+      }
+
+      function outlinePath(vertices) {
+        return "M " + vertices.map((vertex) => vertex.x.toFixed(2) + " " + vertex.y.toFixed(2)).join(" L ") + " Z";
+      }
+
+      function cellKey(latticePoint) {
+        return latticePoint.nPer + "," + latticePoint.nGen;
+      }
+
+      function labelFor(latticePoint) {
+        return W.note_name_display_label(latticePoint.nPer, latticePoint.nGen, NOTE_PACK);
+      }
+
+      function drawField(layout) {
+        svg.replaceChildren();
+        addDefs();
+        const buttonsGroup = svgEl("g", { id: "buttons" });
+        const labelsGroup = svgEl("g", { id: "labels" });
+        const touchesGroup = svgEl("g", { id: "touches" });
+        buttonByKey = new Map();
+        labelByKey = new Map();
+
+        for (const cell of layout.cells) {
+          const key = cellKey(cell.lattice_point);
+          const natural = W.is_diatonic(cell.lattice_point.nGen);
+          const outline = outlinePath(cell.button_vertices);
+          const shadow = svgEl("path", {
+            class: "button-shadow",
+            d: outline,
+            transform: "translate(1.6 2.3)"
+          });
+          const button = svgEl("path", {
+            class: "button " + (natural ? "natural" : "chromatic"),
+            d: outline,
+            "data-key": key
+          });
+          const label = svgEl("text", {
+            class: "label " + (natural ? "natural" : "chromatic"),
+            x: cell.center.x,
+            y: cell.center.y + 0.5,
+            "data-key": key
+          });
+          label.textContent = labelFor(cell.lattice_point);
+          buttonByKey.set(key, button);
+          labelByKey.set(key, label);
+          buttonsGroup.appendChild(shadow);
+          buttonsGroup.appendChild(button);
+          labelsGroup.appendChild(label);
+        }
+
+        svg.appendChild(buttonsGroup);
+        svg.appendChild(labelsGroup);
+        svg.appendChild(touchesGroup);
+        svg.appendChild(svgEl("rect", {
+          class: "rim",
+          x: 0,
+          y: 0,
+          width: layout.pane_size.x,
+          height: layout.pane_size.y,
+          rx: 0,
+          ry: 0
+        }));
+      }
+
+      function updateHarness() {
+        const metrics = getCurrentScreenMetrics();
+        const re0 = lastLayout ? lastLayout.cells.find((cell) =>
+          cell.lattice_point.nPer === 0 && cell.lattice_point.nGen === 0
+        ) : null;
+        // Buttons the pane edge partly cuts off; the Kernel admits them and they still sound.
+        const edgeClippedButtonCount = !lastLayout ? 0 : lastLayout.cells.filter((cell) =>
+          cell.button_vertices.some((vertex) =>
+            vertex.x < -0.001 ||
+            vertex.y < -0.001 ||
+            vertex.x > metrics.width + 0.001 ||
+            vertex.y > metrics.height + 0.001
+          )
+        ).length;
+        harness.paneW = metrics.width;
+        harness.paneH = metrics.height;
+        harness.orientation = metrics.orientation;
+        harness.bucketId = metrics.bucketId;
+        harness.buttonCount = lastLayout ? lastLayout.cells.length : 0;
+        harness.edgeClippedButtonCount = edgeClippedButtonCount;
+        harness.fingerWidthMm = FINGER_WIDTH_MM;
+        harness.re0CenterDelta = re0 ? {
+          x: re0.center.x - metrics.width * 0.5,
+          y: re0.center.y - metrics.height * 0.5
+        } : null;
+        harness.wasmReady = !!W;
+        harness.engineReady = !!engine;
+        harness.instrument = engine ? engine.current_instrument() : DEFAULT_SOUND;
+        harness.lastHitCount = lastHitCount;
+        harness.lastRenderedNonZero = lastRenderedNonZero;
+        document.documentElement.dataset.wickiBucket = metrics.bucketId;
+        document.documentElement.dataset.wickiOrientation = metrics.orientation;
+        document.documentElement.dataset.wickiButtonCount = String(harness.buttonCount);
+        document.documentElement.dataset.wickiEdgeClippedButtonCount = String(edgeClippedButtonCount);
+        document.documentElement.dataset.wickiWasmReady = harness.wasmReady ? "1" : "0";
+        document.documentElement.dataset.wickiEngineReady = harness.engineReady ? "1" : "0";
+        document.documentElement.dataset.wickiInstrument = harness.instrument;
+        document.documentElement.dataset.wickiActiveVoiceCount = String(harness.activeVoiceCount());
+        document.documentElement.dataset.wickiLastHitCount = String(lastHitCount);
+        document.documentElement.dataset.wickiLastRenderedNonZero = lastRenderedNonZero ? "1" : "0";
+      }
+
+      function scheduleHarnessUpdate() {
+        if (harnessUpdateScheduled) return;
+        harnessUpdateScheduled = true;
+        requestAnimationFrame(() => {
+          harnessUpdateScheduled = false;
+          updateHarness();
+        });
+      }
+
+      function setVisualActive(key, on) {
+        const button = buttonByKey.get(key);
+        const label = labelByKey.get(key);
+        if (button) button.classList.toggle("active", on);
+        if (label) label.classList.toggle("active", on);
+      }
+
+      function isKeyOwnedByOther(key, pointerId) {
+        for (const [owner, notes] of activeByPointer.entries()) {
+          if (owner !== pointerId && notes.has(key)) return true;
+        }
+        return false;
+      }
+
+      function isNoteOwnedByOther(note, pointerId) {
+        for (const [owner, notes] of activeByPointer.entries()) {
+          if (owner === pointerId) continue;
+          for (const ownedNote of notes.values()) {
+            if (ownedNote === note) return true;
+          }
+        }
+        return false;
+      }
+
+      function noteFor(latticePoint) {
+        return W.dtf0_note_for_period_generator(latticePoint.nPer, latticePoint.nGen);
+      }
+
+      function clearPointerDisk(pointerId) {
+        const disk = pointerDisks.get(pointerId);
+        if (disk) disk.remove();
+        pointerDisks.delete(pointerId);
+      }
+
+      function drawPointerDisk(pointerId, x, y) {
+        clearPointerDisk(pointerId);
+        const touches = svg.querySelector("#touches");
+        if (!touches) return;
+        const disk = svgEl("circle", {
+          class: "touch-disk",
+          cx: x,
+          cy: y,
+          r: lastLayout ? lastLayout.finger_width_px / 2 : 0
+        });
+        touches.appendChild(disk);
+        pointerDisks.set(pointerId, disk);
+      }
+
+      function releasePointer(pointerId) {
+        pressedPointers.delete(pointerId);
+        queuedPointerUpdates.delete(pointerId);
+        const previous = activeByPointer.get(pointerId);
+        if (!previous) {
+          clearPointerDisk(pointerId);
+          updateHarness();
+          return;
+        }
+        for (const [key, note] of previous.entries()) {
+          if (!isNoteOwnedByOther(note, pointerId)) engine.note_off_2032(note);
+          if (!isKeyOwnedByOther(key, pointerId)) setVisualActive(key, false);
+        }
+        activeByPointer.delete(pointerId);
+        clearPointerDisk(pointerId);
+        updateHarness();
+      }
+
+      function releaseAll() {
+        if (engine) {
+          engine.all_off();
+        }
+        for (const key of buttonByKey.keys()) setVisualActive(key, false);
+        activeByPointer.clear();
+        pressedPointers.clear();
+        queuedPointerUpdates.clear();
+        if (pointerUpdateFrame) {
+          cancelAnimationFrame(pointerUpdateFrame);
+          pointerUpdateFrame = 0;
+        }
+        for (const pointerId of Array.from(pointerDisks.keys())) clearPointerDisk(pointerId);
+        updateHarness();
+      }
+
+      function updatePointer(pointerId, x, y) {
+        if (!W || !engine || !lastLayoutJson) return;
+        const hits = JSON.parse(W.whobawi_touch_hits_json(lastLayoutJson, x, y));
+        lastHitCount = hits.length;
+        const next = new Map();
+        for (const hit of hits) {
+          const note = noteFor(hit.lattice_point);
+          if (note !== undefined) next.set(cellKey(hit.lattice_point), note);
+        }
+        const previous = activeByPointer.get(pointerId) || new Map();
+
+        for (const [key, note] of previous.entries()) {
+          if (next.has(key)) continue;
+          if (!isNoteOwnedByOther(note, pointerId)) engine.note_off_2032(note);
+          if (!isKeyOwnedByOther(key, pointerId)) setVisualActive(key, false);
+        }
+
+        for (const [key, note] of next.entries()) {
+          if (previous.has(key)) continue;
+          if (!isNoteOwnedByOther(note, pointerId)) engine.note_on_2032(note, 0.8);
+          if (!isKeyOwnedByOther(key, pointerId)) setVisualActive(key, true);
+        }
+
+        activeByPointer.set(pointerId, next);
+        drawPointerDisk(pointerId, x, y);
+        updateHarness();
+      }
+
+      function queuePointerUpdate(pointerId, x, y) {
+        queuedPointerUpdates.set(pointerId, { x, y });
+        if (pointerUpdateFrame) return;
+        pointerUpdateFrame = requestAnimationFrame(() => {
+          pointerUpdateFrame = 0;
+          const updates = Array.from(queuedPointerUpdates.entries());
+          queuedPointerUpdates.clear();
+          for (const [queuedPointerId, point] of updates) {
+            if (pressedPointers.has(queuedPointerId)) {
+              updatePointer(queuedPointerId, point.x, point.y);
+            }
+          }
+        });
+      }
+
+      async function initWasm() {
+        if (W) return W;
+        if (isLocalFilePage()) {
+          throw new Error(
+            "This SDK sample uses the shared MeloPresto WebAssembly module, which Chrome cannot load from a file:// page. Serve the repo root over localhost, then open /sdk/examples/melopresto-jammer/index.html."
+          );
+        }
+        if (typeof wasm_bindgen !== "function") {
+          throw new Error("melo_wasm.js did not load");
+        }
+        await wasm_bindgen({ module_or_path: WICKI_WASM });
+        W = wasm_bindgen;
+        FINGER_WIDTH_MM = JSON.parse(W.universal_defaults_json()).fingertip_width_mm;
+        const tuning = JSON.parse(W.melo_sound_preset_json(globalThis.MELO_SOUND_LIBRARY_JSON, DEFAULT_SOUND)).tuning;
+        harness.tuningSnapshot = {
+          temperament: tuning.temperament,
+          generator_cents: tuning.generator_cents,
+          period_cents: tuning.period_cents,
+          reference_tone: tuning.reference_tone,
+          prime_limit: tuning.prime_limit,
+          tone_diamond_x: tuning.tone_diamond.x,
+          tone_diamond_y: tuning.tone_diamond.y
+        };
+        return W;
+      }
+
+      async function ensureEngine() {
+        await initWasm();
+        if (engine) return engine;
+        engine = makeJammerEngineProxy(new W.WasmModalEngine(globalThis.MELO_SOUND_LIBRARY_JSON));
+        engine.set_master(ENGINE_GAIN);
+        engine.set_instrument(DEFAULT_SOUND);
+        updateHarness();
+        return engine;
+      }
+
+      async function ensureAudio() {
+        await ensureEngine();
+        if (audioReady) {
+          await audioReady;
+          if (audioContext && audioContext.state === "suspended") await audioContext.resume();
+          return;
+        }
+        if (audioContext) {
+          if (audioContext.state === "suspended") await audioContext.resume();
+          return;
+        }
+        audioReady = (async () => {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) throw new Error("Web Audio is unavailable");
+        audioContext = new AudioCtor();
+        engine.set_sample_rate(audioContext.sampleRate);
+        masterNode = audioContext.createGain();
+        masterNode.gain.value = 0.9;
+        if (audioContext.audioWorklet) {
+          try {
+            const wasmBytes = await (await fetch(WICKI_WASM)).arrayBuffer();
+            await audioContext.audioWorklet.addModule("../../web/melo-sound/wasm/melo_sim_worklet.js");
+            synthNode = new AudioWorkletNode(audioContext, "melo-processor", {
+              numberOfInputs: 0,
+              numberOfOutputs: 1,
+              outputChannelCount: [2],
+              processorOptions: { wasmBytes, libraryJson: globalThis.MELO_SOUND_LIBRARY_JSON, sampleRate: audioContext.sampleRate }
+            });
+            synthNode._isWorklet = true;
+            engine.attachWorkletNode(synthNode);
+          } catch (err) {
+            console.warn("MeloPresto AudioWorklet failed; using legacy Rust-backed callback:", err);
+          }
+        }
+        if (!synthNode) {
+          synthNode = audioContext.createScriptProcessor(SCRIPT_BUFFER_SIZE, 0, 2);
+          synthNode._isLegacyScriptProcessor = true;
+          synthNode.onaudioprocess = (event) => {
+            const left = event.outputBuffer.getChannelData(0);
+            const right = event.outputBuffer.getChannelData(1);
+            const samples = engine.render_interleaved(left.length);
+            for (let i = 0; i < left.length; i += 1) {
+              const l = samples[i * 2] || 0.0;
+              const r = samples[i * 2 + 1] || 0.0;
+              left[i] = l;
+              right[i] = r;
+              if (!lastRenderedNonZero && (Math.abs(l) > 0.000001 || Math.abs(r) > 0.000001)) {
+                lastRenderedNonZero = true;
+                scheduleHarnessUpdate();
+              }
+            }
+          };
+        }
+        synthNode.connect(masterNode);
+        masterNode.connect(audioContext.destination);
+        await audioContext.resume();
+        })();
+        return audioReady;
+      }
+
+      function eventPoint(event) {
+        const rect = pane.getBoundingClientRect();
+        return {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top
+        };
+      }
+
+      async function handlePointer(event) {
+        if (event.type === "pointerup" || event.type === "pointercancel" || event.type === "lostpointercapture") {
+          releasePointer(event.pointerId);
+          return;
+        }
+        if (event.type !== "pointerdown" && !pressedPointers.has(event.pointerId)) {
+          return;
+        }
+        if (event.type === "pointerdown") {
+          event.preventDefault();
+          pane.setPointerCapture(event.pointerId);
+          pressedPointers.add(event.pointerId);
+          await ensureAudio();
+          const point = eventPoint(event);
+          updatePointer(event.pointerId, point.x, point.y);
+          return;
+        }
+        event.preventDefault();
+        const point = eventPoint(event);
+        queuePointerUpdate(event.pointerId, point.x, point.y);
+      }
+
+      function cycleDimensions() {
+        dimensionIndex = (dimensionIndex + 1) % BUCKETS.length;
+        rebuildField();
+      }
+
+      function toggleOrientation() {
+        orientation = orientation === "landscape" ? "portrait" : "landscape";
+        rebuildField();
+      }
+
+      function rebuildField() {
+        if (!W) return;
+        releaseAll();
+        const metrics = getCurrentScreenMetrics();
+        pane.style.width = metrics.width + "px";
+        pane.style.height = metrics.height + "px";
+        svg.setAttribute("viewBox", "0 0 " + metrics.width + " " + metrics.height);
+        document.documentElement.style.setProperty("--pane-w", metrics.width + "px");
+        document.documentElement.style.setProperty("--pane-h", metrics.height + "px");
+        dimensionToggle.textContent = "Dimensions: " + metrics.label;
+        dimensionToggle.title = metrics.label + " " + metrics.width + " x " + metrics.height;
+        orientationToggle.setAttribute("aria-pressed", metrics.orientation === "portrait" ? "true" : "false");
+        lastLayoutJson = W.whobawi_pane_layout_json(metrics.width, metrics.height, metrics.pxPerMm, FINGER_WIDTH_MM, false, 0, 0);
+        lastLayout = JSON.parse(lastLayoutJson);
+        drawField(lastLayout);
+        updateHarness();
+      }
+
+      function showError(error) {
+        svg.replaceChildren();
+        const prior = pane.querySelector(".wasm-error");
+        if (prior) prior.remove();
+        const node = document.createElement("div");
+        node.className = "wasm-error";
+        const message = String(error && error.message ? error.message : error);
+        if (isLocalFilePage()) {
+          node.innerHTML = [
+            "<strong>Open from localhost</strong>",
+            "<span>Chrome blocks this file page from loading the shared MeloPresto WebAssembly module. ",
+            "Start a small server from the repo root, then open the matching localhost URL for ",
+            "<code>/sdk/examples/melopresto-jammer/index.html</code>.</span>"
+          ].join("");
+        } else {
+          node.textContent = message;
+        }
+        pane.appendChild(node);
+      }
+
+      pane.addEventListener("pointerdown", (event) => { handlePointer(event).catch(showError); });
+      pane.addEventListener("pointermove", (event) => { handlePointer(event).catch(showError); });
+      pane.addEventListener("pointerup", (event) => { handlePointer(event).catch(showError); });
+      pane.addEventListener("pointercancel", (event) => { handlePointer(event).catch(showError); });
+      pane.addEventListener("lostpointercapture", (event) => { handlePointer(event).catch(showError); });
+      pane.addEventListener("click", releaseAll);
+      window.addEventListener("pointerup", (event) => releasePointer(event.pointerId));
+      window.addEventListener("pointercancel", releaseAll);
+      window.addEventListener("lostpointercapture", releaseAll);
+      window.addEventListener("mouseup", releaseAll);
+      window.addEventListener("blur", releaseAll);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) releaseAll();
+      });
+      orientationToggle.addEventListener("click", toggleOrientation);
+      dimensionToggle.addEventListener("click", cycleDimensions);
+
+      ensureEngine()
+        .then(rebuildField)
+        .catch(showError);
+    })();
+  </script>
+</body>
+</html>

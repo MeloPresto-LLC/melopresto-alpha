@@ -1,0 +1,18 @@
+[package]
+name = "melo-theory"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+melo-chord = { path = "../melo-chord" }
+melo-intervals = { path = "../melo-intervals" }
+dt-lattice = { path = "../dt-lattice" }
+melo-octave = { path = "../melo-octave" }
+melo-note = { path = "../melo-note" }
+melo-note-class = { path = "../melo-note-class" }
+melo-scale = { path = "../melo-scale" }
+
+[lib]
+path = "src/lib.rs"

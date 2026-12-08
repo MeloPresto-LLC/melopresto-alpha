@@ -1,0 +1,18 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "surge-xt-1-midi-port",
+  "display_name": "Surge XT 1 on a MIDI port",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "surge-xt", "firmware_prefix": "1.", "route_prefix": null},
+  "facts": [
+    {"domain": "protocols", "key": "midi1", "value": true},
+    {"domain": "microtuning", "key": "mpe", "value": true},
+    {"domain": "resolution", "key": "midi1_pitch_bend_bits", "value": 14},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 2}
+  ],
+  "control_maps": [],
+  "source_evidence": ["sdk/conformance/realtime-export/evidence/phase-0-preflight.md#surge-xt", "evidence/phase-8-interoperability.md#surge-xt"]
+}

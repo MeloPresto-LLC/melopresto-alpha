@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<!--
+  MeloPresto Resonator  —  a MeloPresto-restyled reproduction of 2032's pitched
+  string-resonator definition (Prechtl & Milne, Dynamic Tonality 2032).
+
+  WHAT THIS IS
+  ------------
+  A standalone, double-clickable MeloPresto-canonical control component for the
+  string resonator: the controls that shape partial gains, decay, and
+  note-off damping before the signal reaches the body resonator.
+  Faithful in BEHAVIOR, not in pixels. Style/architecture reference:
+  the retired JiMS_TuningPanel.html prototype (no longer in the tree).
+
+  STATE (raw 2032 scalar values; engine-side transforms live at the engine
+  boundary, not in this UI):
+      { "resonator": {
+          "material": <0..200>, "brightness": <0..200>,
+          "decay": <1..200>, "note_off_decay": <0..100>,
+          "pluck_size": <0..100>, "pluck_position": <0..100>
+      } }
+  getState() returns the inner slice (no { resonator: ... } wrapper).
+  Subscribe via  comp.onChange(state => ...)  to drive an engine later.
+
+  NOTE — pluck_size / pluck_position live with the resonator in the UI
+  (they shape the string-gain comb), but the canonical .melosound groups
+  them under exciter.pluck; the aggregator remaps them. Intentional.
+
+  This file intentionally touches none of the engine/build files, and uses
+  no network, fetch, localStorage, external CSS/JS, or external fonts.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeloPresto Resonator</title>
+
+<!-- ===== JUI KIT (pasted verbatim from _Common_Conventions.md) ===== -->
+<style>
+:root{
+  --card:#fff; --ink:#1d2330; --muted:#6b7486; --line:#e3e7ef;
+  --accent:#3b6fe0; --accent-soft:#eaf0fd; --track:#eef1f7;
+  --major:#6f9bff; --minor:#ff8fb4; --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);
+  line-height:1.45;display:flex;justify-content:center;padding:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+  width:100%;max-width:560px}
+.panel h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.ctl{margin-bottom:13px}
+.ctl>label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.ctl .hint{color:var(--muted);font-weight:400;font-size:11px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;color:var(--ink);
+  padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.inline{display:flex;gap:10px}.inline .ctl{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:7px 4px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.readout{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+pre.state{margin:8px 0 0;background:#0f1422;color:#cfe0ff;border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:12px;overflow:auto}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;vertical-align:middle}
+</style>
+<script>
+const JUI = {
+  svg(tag, attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]); return e; },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  clone(v){ return typeof structuredClone==="function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)); },
+  scalar(v){ while(Array.isArray(v)) v = v.length ? v[0] : null; return v; }
+};
+</script>
+<!-- ===== END JUI KIT ===== -->
+
+<!-- component-local styling (sliders + value chips + collapsible hints) -->
+<style>
+.grp{margin-bottom:14px}
+.grp-title{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;
+  font-weight:700;margin:0 0 8px}
+.slid label{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:12px;font-weight:600;margin-bottom:4px;gap:8px}
+.slid .lab-sub{color:var(--muted);font-weight:400;font-size:11px}
+.slid .val{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border-radius:7px;padding:1px 7px;min-width:42px;text-align:center}
+details.hints{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+details.hints>summary{cursor:pointer;font-size:11.5px;color:var(--muted);font-weight:600;
+  list-style:none;user-select:none}
+details.hints>summary::-webkit-details-marker{display:none}
+details.hints>summary::before{content:"\25B8 ";color:var(--muted)}
+details.hints[open]>summary::before{content:"\25BE ";}
+.hints-body{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+.hints-body code{font-family:var(--mono);font-size:10.5px;color:var(--ink);
+  background:var(--track);border-radius:5px;padding:1px 5px}
+.hints-body .fml{display:block;margin:6px 0 0;color:var(--ink)}
+.acts{margin-top:6px}
+.acts button{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;
+  font-size:11.5px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.acts button:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="panel" id="panel">
+    <h1>MeloPresto Resonator <span class="pill">2032 string · restyled</span></h1>
+    <p class="sub">Pitched string-resonator definition: partial-gain comb, ring time and note-off damping before the body resonator. Faithful in behavior to Dynamic Tonality 2032.</p>
+    <div id="mount"></div>
+    <div class="readout">
+      <pre class="state" id="state"></pre>
+    </div>
+  </div>
+
+<!-- BEGIN MELO_COMPONENT_CLASS: MeloResonator -->
+<script>
+"use strict";
+/* ----------------------------------------------------------------------------
+   MeloResonator — the 2032 pitched string-resonator controls.
+
+   2032 varnames (verified against the private source trace and preset data):
+     Material, Brightness, Decay, NoteOffDecay, PluckSize, PluckPosition.
+
+   Canonical state slice (raw 2032 scalar values):
+     { material, brightness, decay, note_off_decay, pluck_size, pluck_position }
+
+   Ranges marked "2032" follow source UI/preset evidence. Ranges marked
+   "MeloPresto extension" intentionally preserve wider interoperable editing.
+---------------------------------------------------------------------------- */
+class MeloResonator {
+  static KEY = "resonator";
+  static OWNS = ["resonator.*"];
+
+  static DEFAULTS = {
+    material: 40,
+    brightness: 0,
+    decay: 40,
+    note_off_decay: 9,
+    pluck_size: 100,
+    pluck_position: 50
+  };
+
+  // path: { label, min, max, step, default, unit, source, help }
+  static DESCRIPTOR = {
+    "resonator.material": {
+      label: "Material", min: 0, max: 200, step: 1, default: 40,
+      unit: "raw 2032 (0..200)", source: "2032:Material",
+      help: "Frequency-dependent decay slope: how much faster high partials die than low ones."
+    },
+    "resonator.brightness": {
+      label: "Brightness", min: 0, max: 200, step: 1, default: 0,
+      unit: "raw 2032 (0..200)", source: "2032:Brightness",
+      help: "Spectral tilt of the string-gain comb (br = brightness / 100 in the gain formula)."
+    },
+    "resonator.decay": {
+      label: "Decay", min: 1, max: 200, step: 1, default: 40,
+      unit: "raw 2032 (1..200)", source: "2032:Decay",
+      help: "Overall ring time; larger = longer sustain. Min 1 avoids divide-by-zero in the rate formula."
+    },
+    "resonator.note_off_decay": {
+      label: "Note-off decay", min: 0, max: 100, step: 1, default: 9,
+      unit: "MeloPresto extension (2032 UI 1..30; presets to 40)", source: "2032:NoteOffDecay + MeloPresto extension",
+      help: "Release damping: extra decay rate added once the key is released. Values outside the 2032 UI range are MeloPresto extensions."
+    },
+    "resonator.pluck_size": {
+      label: "Pluck size", min: 0, max: 100, step: 1, default: 100,
+      unit: "raw 2032 % (0..100)", source: "2032:PluckSize",
+      help: "Comb-vs-power blend (size = pluck_size / 100): crossfade between the comb shape and a smooth power law."
+    },
+    "resonator.pluck_position": {
+      label: "Pluck position", min: 50, max: 99, step: 1, default: 50,
+      unit: "2032 (50..99)", source: "2032:PluckPosition",
+      help: "Comb notches (pos = pluck_position / 100): where along the string it is excited."
+    }
+  };
+
+  static _instances = new Set();
+  static _pluckPositionAvailable = false;
+
+  static patchFromSchema(schemaArray) {
+    if (!Array.isArray(schemaArray)) return false;
+    const entry = schemaArray.find(e => e.id === "exciter.pluck_position");
+    if (!entry) return false;
+    const min = Number(entry.min);
+    const max = Number(entry.max);
+    if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) return false;
+    const d = MeloResonator.DESCRIPTOR["resonator.pluck_position"];
+    // The Kernel states the range. A sound states its own pluck position, so
+    // the schema carries no default for it; this panel keeps its own starting
+    // position, held inside the Kernel's range.
+    const def = Math.min(max, Math.max(min, Number(d.default)));
+    d.min = min; d.max = max; d.default = def;
+    MeloResonator.DEFAULTS.pluck_position = def;
+    MeloResonator._instances.forEach(inst => inst._applyPluckPositionDescriptor());
+    return true;
+  }
+
+  static setPluckPositionAvailable(flag) {
+    MeloResonator._pluckPositionAvailable = flag === true;
+    MeloResonator._instances.forEach(inst => inst._applyPluckPositionDescriptor());
+  }
+
+  // 2032 PascalCase field -> canonical path (secondary load path; primary is .melosound)
+  static SOURCE_MAP = {
+    Material: "resonator.material",
+    Brightness: "resonator.brightness",
+    Decay: "resonator.decay",
+    NoteOffDecay: "resonator.note_off_decay",
+    PluckSize: "resonator.pluck_size",
+    PluckPosition: "resonator.pluck_position"
+  };
+
+  // local key -> descriptor path
+  static _PATH(key){ return "resonator." + key; }
+
+  // UI layout: two groups of three sliders.
+  static _GROUPS = [
+    { title: "Decay & damping", keys: ["material", "decay", "note_off_decay"] },
+    { title: "Spectrum & pluck", keys: ["brightness", "pluck_size", "pluck_position"] }
+  ];
+
+  constructor(mountEl, opts = {}) {
+    this.mount = (typeof mountEl === "string") ? document.getElementById(mountEl) : mountEl;
+    this.listeners = [];
+    this.inputs = {};   // key -> <input type=range>
+    this.vals = {};     // key -> value chip element
+    this.state = JUI.clone(MeloResonator.DEFAULTS);
+    if (opts.state) this._merge(opts.state);
+    MeloResonator._instances.add(this);
+    this._build();
+    this._applyPluckPositionDescriptor();
+    this._render();
+  }
+
+  _build() {
+    const root = document.createElement("div");
+
+    MeloResonator._GROUPS.forEach((grp) => {
+      const g = document.createElement("div");
+      g.className = "grp";
+      const t = document.createElement("p");
+      t.className = "grp-title";
+      t.textContent = grp.title;
+      g.appendChild(t);
+
+      grp.keys.forEach((key) => {
+        const d = MeloResonator.DESCRIPTOR[MeloResonator._PATH(key)];
+        const wrap = document.createElement("div");
+        wrap.className = "ctl slid";
+
+        const lab = document.createElement("label");
+        lab.setAttribute("for", "rz-" + key);
+        const left = document.createElement("span");
+        left.innerHTML = d.label + ' <span class="lab-sub">' + this._subLabel(key) + "</span>";
+        const val = document.createElement("span");
+        val.className = "val";
+        val.id = "rz-val-" + key;
+        lab.appendChild(left);
+        lab.appendChild(val);
+        wrap.appendChild(lab);
+
+        const r = document.createElement("input");
+        r.type = "range";
+        r.id = "rz-" + key;
+        r.min = d.min; r.max = d.max; r.step = d.step;
+        r.value = this.state[key];
+        if (key === "pluck_position") r.disabled = !MeloResonator._pluckPositionAvailable;
+        r.addEventListener("input", () => this._onInput(key, r.value));
+        wrap.appendChild(r);
+
+        this.inputs[key] = r;
+        this.vals[key] = val;
+        g.appendChild(wrap);
+      });
+
+      root.appendChild(g);
+    });
+
+    // collapsible formula hints (muted, secondary — not the dominant UI)
+    const det = document.createElement("details");
+    det.className = "hints";
+    const sum = document.createElement("summary");
+    sum.textContent = "Resonator formulas (reference)";
+    det.appendChild(sum);
+    const body = document.createElement("div");
+    body.className = "hints-body";
+    body.innerHTML =
+      "Labelling/reference only — no DSP runs in this component. " +
+      "With <code>br = brightness/100</code>, <code>size = pluck_size/100</code>, " +
+      "<code>pos = pluck_position/100</code>:" +
+      '<span class="fml"><code>rate[n] = (freq * 0.0034)^(Material/100) * ln(1000) / (Decay/10)</code></span>' +
+      '<span class="fml"><code>note-off rate = rate[n] + NoteOffDecay</code></span>' +
+      '<span class="fml"><code>gain[n] = size*comb[n] + (1-size)*n^(-br)</code></span>' +
+      '<span class="fml"><code>comb[n] = |sin(pi*pos*n)| / (|sin(pi*pos)|*n^(2*pos+br-1))</code></span>';
+    det.appendChild(body);
+    root.appendChild(det);
+
+    // reset action
+    const acts = document.createElement("div");
+    acts.className = "acts";
+    const rb = document.createElement("button");
+    rb.type = "button";
+    rb.textContent = "Reset to defaults";
+    rb.addEventListener("click", () => this.reset());
+    acts.appendChild(rb);
+    root.appendChild(acts);
+
+    this.mount.appendChild(root);
+  }
+
+  // short, musical sub-labels per the unit prompt
+  _subLabel(key) {
+    switch (key) {
+      case "material": return "decay slope vs. freq";
+      case "decay": return "ring time";
+      case "note_off_decay": return "release damping";
+      case "brightness": return "spectral tilt";
+      case "pluck_size": return "comb ↔ power blend";
+      case "pluck_position": return "comb notches";
+      default: return "";
+    }
+  }
+
+  // ---- internal update path -------------------------------------------------
+  _onInput(key, raw) {
+    const d = MeloResonator.DESCRIPTOR[MeloResonator._PATH(key)];
+    let v = Number(raw);
+    if (!Number.isFinite(v)) v = d.default;
+    v = JUI.clamp(Math.round(v / d.step) * d.step, d.min, d.max);
+    this.state[key] = v;
+    this._reflect(key);
+    this._emit();
+  }
+
+  // deep-merge known keys only, clamped to DESCRIPTOR; takes leading scalar of arrays
+  _merge(partial) {
+    if (!partial || typeof partial !== "object") return;
+    // accept either the inner slice or a { resonator: {...} } wrapper
+    const slice = (partial.resonator && typeof partial.resonator === "object")
+      ? partial.resonator : partial;
+    for (const key in MeloResonator.DEFAULTS) {
+      if (!Object.prototype.hasOwnProperty.call(slice, key)) continue;
+      const d = MeloResonator.DESCRIPTOR[MeloResonator._PATH(key)];
+      let v = JUI.scalar(slice[key]);
+      v = Number(v);
+      if (!Number.isFinite(v)) continue;
+      v = JUI.clamp(Math.round(v / d.step) * d.step, d.min, d.max);
+      this.state[key] = v;
+    }
+  }
+
+  _reflect(key) {
+    const r = this.inputs[key];
+    if (r && Number(r.value) !== this.state[key]) r.value = this.state[key];
+    if (this.vals[key]) this.vals[key].textContent = this.state[key];
+  }
+
+  _applyPluckPositionDescriptor() {
+    const d = MeloResonator.DESCRIPTOR["resonator.pluck_position"];
+    const r = this.inputs.pluck_position;
+    if (r) {
+      r.min = d.min;
+      r.max = d.max;
+      r.step = d.step;
+      r.disabled = !MeloResonator._pluckPositionAvailable;
+    }
+    const current = Number(this.state.pluck_position);
+    const next = Number.isFinite(current)
+      ? JUI.clamp(Math.round(current / d.step) * d.step, d.min, d.max)
+      : d.default;
+    this.state.pluck_position = next;
+    this._reflect("pluck_position");
+  }
+
+  _render() {
+    for (const key in MeloResonator.DEFAULTS) this._reflect(key);
+    const out = document.getElementById("state");
+    if (out) out.textContent = JSON.stringify({ resonator: this.state }, null, 2);
+  }
+
+  _emit() {
+    this._render();
+    const snap = this.getState();
+    this.listeners.forEach((fn) => fn(snap));
+  }
+
+  // ---- public API -----------------------------------------------------------
+  getState() { return JUI.clone(this.state); }
+
+  setState(partial, options = {}) {
+    const emit = options.emit === true;
+    this._merge(partial);
+    if (emit) { this._emit(); }
+    else { this._render(); }
+    return this;
+  }
+
+  onChange(fn) { if (typeof fn === "function") this.listeners.push(fn); return this; }
+
+  reset(options = {}) {
+    const emit = options.emit !== false; // defaults true
+    this.state = JUI.clone(MeloResonator.DEFAULTS);
+    if (emit) { this._emit(); }
+    else { this._render(); }
+    return this;
+  }
+}
+</script>
+<!-- END MELO_COMPONENT_CLASS: MeloResonator -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<script>
+"use strict";
+// Demo harness — instantiate against #mount and expose for console / wiring.
+window.meloResonator = new MeloResonator(document.getElementById("mount"))
+  .onChange((s) => {
+    // Wire here later, e.g. engine.setResonator(s). For now the JSON readout shows it.
+  });
+</script>
+<!-- END MELO_COMPONENT_DEMO -->
+</body>
+</html>

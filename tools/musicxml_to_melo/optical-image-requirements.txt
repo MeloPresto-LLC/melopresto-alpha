@@ -1,0 +1,3 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+Pillow==12.3.0

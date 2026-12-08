@@ -1,0 +1,61 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "jianpu-numeric",
+  "display_name": "Jianpu numeric",
+  "tradition": "Jianpu / Cheve / numbered musical notation",
+  "description": "Relative numeric scale-degree labels with stack-of-fifths spelling fixed by MeloPresto m5 sign.",
+  "language": "zxx",
+  "script": "Zyyy",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "♭♭4",
+    "Du": "♭♭1",
+    "Su": "♭♭5",
+    "Ru": "♭♭2",
+    "Lu": "♭♭6",
+    "Mu": "♭♭3",
+    "Tu": "♭♭7",
+    "Fe": "♭4",
+    "De": "♭1",
+    "Se": "♭5",
+    "Ra": "♭2",
+    "Le": "♭6",
+    "Me": "♭3",
+    "Te": "♭7",
+    "Fa": "4",
+    "Do": "1",
+    "So": "5",
+    "Re": "2",
+    "La": "6",
+    "Mi": "3",
+    "Ti": "7",
+    "Fi": "♯4",
+    "Di": "♯1",
+    "Si": "♯5",
+    "Ri": "♯2",
+    "Li": "♯6",
+    "My": "♯3",
+    "Ty": "♯7",
+    "Fy": "♯♯4",
+    "Dy": "♯♯1",
+    "Sy": "♯♯5",
+    "Ry": "♯♯2",
+    "Ly": "♯♯6",
+    "Mw": "♯♯3",
+    "Tw": "♯♯7"
+  },
+  "source_notes": [
+    "Derived from the complete Jianpu/Cheve table in Results_NoteNameResearch.md.",
+    "Research table used the old m5=+10 Di canonical reference; this pack keys that note class as Ty."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 6.1"
+  ]
+}

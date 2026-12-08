@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.25)
+project(MeloPrestoVst3Host VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if(NOT EXISTS "${MELO_VST3_SDK}/CMakeLists.txt")
+  message(FATAL_ERROR "MELO_VST3_SDK must point to the pinned VST3 SDK")
+endif()
+# ODDSound's MTS-ESP master source (https://github.com/ODDSound/MTS-ESP, commit
+# f214739), fetched by tools/build_shujaa_audio.sh: the host can be the master
+# of ODDSound's shared tuning table.
+if(NOT EXISTS "${MELO_MTS_ESP_SDK}/Master/libMTSMaster.cpp")
+  message(FATAL_ERROR "MELO_MTS_ESP_SDK must point to the pinned MTS-ESP sources")
+endif()
+set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_CREATE_PLUGIN_LINK OFF CACHE BOOL "" FORCE)
+set(vst3sdk_SOURCE_DIR "${MELO_VST3_SDK}")
+add_subdirectory("${MELO_VST3_SDK}" "vst3sdk" EXCLUDE_FROM_ALL)
+smtg_enable_vst3_sdk()
+set(module_loader "${MELO_VST3_SDK}/public.sdk/source/vst/hosting/module_linux.cpp")
+if(APPLE)
+  set(module_loader "${MELO_VST3_SDK}/public.sdk/source/vst/hosting/module_mac.mm")
+  set_source_files_properties("${module_loader}" PROPERTIES COMPILE_FLAGS "-fobjc-arc")
+elseif(WIN32)
+  set(module_loader "${MELO_VST3_SDK}/public.sdk/source/vst/hosting/module_win32.cpp")
+endif()
+add_library(melo_vst3_host SHARED host.cpp
+  "${MELO_VST3_SDK}/public.sdk/source/vst/hosting/plugprovider.cpp"
+  "${MELO_VST3_SDK}/public.sdk/source/common/memorystream.cpp"
+  "${module_loader}"
+  "${MELO_MTS_ESP_SDK}/Master/libMTSMaster.cpp")
+set_source_files_properties("${MELO_MTS_ESP_SDK}/Master/libMTSMaster.cpp" PROPERTIES COMPILE_FLAGS "-fvisibility=hidden -w")
+target_include_directories(melo_vst3_host PRIVATE "${MELO_MTS_ESP_SDK}/Master")
+target_link_libraries(melo_vst3_host PRIVATE sdk_hosting base pluginterfaces ${CMAKE_DL_LIBS})
+if(APPLE)
+  target_link_libraries(melo_vst3_host PRIVATE "-framework CoreFoundation" "-framework Foundation" "-framework Cocoa")
+endif()
+target_compile_options(melo_vst3_host PRIVATE -Wall -Wextra)
+add_executable(melo_vst3_host_test host_test.cpp)
+target_link_libraries(melo_vst3_host_test PRIVATE melo_vst3_host)
+option(MELO_HOST_EFFECT_TEST "Build the upstream sample-accurate gain acceptance fixture" OFF)
+if(MELO_HOST_EFFECT_TEST)
+  set(gain_source "${MELO_VST3_SDK}/public.sdk/samples/vst/again_sampleaccurate/source")
+  smtg_add_vst3plugin(again-sample-accurate
+    "${gain_source}/agsa_controller.cpp" "${gain_source}/agsa_factory.cpp"
+    "${gain_source}/agsa_processor.cpp" "${gain_source}/tutorial.cpp"
+    "${MELO_VST3_SDK}/public.sdk/source/vst/utility/test/sampleaccuratetest.cpp"
+    "${MELO_VST3_SDK}/public.sdk/source/vst/utility/test/rttransfertest.cpp")
+  target_link_libraries(again-sample-accurate PRIVATE sdk sdk_hosting)
+  smtg_target_configure_version_file(again-sample-accurate)
+  if(APPLE)
+    smtg_target_set_bundle(again-sample-accurate BUNDLE_IDENTIFIER "com.steinberg.vst3.again-sample-accurate" COMPANY_NAME "Steinberg Media Technologies")
+  endif()
+  add_executable(melo_vst3_effect_test effect_test.cpp)
+  target_link_libraries(melo_vst3_effect_test PRIVATE melo_vst3_host)
+  smtg_add_vst3plugin(melo-midi-fixture midi_fixture.cpp)
+  target_link_libraries(melo-midi-fixture PRIVATE sdk)
+  if(APPLE)
+    smtg_target_set_bundle(melo-midi-fixture BUNDLE_IDENTIFIER "org.melopresto.midi-fixture" COMPANY_NAME "MeloPresto")
+  endif()
+  add_executable(melo_vst3_midi_test midi_test.cpp)
+  target_link_libraries(melo_vst3_midi_test PRIVATE melo_vst3_host)
+  # Reads the MTS-ESP table back through ODDSound's client source.
+  add_executable(melo_vst3_mts_test mts_test.cpp "${MELO_MTS_ESP_SDK}/Client/libMTSClient.cpp")
+  set_source_files_properties("${MELO_MTS_ESP_SDK}/Client/libMTSClient.cpp" PROPERTIES COMPILE_FLAGS "-w")
+  target_include_directories(melo_vst3_mts_test PRIVATE "${MELO_MTS_ESP_SDK}/Client")
+  target_link_libraries(melo_vst3_mts_test PRIVATE melo_vst3_host ${CMAKE_DL_LIBS})
+  smtg_add_vst3plugin(melo-latency-fixture latency_fixture.cpp)
+  target_link_libraries(melo-latency-fixture PRIVATE sdk)
+  if(APPLE)
+    smtg_target_set_bundle(melo-latency-fixture BUNDLE_IDENTIFIER "org.melopresto.latency-fixture" COMPANY_NAME "MeloPresto")
+  endif()
+endif()

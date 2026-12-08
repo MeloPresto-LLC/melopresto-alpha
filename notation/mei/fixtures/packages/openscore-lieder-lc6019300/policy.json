@@ -1,0 +1,8 @@
+{
+  "policy_version": "openscore-lieder-v3.0.0-automatic-analysis-fixture-v1",
+  "frozen": null,
+  "adjudication_mode": "literal-source",
+  "supplied_decisions": [],
+  "source_adoption": "literal-source",
+  "reference_register_policy": "preserve-opening-reference-octave"
+}

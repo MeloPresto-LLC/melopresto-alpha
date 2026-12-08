@@ -1,0 +1,25 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "surge-xt-1",
+  "display_name": "Surge XT 1",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "Surge XT", "firmware_prefix": "1.", "route_prefix": "vst3"},
+  "facts": [
+    {"domain": "protocols", "key": "vst3_note_events", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT.measured.json#t0_key69_plain"},
+    {"domain": "microtuning", "key": "vst3_note_on_tuning", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT.measured.json#t1_key69_noteon_tuning_plus50"},
+    {"domain": "microtuning", "key": "vst3_tuning_expression", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT.measured.json#t3_key69_expr_plus50_at_start"},
+    {"domain": "microtuning", "key": "mpe", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mpe_enable", "value": "configuration_message", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT.measured.json#t9_two_channels_two_bends"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 12, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT_mpe.measured.json#m3_mpe_range_set_to_1200"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_settable", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT_mpe.measured.json#m3_mpe_range_set_to_1200"},
+    {"domain": "ordering", "key": "mpe_pitch_bend_follows_note_on", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT_mpe.measured.json#m1_mpe_bend_before_note"},
+    {"domain": "ordering", "key": "note_identity", "value": "channel_and_key", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/Surge_XT_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mts_esp_client", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/surge-xt-mts.measured.json#s1_mts_all_keys_plus50; sdk/conformance/realtime-export/results/stage4-probe/surge-xt-mts.measured.json#s3_mts_one_key_minus31"},
+    {"domain": "microtuning", "key": "mts_esp_held_note_follows", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/surge-xt-mts.measured.json#s2_mts_held_note_retuned"},
+    {"domain": "microtuning", "key": "mts_esp_per_channel", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/surge-xt-mts.measured.json#s4_mts_two_channels_two_tunings; sdk/conformance/realtime-export/results/stage4-probe/surge-xt-mts.measured.json#s7_mts_one_channel_table"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage1-facts.json#surge-xt-1", "sdk/conformance/realtime-export/results/stage1-e2e.json#surge-xt-1", "sdk/conformance/realtime-export/results/stage4-facts.json#surge-xt-1"]
+}

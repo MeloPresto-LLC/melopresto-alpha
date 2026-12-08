@@ -1,0 +1,1007 @@
+{
+ "profiles": [
+  {
+   "profile_id": "six-sines-1",
+   "display_name": "Six Sines 1",
+   "plugin": {
+    "name": "Six Sines",
+    "version_prefix": "1.",
+    "measured_version": "1.2.0.18ecb36"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "six-sines",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": true,
+     "evidence": [
+      {
+       "run": "six-sines",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": true,
+     "evidence": [
+      {
+       "run": "six-sines",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "evidence": [
+      {
+       "run": "six-sines_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "note_id",
+     "evidence": [
+      {
+       "run": "six-sines",
+       "test": "t7_two_notes_same_key",
+       "window": "early",
+       "would_show": [
+        0.0,
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "uhhyou-envelopedsine-0",
+   "display_name": "Uhhyou EnvelopedSine 0",
+   "plugin": {
+    "name": "EnvelopedSine",
+    "version_prefix": "0.1.",
+    "measured_version": "0.1.29.29"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "uhhyou-EnvelopedSine",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": true,
+     "evidence": [
+      {
+       "run": "uhhyou-EnvelopedSine",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "uhhyou-EnvelopedSine",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "evidence": [
+      {
+       "run": "uhhyou-EnvelopedSine",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "note_id",
+     "evidence": [
+      {
+       "run": "uhhyou-EnvelopedSine",
+       "test": "t7_two_notes_same_key",
+       "window": "early",
+       "would_show": [
+        0.0,
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "uhhyou-syncsawsynth-0",
+   "display_name": "Uhhyou SyncSawSynth 0",
+   "plugin": {
+    "name": "SyncSawSynth",
+    "version_prefix": "0.1.",
+    "measured_version": "0.1.33.33"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "uhhyou-SyncSawSynth",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": true,
+     "evidence": [
+      {
+       "run": "uhhyou-SyncSawSynth",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "uhhyou-SyncSawSynth",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "evidence": [
+      {
+       "run": "uhhyou-SyncSawSynth",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "note_id",
+     "evidence": [
+      {
+       "run": "uhhyou-SyncSawSynth",
+       "test": "t7_two_notes_same_key",
+       "window": "early",
+       "would_show": [
+        0.0,
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "uhhyou-iterativesincluster-0",
+   "display_name": "Uhhyou IterativeSinCluster 0",
+   "plugin": {
+    "name": "IterativeSinCluster",
+    "version_prefix": "0.1.",
+    "measured_version": "0.1.31.31"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "e2e_check": "reference"
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": true,
+     "evidence": [
+      {
+       "e2e_check": "plus_50"
+      },
+      {
+       "e2e_check": "minus_31_2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "surge-xt-1",
+   "display_name": "Surge XT 1",
+   "plugin": {
+    "name": "Surge XT",
+    "version_prefix": "1.",
+    "measured_version": "1.3.4"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "Surge_XT",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": false,
+     "evidence": [
+      {
+       "run": "Surge_XT",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "Surge_XT",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "evidence": [
+      {
+       "run": "Surge_XT_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "configuration_message",
+     "evidence": [
+      {
+       "run": "Surge_XT",
+       "test": "t9_two_channels_two_bends",
+       "window": "early",
+       "would_show": [
+        0.0,
+        100.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 12,
+     "evidence": [
+      {
+       "run": "Surge_XT_mpe",
+       "test": "m3_mpe_range_set_to_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": true,
+     "evidence": [
+      {
+       "run": "Surge_XT_mpe",
+       "test": "m3_mpe_range_set_to_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": false,
+     "evidence": [
+      {
+       "run": "Surge_XT_mpe",
+       "test": "m1_mpe_bend_before_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "evidence": [
+      {
+       "run": "Surge_XT_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "dexed-1",
+   "display_name": "Dexed 1",
+   "plugin": {
+    "name": "Dexed",
+    "version_prefix": "1.",
+    "measured_version": "1.1.0"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "dexed",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": false,
+     "evidence": [
+      {
+       "run": "dexed",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "dexed",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "evidence": [
+      {
+       "run": "dexed_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "already_on",
+     "evidence": [
+      {
+       "run": "dexed_delay_no_mcm",
+       "test": "d1_bend_1_samples_after_note_on",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 24,
+     "evidence": [
+      {
+       "run": "dexed_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": false,
+     "evidence": [
+      {
+       "run": "dexed_mpe",
+       "test": "m3_mpe_range_set_to_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": true,
+     "evidence": [
+      {
+       "run": "dexed_mpe",
+       "test": "m1_mpe_bend_before_note",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": false
+      },
+      {
+       "run": "dexed_delay_no_mcm",
+       "test": "d0_bend_0_samples_after_note_on",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      },
+      {
+       "run": "dexed_delay_no_mcm",
+       "test": "d1_bend_1_samples_after_note_on",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "evidence": [
+      {
+       "run": "dexed_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "ob-xf-nightly",
+   "display_name": "OB-Xf nightly (1.1)",
+   "plugin": {
+    "name": "OB-Xf",
+    "version_prefix": "1.1.",
+    "measured_version": "1.1.0.692 (nightly 2026-11-22, d5719be)"
+   },
+   "measured_on": "2026-11-23",
+   "tolerance_cents": 5.0,
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": false,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "configuration_message",
+     "evidence": [
+      {
+       "run": "ob-xf-nightly",
+       "test": "t9_two_channels_two_bends",
+       "window": "early",
+       "would_show": [
+        0.0,
+        100.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 12,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly_mpe",
+       "test": "m3_mpe_range_set_to_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": true,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly_mpe",
+       "test": "m3_mpe_range_set_to_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": true,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly_mpe",
+       "test": "m1_mpe_bend_before_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      },
+      {
+       "run": "ob-xf-nightly_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "evidence": [
+      {
+       "run": "ob-xf-nightly_mpe",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "melopresto-synth",
+   "display_name": "MeloPresto Synth",
+   "category": "melo_compatible",
+   "plugin": {
+    "name": "MeloPresto Synth",
+    "version_prefix": "0.",
+    "measured_version": "0.1.0"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "MeloPresto_Synth",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": true,
+     "evidence": [
+      {
+       "run": "MeloPresto_Synth",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": true,
+     "evidence": [
+      {
+       "run": "MeloPresto_Synth",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "evidence": [
+      {
+       "run": "MeloPresto_Synth",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "note_id",
+     "evidence": [
+      {
+       "run": "MeloPresto_Synth",
+       "test": "t7_two_notes_same_key",
+       "window": "early",
+       "would_show": [
+        0.0,
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "actuate-1",
+   "display_name": "Actuate 1",
+   "plugin": {
+    "name": "Actuate",
+    "version_prefix": "1.",
+    "measured_version": "1.4.5"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "vst3_note_events",
+     "value": true,
+     "evidence": [
+      {
+       "run": "actuate",
+       "test": "t0_key69_plain",
+       "window": "early",
+       "would_show": [
+        0.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_note_on_tuning",
+     "value": false,
+     "evidence": [
+      {
+       "run": "actuate",
+       "test": "t1_key69_noteon_tuning_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "vst3_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "actuate",
+       "test": "t3_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "evidence": [
+      {
+       "run": "actuate",
+       "test": "m2_mpe_bend_after_note",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

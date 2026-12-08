@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- notehead-double-flat: canonical MeloPresto Staff glyph source (generated file).
+     Rule: The notehead square (half-side 200), edge-up orientation: two steps flat-wise from natural.
+     Provenance: Constructed programmatically for the JiMS Foundation, 2026-08-13, from the documented geometric rules in melo-staff/src/glyphs.rs (tool: this Rust source; author of record: Jim Plamondon, JiMS Foundation; construction executed by Claude under owner direction). No third-party outline was traced or copied.
+     Regenerate: cargo run -p staff-glyph-export (writes crates/melo-staff/assets/glyphs/) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<rect width="1000" height="1000" fill="white"/>
+<path fill="black" d="M 300.0 300.0 L 700.0 300.0 L 700.0 700.0 L 300.0 700.0 Z"/>
+</svg>

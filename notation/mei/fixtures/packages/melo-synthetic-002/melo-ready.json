@@ -1,0 +1,351 @@
+{
+  "schema": "melopresto.melo-ready.v1",
+  "work": {
+    "id": "melo-synthetic-002",
+    "movement_id": "one",
+    "edition_id": "test",
+    "title": "Explicit MEI carrier fixture 002",
+    "coverage": "complete-work",
+    "profile": "complete-score"
+  },
+  "resources": [
+    {
+      "id": "score",
+      "role": "standard-score",
+      "uri": "score.musicxml",
+      "sha256": "c58bce91171461cc61391ad135d6b492b96d9584ed29490da90af4a18983ee5b",
+      "producer": {
+        "name": "test",
+        "version": "1"
+      }
+    }
+  ],
+  "anchors": {
+    "score_resource_id": "score",
+    "score_map": {
+      "notes": [
+        {
+          "id": "P1:m1:n1",
+          "part": "P1",
+          "voice": "1",
+          "staff": 1,
+          "measure": 1,
+          "measure_number": "1",
+          "order": 1,
+          "at": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "duration": {
+            "numerator": 1,
+            "denominator": 4
+          },
+          "kind": "pitch",
+          "grace": false,
+          "chord": false,
+          "ties": [],
+          "pitch": {
+            "step": "C",
+            "alter": "0",
+            "octave": "4"
+          }
+        },
+        {
+          "id": "P1:m1:n2",
+          "part": "P1",
+          "voice": "1",
+          "staff": 1,
+          "measure": 1,
+          "measure_number": "1",
+          "order": 2,
+          "at": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "duration": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "kind": "pitch",
+          "grace": false,
+          "chord": false,
+          "ties": [],
+          "pitch": {
+            "step": "G",
+            "alter": "0",
+            "octave": "4"
+          }
+        },
+        {
+          "id": "P1:m2:n1",
+          "part": "P1",
+          "voice": "1",
+          "staff": 1,
+          "measure": 2,
+          "measure_number": "2",
+          "order": 1,
+          "at": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "duration": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "kind": "pitch",
+          "grace": false,
+          "chord": false,
+          "ties": [],
+          "pitch": {
+            "step": "C",
+            "alter": "0",
+            "octave": "4"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "part": "P1",
+          "ordinal": 1,
+          "number": "1",
+          "at": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "duration": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        {
+          "part": "P1",
+          "ordinal": 2,
+          "number": "2",
+          "at": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "duration": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        }
+      ],
+      "duration": {
+        "numerator": 2,
+        "denominator": 1
+      }
+    },
+    "source_maps": [],
+    "occurrence_map": []
+  },
+  "reference_timeline": {
+    "initial_pitch": {
+      "alter": 0,
+      "octave": 4,
+      "step": "D"
+    },
+    "relative_key_changes": []
+  },
+  "configurations": [
+    {
+      "id": "voice",
+      "part": "P1",
+      "staff": 1,
+      "states": [
+        {
+          "at": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "context_id": "context:0",
+          "decision_id": "opening",
+          "configuration": {
+            "collection_rotation": 0,
+            "embedding": {
+              "large_steps": 5,
+              "small_steps": 2
+            },
+            "extent": {
+              "lower": {
+                "nGen": -2,
+                "nPer": 1
+              },
+              "upper": {
+                "nGen": -2,
+                "nPer": 2
+              }
+            },
+            "generator_cents": 700.0,
+            "mode_rotation": 0,
+            "period_cents": 1200.0,
+            "scale": [
+              "M2",
+              "m2",
+              "M2",
+              "M2",
+              "M2",
+              "m2",
+              "M2"
+            ],
+            "schema": "melostaff-v3"
+          }
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "melody_note_ids": [
+      "P1:m1:n1",
+      "P1:m1:n2",
+      "P1:m2:n1"
+    ],
+    "unpitched": "preserve",
+    "staves": [
+      {
+        "part": "P1",
+        "staff": 1,
+        "target_instrument": "jammer"
+      }
+    ]
+  },
+  "harmonies": [
+    {
+      "id": "harmony:0",
+      "start": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "end": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "decision_id": "select:harmony:0",
+      "kind": "chord",
+      "root": {
+        "step": "C",
+        "alter": 0,
+        "octave": 4
+      },
+      "bass": {
+        "step": "C",
+        "alter": 0,
+        "octave": 4
+      },
+      "members": [
+        {
+          "step": "C",
+          "alter": 0,
+          "octave": 4
+        },
+        {
+          "step": "E",
+          "alter": 0,
+          "octave": 4
+        },
+        {
+          "step": "G",
+          "alter": 0,
+          "octave": 4
+        }
+      ],
+      "additions": [],
+      "omissions": [],
+      "application_base": null,
+      "function": null,
+      "source": {
+        "label": "Explicit synthetic C",
+        "resource_id": "score"
+      },
+      "observed_note_ids": [
+        "P1:m1:n1",
+        "P1:m1:n2",
+        "P1:m2:n1"
+      ],
+      "staff_id": "voice"
+    }
+  ],
+  "candidate_stack": {
+    "opening": {
+      "id": "context:0",
+      "reference_id": "{\"alter\": 0, \"octave\": 4, \"step\": \"D\"}",
+      "collection_id": "{\"collection_rotation\": 0, \"embedding\": {\"large_steps\": 5, \"small_steps\": 2}, \"scale\": [\"M2\", \"m2\", \"M2\", \"M2\", \"M2\", \"m2\", \"M2\"]}",
+      "mode_id": "Do"
+    },
+    "home": null,
+    "history": {
+      "opening_context_id": "context:0",
+      "home_context_id": null,
+      "complete_work": true,
+      "events": [],
+      "open_frames": [],
+      "decision_revisions": []
+    }
+  },
+  "decisions": [
+    {
+      "id": "opening",
+      "dimension": "configuration",
+      "at": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "revision": 1,
+      "policy_version": "test-policy-1",
+      "reason": "Independent fixture selection",
+      "evidence_ids": [
+        "score"
+      ],
+      "confidence": 1.0,
+      "selected_id": "context:0"
+    },
+    {
+      "id": "select:harmony:0",
+      "dimension": "harmony",
+      "at": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "revision": 1,
+      "policy_version": "test-policy-1",
+      "reason": "Independent fixture selection",
+      "evidence_ids": [
+        "score"
+      ],
+      "confidence": 1.0,
+      "selected_id": "harmony:0"
+    }
+  ],
+  "derivation_policy": {
+    "kernel_contract": "melopresto.melo-ready-derivation.v1",
+    "naming_contract": "melo.chord-evidence.v1",
+    "melody_scope": "explicit source melody",
+    "ambit_reference": {
+      "staff_id": "voice",
+      "at": {
+        "numerator": 0,
+        "denominator": 1
+      }
+    },
+    "extent": "kernel-fit-source-notes",
+    "spelling": "preserve-source",
+    "source_pitch_treatment": "written-pitch-evidence"
+  },
+  "provenance": {
+    "producer": "independent test",
+    "policy_version": "test-policy-1",
+    "tools": [
+      {
+        "name": "fixture",
+        "version": "1"
+      }
+    ],
+    "parameters": {},
+    "evidence_ids": [
+      "score"
+    ],
+    "associated_mei_id": null
+  },
+  "tonal_candidates": [],
+  "tuning_trajectories": []
+}

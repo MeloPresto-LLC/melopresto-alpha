@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: CC0-1.0
+
+partitura==1.9.0

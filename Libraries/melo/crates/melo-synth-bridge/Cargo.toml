@@ -1,0 +1,45 @@
+[package]
+name = "melo-synth-bridge"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Platform audio hosts for the MeloPresto engine: the MeloPresto Synth typed C ABI (melo_synth module, over melo-api) for plug-in shells such as the MeloPresto Synth VST3 instrument, plus the cpal desktop dev/test host (CoreAudio on macOS; on Android the same cpal backend wraps Oboe)."
+
+[features]
+# `cpal` enables the standalone desktop host. cpal's backend is CoreAudio on
+# macOS and Oboe/AAudio on Android, so this one host aligns the Mac prototype
+# with the Android target (Libraries.md §3.1 / §4.3).
+cpal = ["dep:cpal", "dep:melo-test-oscillator"]
+
+[dependencies]
+# Every Kernel call goes through the stable front door (DEP-006, API-001).
+melo-api = { path = "../melo-api" }
+# The VST3 wire codec (KERN-013): note-expression transport and the tuning profile.
+melo-vst3 = { path = "../melo-vst3" }
+# Reads the universal-defaults table that melo-api returns as JSON (KERN-009).
+serde_json = "1"
+# cpal 0.15 API (SizedSample + FromSample + build_output_stream(.., None)).
+# 0.16 / 0.17 are drop-in API-compatible; bump if you want the newest.
+cpal = { version = "0.15", optional = true }
+# The test oscillator the cpal host plays (an SDK crate, not the Kernel).
+melo-test-oscillator = { path = "../../../../sdk/audio/test-oscillator", optional = true }
+
+[lib]
+path = "src/lib.rs"
+# rlib for Rust consumers/tests; staticlib for the C++ plug-in shell (the
+# single MeloPresto Synth (MeloPresto Synth.vst3) binary links it — no dylib search path at runtime).
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "melo-cpal-demo"
+path = "src/bin/cpal_demo.rs"
+required-features = ["cpal"]
+
+[[bin]]
+name = "melo_synth_oracle"
+path = "src/bin/melo_synth_oracle.rs"
+
+[[bin]]
+name = "melo_synth_library"
+path = "src/bin/melo_synth_library.rs"

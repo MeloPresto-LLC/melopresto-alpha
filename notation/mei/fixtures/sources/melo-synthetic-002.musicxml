@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<score-partwise version="4.0">
+  <work><work-title>Gap-adjacent change exercise</work-title></work>
+  <movement-title>Synthetic 002</movement-title>
+  <identification>
+    <creator type="composer">MeloPresto fixtures</creator>
+    </identification>
+  <part-list>
+    <score-part id="P1"><part-name>Soprano</part-name></score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths><mode>major</mode></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line></clef>
+        </attributes>
+      <note>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <duration>4</duration><voice>1</voice><type>quarter</type>
+        </note>
+      <forward><duration>4</duration></forward>
+      <attributes>
+        <key><fifths>1</fifths><mode>mixolydian</mode></key>
+        <clef><sign>G</sign><line>2</line><clef-octave-change>-2</clef-octave-change></clef>
+      </attributes>
+      <note>
+        <pitch><step>G</step><octave>4</octave></pitch>
+        <duration>8</duration><voice>1</voice><type>half</type>
+        </note>
+    </measure>
+    <measure number="2">
+      <note>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <duration>16</duration><voice>1</voice><type>whole</type>
+        </note>
+      <barline location="right"><bar-style>light-heavy</bar-style></barline>
+    </measure>
+  </part>
+</score-partwise>

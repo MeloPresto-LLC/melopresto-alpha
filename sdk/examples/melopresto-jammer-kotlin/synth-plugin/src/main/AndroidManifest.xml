@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 Jim Plamondon
+SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Held by MeloPresto Jammer itself and by apps signed with its certificate (the conformance
+         measuring host): the only callers MeloPresto Synth's service lets bind or start it. -->
+    <permission
+        android:name="${applicationId}.permission.BIND_MELOPRESTO_SYNTH"
+        android:label="Play MeloPresto Synth"
+        android:protectionLevel="signature" />
+
+    <application>
+        <!-- Hands the MeloPresto Sound library text to the native library before the AAP service creates an instance. -->
+        <provider
+            android:name="org.melopresto.jammer.synth.LibraryTextProvider"
+            android:authorities="${applicationId}.synth.library"
+            android:process=":synth"
+            android:exported="false" />
+
+        <!-- The AAP (Audio Plugins For Android) service: the AAP library's, which opens libmelopresto_synth_aap.so,
+             in MeloPresto Synth's subclass, which frees every instance when the last client is gone.
+             In its own process, so that a fault there leaves MeloPresto Jammer running. Closed to every app
+             not signed with MeloPresto Jammer's certificate: the AAP library gives instances no owner (any
+             app that can bind can act on another app's instance by its id), so only MeloPresto Jammer and
+             its own signed tools may bind it. MeloPresto Jammer only binds it, never starts it in the
+             foreground, so it states no foreground-service type. -->
+        <service
+            android:name="org.melopresto.jammer.synth.MeloPrestoSynthService"
+            android:process=":synth"
+            android:exported="true"
+            android:permission="${applicationId}.permission.BIND_MELOPRESTO_SYNTH"
+            android:label="MeloPresto Synth">
+            <intent-filter>
+                <action android:name="org.androidaudioplugin.AudioPluginService.V4" />
+            </intent-filter>
+            <meta-data
+                android:name="org.androidaudioplugin.AudioPluginService.V4#Plugins"
+                android:resource="@xml/aap_metadata" />
+        </service>
+    </application>
+</manifest>

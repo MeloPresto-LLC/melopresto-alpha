@@ -1,0 +1,15 @@
+[package]
+name = "melo-wicki"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-lattice = { path = "../dt-lattice" }
+dt-geometry = { path = "../dt-geometry" }
+dt-layouts = { path = "../dt-layouts" }
+melo-octave = { path = "../melo-octave" }
+
+[lib]
+path = "src/lib.rs"

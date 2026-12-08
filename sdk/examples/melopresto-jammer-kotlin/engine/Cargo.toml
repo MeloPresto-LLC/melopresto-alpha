@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "melopresto-jammer-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "MeloPresto Jammer app engine: Oboe output, JNI entry points, the stated tuning state and the records of the notes played, the outputs to a hosted synthesizer and a MIDI port, and the performance ring, shipped as one shared library with the melo-uniffi binding. It makes no synthesizer's sound."
+workspace = "../../../../Libraries/melo"
+build = "build.rs"
+
+[lib]
+name = "melopresto_jammer_engine"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib", "staticlib"]
+
+[dependencies]
+melo-api = { path = "../../../../Libraries/melo/crates/melo-api" }
+melo-uniffi = { path = "../../../../Libraries/melo/crates/melo-uniffi" }
+melo-realtime-session = { path = "../../../realtime-export/session" }
+serde_json = "1"
+
+[features]
+default = []
+jammer-debug-param-bridge = []
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+ndk-context = "0.1"
+oboe = { version = "0.6.1", features = ["java-interface"] }
+
+# The futex through which the output stream's callback wakes the hosted
+# synthesizer's thread (`src/hosted_audio.rs`).
+[target.'cfg(any(target_os = "android", target_os = "linux"))'.dependencies]
+libc = "0.2"

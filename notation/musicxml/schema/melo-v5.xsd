@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:melo="urn:melopresto:musicxml:5" targetNamespace="urn:melopresto:musicxml:5" elementFormDefault="qualified" attributeFormDefault="unqualified">
+
+  <xs:simpleType name="interval-label">
+    <xs:annotation><xs:documentation>A melo-intervals label such as M2, m2, A1, d5, P8.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string"><xs:pattern value="[mMAdP][0-9]{1,2}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="n-gen">
+    <xs:annotation><xs:documentation>Generator coordinate within the 35-class vocabulary (melo-note-class contract 31NoteClassNames).</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:integer"><xs:minInclusive value="-17"/><xs:maxInclusive value="17"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="normalized-time">
+    <xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="1"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="resource-role">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="source"/><xs:enumeration value="master"/><xs:enumeration value="arrangement"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="melody-part-role">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="soprano"/><xs:enumeration value="alto"/><xs:enumeration value="tenor"/><xs:enumeration value="bass"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="chord-name-text">
+    <xs:annotation><xs:documentation>A complete canonical MeloPresto chord name. An optional /D bass suffix uses a simple degree 1 through 7 of the declared chord-shape mode, transplanted with the shape onto its application base. Re:So7/3 puts Fi in the bass. An exceptional bass outside that mode, and the bass of a symmetric shape, is a simple interval name measured from the application base, as in Ti:m3³/d7; a note syllable is never a bass. The Kernel validates exact modal meaning; this datatype checks lexical structure. Whitespace and the superseded tilde silent-root marker are rejected.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string"><xs:pattern value="[^\s~/]+(/[1-7]|/(P1|m2|M2|m3|M3|m4|M4|m5|M5|m6|M6|m7|M7|A1|d2|A2|d3|A3|d4|A4|d5|A5|d6|A6|A7|d7|d8|AA1|AA2|AA3|AA4|AA5|AA6|AA7|dd2|dd3|dd4|dd5|dd6|dd7|dd8))?"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="chord-name" type="melo:chord-name-text">
+    <xs:annotation><xs:documentation>The singular canonical MeloPresto chord name in a MusicXML harmony event. Timing, staff, placement, visibility, and formatting come from the containing harmony.</xs:documentation></xs:annotation>
+  </xs:element>
+
+  <xs:element name="chord-evidence">
+    <xs:annotation><xs:documentation>JSON conforming to the Kernel's melo.chord-evidence.v1 contract: analytical source claims, interval observations and explicit naming construction. origin=generated binds the displayed name to the derivation and requires agreement with live score notes throughout the interval. origin=manual preserves generation history after an intentional text edit; it makes no claim that the current name is generated. Consumers must validate the JSON and reject stale generated export.</xs:documentation></xs:annotation>
+    <xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+      <xs:attribute name="origin" use="required"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="generated"/><xs:enumeration value="manual"/></xs:restriction></xs:simpleType></xs:attribute>
+    </xs:extension></xs:simpleContent></xs:complexType>
+  </xs:element>
+
+  <xs:element name="melody-part" type="melo:melody-part-role">
+    <xs:annotation><xs:documentation>The explicit score-wide SATB part whose melody supplies tonic-ambit analysis. Consumers use soprano when this optional element is absent.</xs:documentation></xs:annotation>
+  </xs:element>
+
+  <xs:simpleType name="sha-256">
+    <xs:restriction base="xs:string"><xs:pattern value="[0-9a-f]{64}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="reference-timeline">
+  <xs:annotation><xs:documentation>One composition-wide initial spelled pitch (Middle C = C4), followed by strictly ordered nonzero relative lattice vectors at exact whole-note score times. No later absolute pitch or MIDI number is stored. A positive vector adds to the preceding reference; simultaneous tuning changes take effect after the key interval. Kernel validation owns musical meaning and frequency-range checks.</xs:documentation></xs:annotation>
+  <xs:complexType><xs:sequence>
+    <xs:element name="initial-pitch"><xs:complexType>
+      <xs:attribute name="step" use="required"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[A-G]"/></xs:restriction></xs:simpleType></xs:attribute>
+      <xs:attribute name="alter" type="xs:int" use="required"/>
+      <xs:attribute name="octave" type="xs:int" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="relative-key-change" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+      <xs:attribute name="numerator" use="required"><xs:simpleType><xs:restriction base="xs:long"><xs:minInclusive value="1"/></xs:restriction></xs:simpleType></xs:attribute>
+      <xs:attribute name="denominator" use="required"><xs:simpleType><xs:restriction base="xs:unsignedLong"><xs:minInclusive value="1"/></xs:restriction></xs:simpleType></xs:attribute>
+      <xs:attribute name="n-per" type="xs:int" use="required"/>
+      <xs:attribute name="n-gen" type="xs:int" use="required"/>
+    </xs:complexType></xs:element>
+  </xs:sequence></xs:complexType>
+</xs:element><xs:element name="staff-state">
+    <xs:annotation><xs:documentation>Reference-free melostaff-v3 configuration effective at the containing attributes time. The composition reference timeline is the sole reference authority; Middle C = C4. Geometry and pitch projection remain Kernel-owned.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="scale">
+          <xs:complexType>
+            <xs:sequence><xs:element name="step" type="melo:interval-label" maxOccurs="unbounded"/></xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="collection-rotation" type="xs:integer"/>
+        <xs:element name="mode-rotation" type="xs:nonNegativeInteger"/>
+        <xs:element name="generator-cents" type="xs:decimal"/>
+        <xs:element name="period-cents" type="xs:decimal"/>
+        <xs:element name="tone-diamond" minOccurs="0">
+          <xs:annotation><xs:documentation>The Tone Diamond point in effect from this state on: x from 0 to 100, y from -100 to 100, inside the diamond. Absent means no setting is stated, and notes sound at the regular temperament's pitches.</xs:documentation></xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="x" type="xs:decimal" use="required"/>
+            <xs:attribute name="y" type="xs:decimal" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="embedding">
+          <xs:complexType>
+            <xs:attribute name="large-steps" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="small-steps" type="xs:positiveInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="extent">
+          <xs:complexType>
+            <xs:attribute name="lower-n-per" type="xs:integer" use="required"/>
+            <xs:attribute name="lower-n-gen" type="melo:n-gen" use="required"/>
+            <xs:attribute name="upper-n-per" type="xs:integer" use="required"/>
+            <xs:attribute name="upper-n-gen" type="melo:n-gen" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="tonic-ambit" minOccurs="0">
+          <xs:annotation><xs:documentation>A melody is tonic-centered when it reaches well below and well above a tonic in roughly comparable measure. The balance may be quite uneven. The tonic need not be the midpoint, and no particular span is required. Tonic-bounded means every other case. Such a melody often lies mainly between successive tonics and may extend beyond either or both. The saved category describes the melody. Each staff has its own extent.</xs:documentation></xs:annotation>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="tonic-bounded"/>
+              <xs:enumeration value="tonic-centered"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        </xs:sequence>
+      <xs:attribute name="number" type="xs:positiveInteger"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="pitch">
+    <xs:annotation><xs:documentation>Authoritative MeloPresto note identity. The standard pitch element beside it is a Kernel-derived compatibility projection, never authoritative over this identity.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:attribute name="n-per" type="xs:integer" use="required"/>
+      <xs:attribute name="n-gen" type="melo:n-gen" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="tuning-trajectory">
+    <xs:annotation><xs:documentation>Printed continuous tuning. Standard direction placement, offset, staff targeting, and divisions establish score time; segments carry duration, endpoint generator cents, and interpolation.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="segment" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="control" minOccurs="0" maxOccurs="2">
+                <xs:complexType>
+                  <xs:attribute name="time" type="melo:normalized-time" use="required"/>
+                  <xs:attribute name="value-cents" type="xs:decimal" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="duration-divisions" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="start-cents" type="xs:decimal" use="required"/>
+            <xs:attribute name="end-cents" type="xs:decimal" use="required"/>
+            <xs:attribute name="interpolation" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="linear"/><xs:enumeration value="cubic-bezier"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="provenance">
+    <xs:annotation><xs:documentation>Source/master/arrangement traceability. fallback-profile="strict" requires every MeloPresto-identified note to carry its Kernel-produced standard pitch projection.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="resource" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="role" type="melo:resource-role" use="required"/>
+                <xs:attribute name="uri" type="xs:anyURI" use="required"/>
+                <xs:attribute name="media-type" type="xs:string" use="required"/>
+                <xs:attribute name="sha-256" type="melo:sha-256"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="fallback-profile">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="strict"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

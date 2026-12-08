@@ -1,0 +1,1223 @@
+{
+ "generator": "sdk/conformance/realtime-export/probe/probe_to_facts.py",
+ "profiles": {
+  "surge-xt-aap-0-9": {
+   "plugin": {
+    "name": "Surge-XT AAP",
+    "plugin_id": "aap-juce-surge-xt",
+    "package": "org.androidaudioplugin.ports.juce.surge_xt",
+    "version_name": "1.0.0",
+    "version_code": 60,
+    "measured_build": "aap-juce-surge 0.9.2 (versionCode 60)",
+    "apk_sha256": "b6b627fd1f0081d68b62e7a2b1ed77df85fd55098137429bdf0e9c617c460100"
+   },
+   "sound": "as loaded",
+   "measured_on": "2026-11-23",
+   "measured_with": {
+    "host_library": "aap-core 0.12.2 (androidaudioplugin-release.aar)",
+    "device": "Android 16 emulator, arm64-v8a",
+    "sample_rate": 48000,
+    "block_frames": 256,
+    "tolerance_cents": 1.0
+   },
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "aap_midi_ump",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.ready.cases.ready_note",
+       "sounds": true,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.16,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_rpn0_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_rpn0_bend_before.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_rpn0_bend_before.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.16,
+       "shows": true
+      }
+     ],
+     "note": "The last three readings are the form the shared projector sends when a profile does not say whether the bend range can be set: the configuration message, then the bend range stated by RPN (Registered Parameter Number) 0 on the member channels that carry the notes, then the bend before the note-on."
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "configuration_message",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_nomcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 29.93,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 48,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.16,
+       "shows": true
+      }
+     ],
+     "note": "The bend was sized for 48 semitones and nothing but the configuration message was sent. Whether the range can be set was not measured: stating 48 by RPN (Registered Parameter Number) 0 gave the same result."
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_before.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_as_midi2_channel_voice",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_mpe_mcm_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.53,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_mpe_mcm_bend_before.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_mpe_mcm_bend_before.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.16,
+       "shows": true
+      }
+     ],
+     "note": "The same messages written as MIDI 2.0 channel voice messages; the worst error, 0.53 cents, is the plug-in wrapper cutting the 32-bit bend to 14 bits without rounding."
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_note_on_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_note_pitch_attribute.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_per_note_pitch_bend",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 40.0,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_registered_per_note_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_pitch_7_25.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      }
+     ]
+    }
+   ]
+  },
+  "dexed-aap-0-9": {
+   "plugin": {
+    "name": "Dexed AAP",
+    "plugin_id": "juceaap:44657864",
+    "package": "org.androidaudioplugin.ports.juce.dexed",
+    "version_name": "1.0.0",
+    "version_code": 130,
+    "measured_build": "aap-juce-dexed 0.9.2 (versionCode 130)",
+    "apk_sha256": "ae71f986a26e1ff1f12031ff52f92b72b2e5cdb221f72b9b5b55086b611759b2"
+   },
+   "sound": "preset chosen for a steady pitch (run pitch_preset_16)",
+   "measured_on": "2026-11-23",
+   "measured_with": {
+    "host_library": "aap-core 0.12.2 (androidaudioplugin-release.aar)",
+    "device": "Android 16 emulator, arm64-v8a",
+    "sample_rate": 48000,
+    "block_frames": 256,
+    "tolerance_cents": 1.0
+   },
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "aap_midi_ump",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.ready.cases.ready_note",
+       "sounds": true,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.62,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.12,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.56,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "already_on",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.12,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.mpe_nomcm_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 25.1,
+       "shows": false
+      }
+     ],
+     "note": "No configuration message was sent and two notes on one key still sounded apart; sized for 48 semitones the same messages sound half the offset."
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 24,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.62,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 15.48,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.mpe_mcm_rpn0_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 15.48,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.62,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.01,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.channel_bend_range24_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.12,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_note_on_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.midi2_note_pitch_attribute.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.01,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_per_note_pitch_bend",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.midi2_per_note_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.01,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.midi2_per_note_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.01,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.midi2_per_note_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 40.01,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_registered_per_note_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.dexed.pitch_preset_16.verdicts.midi2_per_note_pitch_7_25.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.01,
+       "shows": false
+      }
+     ]
+    }
+   ]
+  },
+  "odin2-aap-0-9": {
+   "plugin": {
+    "name": "Odin2 AAP",
+    "plugin_id": "juceaap:4f44494e",
+    "package": "org.androidaudioplugin.ports.juce.odin2",
+    "version_name": "1.0.0",
+    "version_code": 90,
+    "measured_build": "aap-juce-odin2 0.9.2 (versionCode 90)",
+    "apk_sha256": "6975a0069cb26758b8d8ca59f926b8cbd0f0a4e8bea43e5d7c7fcfba0aa9543c"
+   },
+   "sound": "as loaded",
+   "measured_on": "2026-11-23",
+   "measured_with": {
+    "host_library": "aap-core 0.12.2 (androidaudioplugin-release.aar)",
+    "device": "Android 16 emulator, arm64-v8a",
+    "sample_rate": 48000,
+    "block_frames": 256,
+    "tolerance_cents": 1.0
+   },
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "aap_midi_ump",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.ready.cases.ready_note",
+       "sounds": true,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 23.23,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.mpe_mcm_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": null,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.mpe_mcm_rpn0_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 23.23,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "channel_pitch_bend_range_semitones",
+     "value": 12,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.channel_bend_range12_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.channel_bend_range12_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.01,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.midi1_channel_bend_range2.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 155.03,
+       "shows": false
+      }
+     ],
+     "note": "One bend for the whole plug-in: a single note and a held note follow it within 0.06 cents; two notes on one key sound as one pitch."
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "key",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.channel_bend_range12_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": null,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_note_on_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.midi2_note_pitch_attribute.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_per_note_pitch_bend",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.midi2_per_note_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.midi2_per_note_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.midi2_per_note_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 40.0,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_registered_per_note_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.odin2.pitch.verdicts.midi2_per_note_pitch_7_25.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.0,
+       "shows": false
+      }
+     ]
+    }
+   ]
+  },
+  "ob-xf-aap-0-9": {
+   "plugin": {
+    "name": "OB-Xf AAP",
+    "plugin_id": "juceaap:ob-xf",
+    "package": "org.androidaudioplugin.ports.juce.ob_xf",
+    "version_name": "1.0.0",
+    "version_code": 34,
+    "measured_build": "aap-juce-ob-xf 0.9.2 (versionCode 34)",
+    "apk_sha256": "6ed580f61b9ce4a7368c533ffbb63516be037268b09d79d6299a5ca109610477"
+   },
+   "sound": "as loaded",
+   "measured_on": "2026-11-23",
+   "measured_with": {
+    "host_library": "aap-core 0.12.2 (androidaudioplugin-release.aar)",
+    "device": "Android 16 emulator, arm64-v8a",
+    "sample_rate": 48000,
+    "block_frames": 256,
+    "tolerance_cents": 1.0
+   },
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "aap_midi_ump",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.ready.cases.ready_note",
+       "sounds": true,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 30.34,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.mpe_mcm_rpn0_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.17,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.channel_bend_range12_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 26.41,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "channel_pitch_bend_range_semitones",
+     "value": 2,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi1_channel_bend_range2.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 2.76,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi1_channel_bend_range2.offset",
+       "tolerance_cents": 3.0,
+       "worst_error_cents": 2.76,
+       "shows": true
+      }
+     ],
+     "note": "Not shown within 1 cent. Each voice of the loaded sound sits up to 2.85 cents from the key's standard pitch by itself (spread 5.03 cents over 16 plain readings), and the bent notes land within that spread: worst 2.76 cents. The 3-cent reading is the patch's own variation stated, not a tolerance for a carrier to pass."
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "key",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi1_channel_bend_range2.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": null,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_note_on_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_note_pitch_attribute.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 29.97,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_per_note_pitch_bend",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.36,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 33.92,
+       "shows": false
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 40.14,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_registered_per_note_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_pitch_7_25.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 33.15,
+       "shows": false
+      }
+     ]
+    }
+   ]
+  },
+  "melopresto-synth-in-jammer-0-1": {
+   "plugin": {
+    "name": "MeloPresto Synth",
+    "plugin_id": "urn:org.melopresto/synth",
+    "package": "com.melopresto.jammer",
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "measured_build": "MeloPresto Jammer debug APK built by record-synth-build at d3fa7d8093589c31c899f714eeb19096811c34a6; SHA-256 b02465cd94d856fe1d3aafaeddd517d5b8f484c97dc312528ee55631c9f3f649; measured on the emulator before this claim was stated",
+    "apk_sha256": "b02465cd94d856fe1d3aafaeddd517d5b8f484c97dc312528ee55631c9f3f649",
+    "source_digest": "8eaea9d85f94a19a950b9fcfe7eae957575786f7317a58db403c94c6d5a1ec79",
+    "parts_sha256": {
+     "lib/arm64-v8a/libmelopresto_synth_aap.so": "3900ad84b0df9cc08fe584c6191ad6f7230c74dc0d00a947f648ead5f81364f1",
+     "lib/armeabi-v7a/libmelopresto_synth_aap.so": "65f15e56ddec6dd82e1a81ad613dce3d6b90a1f67b787b8e85b211ca793c2f37",
+     "assets/melo_sound_library.json": "e96906ebf1a345c54c838c0b7d108fa23de75483b6b8b1f9d66136f0d181d944",
+     "aap_metadata.xml": "117bef2377086b99d93e37a982e0184124c58579d41d4008205594a81214ea07"
+    },
+    "toolchain": {
+     "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+     "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+     "cargo_ndk": "cargo-ndk 4.1.2",
+     "ndk": "28.2.13676358",
+     "cargo_home_config_sha256": null,
+     "path_independence": {
+      "built_through": "/tmp/melopresto-synth-aap-src",
+      "rustflags": [
+       "--remap-path-prefix=<alias>=/melopresto",
+       "--remap-path-prefix=<Cargo's home>=/cargo"
+      ]
+     }
+    }
+   },
+   "sound": "LineOut (preset 12) for the pitch facts and the MeloPresto Support facts; Pipes, the sound the plug-in starts on, for readiness",
+   "measured_on": "2026-12-02",
+   "measured_with": {
+    "host_library": "aap-core 0.12.2 (androidaudioplugin-release.aar)",
+    "device": "Android 16 emulator, arm64-v8a",
+    "sample_rate": 48000,
+    "block_frames": 256,
+    "tolerance_cents": 1.0
+   },
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "aap_midi_ump",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.ready.cases.ready_note",
+       "sounds": true,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "protocols",
+     "key": "midi2",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.native.verdicts.melo_native.lattice",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.37,
+       "shows": true
+      }
+     ],
+     "note": "MeloPresto Support's notes are MIDI 2.0 Note On and Note Off messages (UMP message type 4) with MeloPresto's own System Exclusive 8 messages (message type 5) on the plug-in's midi2 port; every note sounded within 1 cent of the pitch the in-app synthesizer sounds for it."
+    },
+    {
+     "domain": "microtuning",
+     "key": "melo_native_midi2",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.native.verdicts.melo_native.lattice",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.37,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.native.verdicts.melo_native.blue_axis",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.11,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.native.verdicts.melo_native.blue_axis_other",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.09,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.native.verdicts.melo_native.key_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.1,
+       "shows": true
+      }
+     ],
+     "note": "The words are the shared code's (melo_api::NativeMidi2Port and melo_realtime_session::melo_support_state_words, through the session crate's example program melo_support_words): the stated state on SysEx8 stream 1, then each note's lattice position, the motion values and a tuning update. lattice: six note-buttons at three octaves; blue_axis: a held Blue Note (Me) with the Blue Axis moved to its top after one second; blue_axis_other: a held La under the same move, which must not bend; key_change: a held Re through the Reference Pitch moved up one generator."
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.08,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.19,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_rpn0_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.08,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_rpn0_bend_before.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_rpn0_bend_before.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.19,
+       "shows": true
+      }
+     ],
+     "note": "Measured on LineOut. With Pipes, the sound the plug-in starts on, every offset and held change also sounds within 1 cent, but the analysis finds one of the two notes of the pair at key 69 only: the note at -31 cents (431.9 Hz) sounds 12.8 dB below the note at +50 cents (453.1 Hz), under the analysis floor of 12 dB for a second peak; Pipes' own pitch varies by 1.33 cents across its plain notes."
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "configuration_message",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.08,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_nomcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 29.74,
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 48,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.08,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.19,
+       "shows": true
+      }
+     ],
+     "note": "The configuration message sets each member channel's range to 4800 cents; a range stated by RPN (Registered Parameter Number) 0 is followed as well (mpe_mcm_rpn0_bend_before)."
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.08,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_before.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.mpe_mcm_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.2,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_as_midi2_channel_voice",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_mpe_mcm_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.03,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_mpe_mcm_bend_before.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.01,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_mpe_mcm_bend_before.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_note_on_pitch",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_note_pitch_attribute.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.08,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_note_pitch_attribute.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.05,
+       "shows": true
+      }
+     ],
+     "note": "The Pitch 7.9 attribute of the note-on sets the note's pitch; the held change of that plan is not followed."
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_per_note_pitch_bend",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_per_note_bend_after.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.03,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_per_note_bend_after.pair",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.01,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_per_note_bend_after.held_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.06,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_per_note_bend_before.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.03,
+       "shows": false
+      }
+     ],
+     "note": "Followed after the note-on only: a per-note bend sent before its note-on is not kept for that note."
+    },
+    {
+     "domain": "microtuning",
+     "key": "midi2_registered_per_note_pitch",
+     "value": false,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_synth_in_jammer.pitch_preset_12.verdicts.midi2_per_note_pitch_7_25.offset",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 31.03,
+       "shows": false
+      }
+     ],
+     "note": "Pitch 7.25 moves a held note to the stated pitch (held_change within 0.06 cents) but a value sent before its note-on is not kept."
+    }
+   ]
+  },
+  "melopresto-singer-in-jammer-0-1": {
+   "plugin": {
+    "name": "MeloPresto Singer",
+    "plugin_id": "urn:org.melopresto/singer",
+    "package": "com.melopresto.jammer",
+    "measured_build": "MeloPresto Jammer debug APK built by record-synth-build at d3fa7d8093589c31c899f714eeb19096811c34a6; SHA-256 b02465cd94d856fe1d3aafaeddd517d5b8f484c97dc312528ee55631c9f3f649; measured on the emulator before this claim was stated",
+    "apk_sha256": "b02465cd94d856fe1d3aafaeddd517d5b8f484c97dc312528ee55631c9f3f649",
+    "source_digest": "8eaea9d85f94a19a950b9fcfe7eae957575786f7317a58db403c94c6d5a1ec79",
+    "parts_sha256": {
+     "lib/arm64-v8a/libmelopresto_synth_aap.so": "3900ad84b0df9cc08fe584c6191ad6f7230c74dc0d00a947f648ead5f81364f1",
+     "lib/armeabi-v7a/libmelopresto_synth_aap.so": "65f15e56ddec6dd82e1a81ad613dce3d6b90a1f67b787b8e85b211ca793c2f37",
+     "assets/melo_sound_library.json": "e96906ebf1a345c54c838c0b7d108fa23de75483b6b8b1f9d66136f0d181d944",
+     "aap_metadata.xml": "117bef2377086b99d93e37a982e0184124c58579d41d4008205594a81214ea07"
+    },
+    "toolchain": {
+     "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+     "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+     "cargo_ndk": "cargo-ndk 4.1.2",
+     "ndk": "28.2.13676358",
+     "cargo_home_config_sha256": null,
+     "path_independence": {
+      "built_through": "/tmp/melopresto-synth-aap-src",
+      "rustflags": [
+       "--remap-path-prefix=<alias>=/melopresto",
+       "--remap-path-prefix=<Cargo's home>=/cargo"
+      ]
+     }
+    },
+    "version_name": "0.1.0",
+    "version_code": 1
+   },
+   "sound": "the voice Katy: each note sung on the solfa syllable of its note-class",
+   "measured_on": "2026-12-02",
+   "measured_with": {
+    "host_library": "aap-core 0.12.2 (androidaudioplugin-release.aar)",
+    "device": "Android 16 emulator, arm64-v8a",
+    "sample_rate": 48000,
+    "block_frames": 256,
+    "tolerance_cents": 1.0
+   },
+   "facts": [
+    {
+     "domain": "protocols",
+     "key": "aap_midi_ump",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.ready.cases.ready_note",
+       "sounds": true,
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "protocols",
+     "key": "midi2",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.lattice",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.8,
+       "shows": true
+      }
+     ],
+     "note": "MeloPresto Support's notes are MIDI 2.0 Note On and Note Off messages (UMP message type 4) with MeloPresto's own System Exclusive 8 messages (message type 5) on the plug-in's midi2 port; every note was sung within 1 cent of the Kernel's pitch for it."
+    },
+    {
+     "domain": "microtuning",
+     "key": "melo_native_midi2",
+     "value": true,
+     "provenance": "probe_observed",
+     "evidence_class": "local-only",
+     "evidence": [
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.lattice",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.8,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.blue_axis",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.12,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.blue_axis_other",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.02,
+       "shows": true
+      },
+      {
+       "reference": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.melopresto_singer_in_jammer.native.verdicts.melo_native.key_change",
+       "tolerance_cents": 1.0,
+       "worst_error_cents": 0.27,
+       "shows": true
+      }
+     ],
+     "note": "The words are the shared code's, as for MeloPresto Synth. lattice: six note-buttons at three octaves; blue_axis: a held Blue Note (Me) with the Blue Axis moved to its top after one second; blue_axis_other: a held La under the same move, which must not bend; key_change: a held Re through the Reference Pitch moved up one generator. No fact about MPE (MIDI Polyphonic Expression) is stated: it was not measured."
+    }
+   ]
+  }
+ }
+}

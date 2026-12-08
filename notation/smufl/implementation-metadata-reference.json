@@ -1,0 +1,70 @@
+{
+  "engravingDefaults": {
+    "staffLineThickness": 0.1
+  },
+  "fontName": "MeloPresto Music",
+  "fontVersion": "1.0",
+  "glyphs": {
+    "meloCrescentClef": {
+      "codepoint": "U+F400"
+    },
+    "meloTonicIndicator": {
+      "codepoint": "U+F401"
+    },
+    "noteheadDiamondBlack": {
+      "codepoint": "U+E0DB"
+    },
+    "noteheadSquareBlack": {
+      "codepoint": "U+E0B9"
+    },
+    "noteheadTriangleDownBlack": {
+      "codepoint": "U+E0C7"
+    },
+    "noteheadTriangleUpBlack": {
+      "codepoint": "U+E0BE"
+    }
+  },
+  "glyphsWithAnchors": {
+    "noteheadDiamondBlack": {
+      "stemDownNW": [
+        -0.707,
+        0.0
+      ],
+      "stemUpSE": [
+        0.707,
+        0.0
+      ]
+    },
+    "noteheadSquareBlack": {
+      "stemDownNW": [
+        -0.5,
+        0.0
+      ],
+      "stemUpSE": [
+        0.5,
+        0.0
+      ]
+    },
+    "noteheadTriangleDownBlack": {
+      "stemDownNW": [
+        -0.575,
+        0.498
+      ],
+      "stemUpSE": [
+        0.575,
+        0.498
+      ]
+    },
+    "noteheadTriangleUpBlack": {
+      "stemDownNW": [
+        -0.575,
+        -0.498
+      ],
+      "stemUpSE": [
+        0.575,
+        -0.498
+      ]
+    }
+  },
+  "provenance": "Generated from melo-staff/assets/glyphs (GEN-003); no third-party outlines."
+}

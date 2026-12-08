@@ -1,0 +1,149 @@
+{
+ "sound_library_version": "1.0",
+ "note": "Each instrument keeps its native 2032 default temperament. 1.0 ships the Syntonic temperament file active; instruments whose default is non-syntonic reference a temperament currently in archive/ (restore it to play natively; otherwise the 1.0 engine plays them in syntonic).",
+ "active": {
+  "bodies": [
+   "ACOUSTIC GUITAR",
+   "ANDY'S HEAD",
+   "ANTHONY'S HEAD",
+   "BAGLAMA",
+   "BALALAIKA",
+   "BODHRAN",
+   "BOUZOUKI",
+   "CELLO",
+   "CLASSICAL GUITAR",
+   "COAT RACK",
+   "COAT RACK WITH COAT",
+   "CONTEMPORARY CHAIR",
+   "DAMPED MUSIC STAND",
+   "DIDGERIDOO",
+   "DOUBLE BASS",
+   "EGYPTIAN TABLA",
+   "ELECTRIC BASS",
+   "ELECTRIC GUITAR",
+   "GIANT MANDOBASS",
+   "HARP",
+   "HUMAN CHEST CAVITY",
+   "ITALIAN ALTO REBEC",
+   "KANTELE",
+   "LARGE DJEMBE",
+   "LARGE END-BLOWN FLUTE",
+   "LERDAHL'S TONAL PITCH SPACE",
+   "MANDOLIN 1",
+   "MANDOLIN 2",
+   "MUSIC STAND",
+   "PIANO W/O SUS ON PIN",
+   "PIANO W/O SUS ON WOOD",
+   "PIANO W/SUS ON PIN",
+   "PIANO W/SUS ON WOOD",
+   "RECORDER IN F",
+   "SMALL DJEMBE",
+   "SMALL LUTE",
+   "SYRIAN OUD"
+  ],
+  "temperaments": [
+   "Syntonic"
+  ],
+  "sounds": [
+   "Astra lute",
+   "Bin lids",
+   "Bottles",
+   "Bow by bow",
+   "Bowed pole",
+   "Call me Mellow Cello",
+   "Capiano",
+   "Darkbow",
+   "Dulcimer",
+   "Electric violin",
+   "End blown flute",
+   "Feedhorn",
+   "Finger bass",
+   "Fish piano",
+   "Hansorg",
+   "Harpsichord",
+   "Jungle Dinka",
+   "LineOut",
+   "Magic celeste",
+   "Magic harp",
+   "Magic plucker",
+   "Magic strings",
+   "Mr. Hanson, I presume",
+   "Pentastring",
+   "Pipes",
+   "Plucker",
+   "Quart",
+   "Spacebow",
+   "Synth bass",
+   "Zen"
+  ]
+ },
+ "sounds_by_temperament": {
+  "dbl_meantone": [
+   "End blown flute"
+  ],
+  "hanson": [
+   "Bowed pole",
+   "Hansorg",
+   "Mr. Hanson, I presume",
+   "Quart"
+  ],
+  "magic": [
+   "Magic celeste",
+   "Magic harp",
+   "Magic plucker",
+   "Magic strings"
+  ],
+  "mavila": [
+   "Dulcimer"
+  ],
+  "srutal": [
+   "Feedhorn"
+  ],
+  "syntonic": [
+   "Astra lute",
+   "Bin lids",
+   "Bottles",
+   "Bow by bow",
+   "Call me Mellow Cello",
+   "Capiano",
+   "Darkbow",
+   "Electric violin",
+   "Finger bass",
+   "Fish piano",
+   "Harpsichord",
+   "Jungle Dinka",
+   "LineOut",
+   "Pentastring",
+   "Pipes",
+   "Plucker",
+   "Spacebow",
+   "Synth bass",
+   "Zen"
+  ]
+ },
+ "archived": {
+  "temperaments": [
+   "Augmented",
+   "Bug",
+   "Compton",
+   "Dbl_Meantone",
+   "Dicot",
+   "Diminished",
+   "Escapade",
+   "Father",
+   "Gammic",
+   "Hanson",
+   "Magic",
+   "Mavila",
+   "Orwell",
+   "Porcupine",
+   "Schismatic",
+   "Sensipent",
+   "Smite",
+   "Srutal",
+   "Sycamore",
+   "Tetracot",
+   "Wuerschmidt"
+  ]
+ }
+}

@@ -1,0 +1,1721 @@
+<?xml version='1.0' encoding='utf-8'?>
+<score-partwise xmlns:melo="urn:melopresto:musicxml:5" version="4.0">
+  <work>
+    <work-title>25 Lieder</work-title>
+    </work>
+  <movement-number>3</movement-number>
+  <movement-title>An Laura</movement-title>
+  <identification>
+    <creator type="arranger">Transcribed by ashmoggs from IMSLP #109659.  Source: https://imslp.org/wiki/25_Lieder_(Schröter,_Corona)</creator>
+    <creator type="composer">Corona Elisabeth Wilhelmine Schröter</creator>
+    <creator type="lyricist">Anonymous</creator>
+    <rights>OpenScore (CC0)</rights>
+    <encoding>
+      <software>MuseScore Studio 4.7.7</software>
+      <encoding-date>2026-12-08</encoding-date>
+      <supports element="accidental" type="yes"/>
+      <supports element="beam" type="yes"/>
+      <supports element="print" attribute="new-page" type="yes" value="yes"/>
+      <supports element="print" attribute="new-system" type="yes" value="yes"/>
+      <supports element="stem" type="yes"/>
+      </encoding>
+    <source>http://musescore.com/user/27638568/scores/6019054</source>
+    <melo:provenance fallback-profile="strict"><melo:resource role="master" uri="../packages/openscore-lieder-lc6019054/score.musicxml" media-type="application/xml" sha-256="bcf68ccd7cf88f363adc900ca901790378e23d9c09a151fbd8089880ae445e67">standard-score</melo:resource><melo:resource role="source" uri="../packages/openscore-lieder-lc6019054/analysis.rntxt" media-type="application/octet-stream" sha-256="47da92f2f4c8b061b90c53bbcd4dd253c8fe26a9d52745df49c86ef0eec75055">source-analysis</melo:resource><melo:resource role="source" uri="../packages/openscore-lieder-lc6019054/policy.json" media-type="application/octet-stream" sha-256="dc3bce700e3446163524a30d92ae732b82d2ed5ebcf9aafc9a7282a278ec1359">selected-analysis</melo:resource></melo:provenance><miscellaneous>
+      <miscellaneous-field name="creationDate">2020-03-14</miscellaneous-field>
+      <miscellaneous-field name="platform">Windows 10</miscellaneous-field>
+      </miscellaneous>
+    </identification>
+  <melo:reference-timeline>
+  <melo:initial-pitch step="B" alter="-1" octave="3"/>
+</melo:reference-timeline><defaults>
+    <scaling>
+      <millimeters>6.4</millimeters>
+      <tenths>40</tenths>
+      </scaling>
+    <page-layout>
+      <page-height>1855.82</page-height>
+      <page-width>1312.88</page-width>
+      <page-margins type="even">
+        <left-margin>62.5</left-margin>
+        <right-margin>62.5</right-margin>
+        <top-margin>62.5</top-margin>
+        <bottom-margin>125</bottom-margin>
+        </page-margins>
+      <page-margins type="odd">
+        <left-margin>62.5</left-margin>
+        <right-margin>62.5</right-margin>
+        <top-margin>62.5</top-margin>
+        <bottom-margin>125</bottom-margin>
+        </page-margins>
+      </page-layout>
+    <appearance>
+      <line-width type="light barline">1.6</line-width>
+      <line-width type="heavy barline">5</line-width>
+      <line-width type="beam">5</line-width>
+      <line-width type="bracket">4.5</line-width>
+      <line-width type="dashes">1.5</line-width>
+      <line-width type="enclosure">0</line-width>
+      <line-width type="ending">1</line-width>
+      <line-width type="extend">1</line-width>
+      <line-width type="leger">1.6</line-width>
+      <line-width type="pedal">1.5</line-width>
+      <line-width type="octave shift">1</line-width>
+      <line-width type="slur middle">1.5</line-width>
+      <line-width type="slur tip">0.7</line-width>
+      <line-width type="staff">0.8</line-width>
+      <line-width type="stem">1.3</line-width>
+      <line-width type="tie middle">1.5</line-width>
+      <line-width type="tie tip">0.7</line-width>
+      <line-width type="tuplet bracket">1</line-width>
+      <line-width type="wedge">1.3</line-width>
+      <note-size type="cue">70</note-size>
+      <note-size type="grace">70</note-size>
+      <note-size type="grace-cue">49</note-size>
+      </appearance>
+    <music-font font-family="Emmentaler"/>
+    <word-font font-family="FreeSerif" font-size="10"/>
+    <lyric-font font-family="FreeSerif" font-size="11"/>
+    </defaults>
+  <credit page="1">
+    <credit-words default-x="656.44" default-y="1738.2" justify="center" valign="top" font-size="24">3. An Laura</credit-words>
+    </credit>
+  <credit page="1">
+    <credit-type>composer</credit-type>
+    <credit-words default-x="1250.38" default-y="1644.42" justify="right" valign="bottom" font-size="12">Corona Elisabeth Wilhelmine Schröter</credit-words>
+    </credit>
+  <credit page="1">
+    <credit-type>lyricist</credit-type>
+    <credit-words default-x="62.5" default-y="1638.91" justify="left" valign="bottom" font-size="12">Anonymous</credit-words>
+    </credit>
+  <credit page="1">
+    <credit-words default-x="656.44" default-y="1793.32" justify="center" valign="top" font-size="14">25 Lieder</credit-words>
+    </credit>
+  <credit page="1">
+    <credit-words default-x="62.5" default-y="522.2" justify="left" valign="top" font-size="12">Milder und versöhnet
+</credit-words>
+    <credit-words>Wird ihr strenger Sinn,
+</credit-words>
+    <credit-words>Wann ich armer Knabe
+</credit-words>
+    <credit-words>Einst gestorben bin.
+</credit-words>
+    <credit-words>
+</credit-words>
+    <credit-words> 
+</credit-words>
+    <credit-words/>
+    </credit>
+  <credit page="1">
+    <credit-words default-x="62.5" default-y="528.37" justify="left" valign="top" font-size="12">Denn mit lieben Herzen
+</credit-words>
+    <credit-words>Hat sie mich geliebt 
+</credit-words>
+    <credit-words>Ob sie gleich mit Zürnen,
+</credit-words>
+    <credit-words>Oft mich hart betrübt.
+</credit-words>
+    <credit-words/>
+    </credit>
+  <credit page="1">
+    <credit-words default-x="62.5" default-y="719.48" justify="left" valign="top" font-size="12">Sterbend wird bedauren
+</credit-words>
+    <credit-words>Meine Freundin mich.
+</credit-words>
+    <credit-words>Und bei meinem Grabe
+</credit-words>
+    <credit-words>Weinen sicherlich.
+</credit-words>
+    <credit-words/>
+    </credit>
+  <credit page="1">
+    <credit-words default-x="62.5" default-y="713.32" justify="left" valign="top" font-size="12">Schmolz' es wie die Zähre
+</credit-words>
+    <credit-words>Die dem Aug entschleicht:
+</credit-words>
+    <credit-words>Aller Klagen Ende
+</credit-words>
+    <credit-words>Wäre dann erreicht.
+</credit-words>
+    <credit-words/>
+    </credit>
+  <credit page="1">
+    <credit-words default-x="62.5" default-y="714.86" justify="left" valign="top" font-size="12">Still verweinte Tränen
+</credit-words>
+    <credit-words>Keine Seele sieht;
+</credit-words>
+    <credit-words>Flöhe doch mein Leben
+</credit-words>
+    <credit-words>Wie ein Seufzer flieht.
+</credit-words>
+    <credit-words/>
+    </credit>
+  <credit page="1">
+    <credit-type>rights</credit-type>
+    <credit-words default-x="656.44" default-y="125" justify="center" valign="bottom" font-size="8">OpenScore (CC0)</credit-words>
+    </credit>
+  <part-list>
+    <score-part id="P1">
+      <part-name>Singstimme
+Voice</part-name>
+      <score-instrument id="P1-I1">
+        <instrument-name>Voice</instrument-name>
+        <instrument-sound>voice.vocals</instrument-sound>
+        </score-instrument>
+      <midi-device id="P1-I1" port="1"/>
+      <midi-instrument id="P1-I1">
+        <midi-channel>1</midi-channel>
+        <midi-program>69</midi-program>
+        <volume>78.7402</volume>
+        <pan>0</pan>
+        </midi-instrument>
+      </score-part>
+    <score-part id="P2">
+      <part-name>Pianoforte</part-name>
+      <score-instrument id="P2-I1">
+        <instrument-name>Grand Piano</instrument-name>
+        <instrument-sound>keyboard.piano.grand</instrument-sound>
+        </score-instrument>
+      <midi-device id="P2-I1" port="1"/>
+      <midi-instrument id="P2-I1">
+        <midi-channel>2</midi-channel>
+        <midi-program>1</midi-program>
+        <volume>78.7402</volume>
+        <pan>0</pan>
+        </midi-instrument>
+      </score-part>
+    </part-list>
+  <part id="P1">
+    <measure number="1" width="658.69">
+      <print>
+        <system-layout>
+          <system-margins>
+            <left-margin>143.2</left-margin>
+            <right-margin>0</right-margin>
+            </system-margins>
+          <top-system-distance>282.29</top-system-distance>
+          </system-layout>
+        </print>
+      <attributes>
+        <divisions>8</divisions>
+        <key>
+          <fifths>-4</fifths>
+          </key>
+        <time>
+          <beats>3</beats>
+          <beat-type>4</beat-type>
+          </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+          </clef>
+        </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words default-x="-35.98" default-y="19.4" relative-y="20" font-weight="bold" font-size="12">Traurig</words>
+          </direction-type>
+        <sound tempo="71"/>
+        </direction>
+      <direction placement="above">
+        <direction-type>
+          <dynamics default-y="3.3" relative-y="15">
+            <p/>
+            </dynamics>
+          </direction-type>
+        <sound dynamics="54.44"/>
+        </direction>
+      <attributes><melo:staff-state number="1">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>5</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="-3" lower-n-gen="6" upper-n-per="1" upper-n-gen="1"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><harmony placement="above"><melo:chord-name>La5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"1","id":"harmony:0:0","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"0","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i","mode":"minor","offset_quarter_notes":"0","ordinal":0,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"interval":{"duration":"1","offset":"0"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"3/4","offset":"0"},"observation":{"bass_ngen":1,"notes":[{"height":174.61411571650194,"n_gen":1,"n_per":-1},{"height":207.65234878997256,"n_gen":-2,"n_per":1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":415.3046975799451,"n_gen":-2,"n_per":2}],"status":"score_observed"}},{"interval":{"duration":"1/8","offset":"3/4"},"observation":{"bass_ngen":1,"notes":[{"height":174.61411571650194,"n_gen":1,"n_per":-1},{"height":207.65234878997256,"n_gen":-2,"n_per":1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":391.99543598174927,"n_gen":3,"n_per":-1}],"status":"score_observed"}},{"interval":{"duration":"1/8","offset":"7/8"},"observation":{"bass_ngen":1,"notes":[{"height":174.61411571650194,"n_gen":1,"n_per":-1},{"height":207.65234878997256,"n_gen":-2,"n_per":1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="135.75" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>6</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <dot default-x="158.51" default-y="-25"/>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Trü</text>
+          </lyric>
+        </note>
+      <note default-x="210.23" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <beam number="1">begin</beam>
+        <beam number="2">begin</beam>
+        <beam number="3">begin</beam>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>be</text>
+          </lyric>
+        </note>
+      <note default-x="284.71" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <beam number="1">end</beam>
+        <beam number="2">end</beam>
+        <beam number="3">end</beam>
+        </note>
+      <harmony placement="above"><melo:chord-name>La5/3</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[-2,2,1],"duration":"1","id":"harmony:1:0","identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"offset":"1","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i6","mode":"minor","offset_quarter_notes":"1","ordinal":1,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"interval":{"duration":"1","offset":"1"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"1"},"observation":{"bass_ngen":-2,"notes":[{"height":207.65234878997256,"n_gen":-2,"n_per":1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="359.18" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Trau</text>
+          </lyric>
+        </note>
+      <note default-x="433.66" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>er</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>Mi:So7/5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"So"},"declared_additions":[],"declared_members":[3,0,2,6],"duration":"1","id":"harmony:2:0","identity":"Mi:So7","name":"Mi:So7/5","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":3,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[3,0,2,6],"out_of_scope_reason":null},"offset":"2","result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"V43","mode":"minor","offset_quarter_notes":"2","ordinal":2,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":3,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[3,0,2,6],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"}},"interval":{"duration":"1","offset":"2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"So"},"identity":"Mi:So7","name":"Mi:So7/5","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":3,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[3,0,2,6],"out_of_scope_reason":null},"result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"2"},"observation":{"bass_ngen":3,"notes":[{"height":195.99771799087463,"n_gen":3,"n_per":-2},{"height":233.08188075904496,"n_gen":0,"n_per":0},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0}],"status":"score_observed"}},{"interval":{"duration":"1/2","offset":"5/2"},"observation":{"bass_ngen":3,"notes":[{"height":195.99771799087463,"n_gen":3,"n_per":-2},{"height":233.08188075904496,"n_gen":0,"n_per":0},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":329.62755691287,"n_gen":6,"n_per":-3}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="494.42" default-y="-30">
+        <grace/>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        </note>
+      <note default-x="508.14" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>stun</text>
+          </lyric>
+        </note>
+      <note default-x="582.62" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <lyric number="1" default-x="2.47" default-y="-50.3" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>den,</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="2" width="385.99">
+      <harmony placement="above"><melo:chord-name>La5/3</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[-2,2,1],"duration":"1/2","id":"harmony:3:0","identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":6,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"offset":"3","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i6","mode":"minor","offset_quarter_notes":"3","ordinal":3,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":6,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"3"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":6,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"3"},"observation":{"bass_ngen":-2,"notes":[{"height":207.65234878997256,"n_gen":-2,"n_per":1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="12" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="2.91" default-y="-50.3" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>ach!</text>
+          </lyric>
+        </note>
+      <direction placement="above">
+        <direction-type>
+          <words font-family="FreeSerif" font-size="12" font-style="italic" default-y="30">cresc.</words>
+          </direction-type>
+        </direction>
+      <harmony placement="above"><melo:chord-name>Mi:So5/3</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Mi:So5","kind":"Named","name":"Mi:So5/3","shape_root_from":"next-chord"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"kernel_rule:next-chord","shape_root":"So"},"declared_additions":[],"declared_members":[6,3,2],"duration":"1/2","id":"harmony:4:0","identity":"Mi:So5","name":"Mi:So5/3","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":6,"function":null,"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[6,3,2],"out_of_scope_reason":null},"offset":"7/2","result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Mi:So5","kind":"Named","name":"Mi:So5/3","shape_root_from":"next-chord"},"selected_route":"as_written","source":{"label":"V6","mode":"minor","offset_quarter_notes":"7/2","ordinal":4,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":6,"function":null,"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[6,3,2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Mi:So5","kind":"Named","name":"Mi:So5/3","shape_root_from":"next-chord"}},"interval":{"duration":"1/2","offset":"7/2"},"naming":{"construction_choice":{"basis":"kernel_rule:next-chord","shape_root":"So"},"identity":"Mi:So5","name":"Mi:So5/3","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":6,"function":null,"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[6,3,2],"out_of_scope_reason":null},"result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Mi:So5","kind":"Named","name":"Mi:So5/3","shape_root_from":"next-chord"},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Mi:So5","kind":"Named","name":"Mi:So5/3","shape_root_from":"next-chord"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"7/2"},"observation":{"bass_ngen":6,"notes":[{"height":164.813778456435,"n_gen":6,"n_per":-4},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":391.99543598174927,"n_gen":3,"n_per":-1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="86.48" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>wer</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>La5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"1/2","id":"harmony:5:0","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-1,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"4","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i","mode":"minor","offset_quarter_notes":"4","ordinal":5,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-1,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"4"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-1,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"4"},"observation":{"bass_ngen":1,"notes":[{"height":174.61411571650194,"n_gen":1,"n_per":-1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":415.3046975799451,"n_gen":-2,"n_per":2}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="160.95" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>zäh</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>La:So7/7</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/7","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"So"},"declared_additions":[],"declared_members":[-1,1,5,2],"duration":"1/2","id":"harmony:6:0","identity":"La:So7","name":"La:So7/7","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":0,"notes_ngen":[-1,1,5,2],"out_of_scope_reason":null},"offset":"9/2","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/7","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"V2/iv","mode":"minor","offset_quarter_notes":"9/2","ordinal":6,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":0,"notes_ngen":[-1,1,5,2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/7","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"9/2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"So"},"identity":"La:So7","name":"La:So7/7","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":0,"notes_ngen":[-1,1,5,2],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/7","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/7","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"9/2"},"observation":{"bass_ngen":-1,"notes":[{"height":155.56349186104046,"n_gen":-1,"n_per":0},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":440.0,"n_gen":5,"n_per":-2}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="235.43" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="5"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <lyric number="1" default-y="-50.3" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>let</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>Re:Fa5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Re:Fa5","kind":"Named","name":"Re:Fa5","shape_root_from":"parallel-mode"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"kernel_rule:parallel-mode","shape_root":"Fa"},"declared_additions":[],"declared_members":[0,4,1],"duration":"1","id":"harmony:7:0","identity":"Re:Fa5","name":"Re:Fa5","native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":null,"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":-3,"notes_ngen":[0,4,1],"out_of_scope_reason":null},"offset":"5","result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Re:Fa5","kind":"Named","name":"Re:Fa5","shape_root_from":"parallel-mode"},"selected_route":"as_written","source":{"label":"IV/I","mode":"minor","offset_quarter_notes":"5","ordinal":7,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":null,"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":-3,"notes_ngen":[0,4,1],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Re:Fa5","kind":"Named","name":"Re:Fa5","shape_root_from":"parallel-mode"}},"interval":{"duration":"1","offset":"5"},"naming":{"construction_choice":{"basis":"kernel_rule:parallel-mode","shape_root":"Fa"},"identity":"Re:Fa5","name":"Re:Fa5","native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":null,"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":-3,"notes_ngen":[0,4,1],"out_of_scope_reason":null},"result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Re:Fa5","kind":"Named","name":"Re:Fa5","shape_root_from":"parallel-mode"},"unrestricted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":["Do","Fa","So"],"folds":0,"identity":"Re:Fa5","kind":"Named","name":"Re:Fa5","shape_root_from":"parallel-mode"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"5"},"observation":{"bass_ngen":4,"notes":[{"height":146.8323839587038,"n_gen":4,"n_per":-3},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":466.1637615180899,"n_gen":0,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="309.91" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="0"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <lyric number="1" default-x="5.02" default-y="-50.3" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>sie?</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="3" width="640.61">
+      <print new-system="yes">
+        <system-layout>
+          <system-margins>
+            <left-margin>0</left-margin>
+            <right-margin>0</right-margin>
+            </system-margins>
+          <system-distance>180</system-distance>
+          </system-layout>
+        </print>
+      <direction placement="above">
+        <direction-type>
+          <dynamics default-y="2.16" relative-y="15">
+            <f/>
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67"/>
+        </direction>
+      <harmony placement="above"><melo:chord-name>Re5/3</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5/3","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"Re"},"declared_additions":[],"declared_members":[-3,1,0],"duration":"1/2","id":"harmony:8:0","identity":"Re5","name":"Re5/3","native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-3,"function":{"borrowed_from_mode":null,"shape_root":"Re"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":2,"notes_ngen":[-3,1,0],"out_of_scope_reason":null},"offset":"6","result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5/3","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"iv6","mode":"minor","offset_quarter_notes":"6","ordinal":8,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-3,"function":{"borrowed_from_mode":null,"shape_root":"Re"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":2,"notes_ngen":[-3,1,0],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5/3","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"6"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"Re"},"identity":"Re5","name":"Re5/3","native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-3,"function":{"borrowed_from_mode":null,"shape_root":"Re"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":2,"notes_ngen":[-3,1,0],"out_of_scope_reason":null},"result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5/3","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5/3","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"6"},"observation":{"bass_ngen":-3,"notes":[{"height":138.59131548843604,"n_gen":-3,"n_per":1},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":466.1637615180899,"n_gen":0,"n_per":1},{"height":698.4564628660078,"n_gen":1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="116.85" default-y="0">
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Leid</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>La:So7/5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"So"},"declared_additions":[],"declared_members":[2,-1,1,5],"duration":"1/2","id":"harmony:9:0","identity":"La:So7","name":"La:So7/5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":0,"notes_ngen":[2,-1,1,5],"out_of_scope_reason":null},"offset":"13/2","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"V43/iv","mode":"minor","offset_quarter_notes":"13/2","ordinal":9,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":0,"notes_ngen":[2,-1,1,5],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/5","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"13/2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"So"},"identity":"La:So7","name":"La:So7/5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":0,"next_bass_ngen":0,"notes_ngen":[2,-1,1,5],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La:So7","kind":"Named","name":"La:So7/5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"13/2"},"observation":{"bass_ngen":2,"notes":[{"height":130.8127826502993,"n_gen":2,"n_per":-2},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":440.0,"n_gen":5,"n_per":-2},{"height":622.2539674441618,"n_gen":-1,"n_per":2}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="203.88" default-y="-5">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>ist</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>Re5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"Re"},"declared_additions":[],"declared_members":[0,-3,1],"duration":"1/2","id":"harmony:10:0","identity":"Re5","name":"Re5","native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":{"borrowed_from_mode":null,"shape_root":"Re"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[0,-3,1],"out_of_scope_reason":null},"offset":"7","result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"iv","mode":"minor","offset_quarter_notes":"7","ordinal":10,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":{"borrowed_from_mode":null,"shape_root":"Re"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[0,-3,1],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"7"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"Re"},"identity":"Re5","name":"Re5","native_input":{"analytical_root_ngen":0,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":{"borrowed_from_mode":null,"shape_root":"Re"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[0,-3,1],"out_of_scope_reason":null},"result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"Re","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Re5","kind":"Named","name":"Re5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"7"},"observation":{"bass_ngen":0,"notes":[{"height":116.54094037952248,"n_gen":0,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":466.1637615180899,"n_gen":0,"n_per":1},{"height":554.3652619537442,"n_gen":-3,"n_per":3}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="290.9" default-y="-10">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="3" n-gen="-3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>mein</text>
+          </lyric>
+        </note>
+      <direction placement="above">
+        <direction-type>
+          <dynamics relative-y="15">
+            <p/>
+            </dynamics>
+          </direction-type>
+        <sound dynamics="54.44"/>
+        </direction>
+      <harmony placement="above"><melo:chord-name>La5/3</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[-2,2,1],"duration":"1/2","id":"harmony:11:0","identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"offset":"15/2","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i6","mode":"minor","offset_quarter_notes":"15/2","ordinal":11,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"15/2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":3,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"15/2"},"observation":{"bass_ngen":-2,"notes":[{"height":103.82617439498628,"n_gen":-2,"n_per":0},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":523.2511306011972,"n_gen":2,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="377.93" default-y="-15">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Ge</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>Mi:So7/5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"So"},"declared_additions":[],"declared_members":[3,0,2,6],"duration":"1/2","id":"harmony:12:0","identity":"Mi:So7","name":"Mi:So7/5","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":3,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[3,0,2,6],"out_of_scope_reason":null},"offset":"8","result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"V43","mode":"minor","offset_quarter_notes":"8","ordinal":12,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":3,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[3,0,2,6],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"8"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"So"},"identity":"Mi:So7","name":"Mi:So7/5","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":3,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[3,0,2,6],"out_of_scope_reason":null},"result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7/5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"8"},"observation":{"bass_ngen":3,"notes":[{"height":97.99885899543732,"n_gen":3,"n_per":-3},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":329.62755691287,"n_gen":6,"n_per":-3},{"height":466.1637615180899,"n_gen":0,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="464.96" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="0"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>fähr</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>La5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"1/2","id":"harmony:13:0","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":6,"next_bass_ngen":0,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"17/2","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i","mode":"minor","offset_quarter_notes":"17/2","ordinal":13,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":6,"next_bass_ngen":0,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"17/2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":6,"next_bass_ngen":0,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"17/2"},"observation":{"bass_ngen":1,"notes":[{"height":87.30705785825097,"n_gen":1,"n_per":-2},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":415.3046975799451,"n_gen":-2,"n_per":2}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="551.98" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental cautionary="yes" parentheses="no">flat</accidental>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>te</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="4" width="547.26">
+      <direction placement="above">
+        <direction-type>
+          <dynamics default-x="-9.02" default-y="1.36" relative-y="15">
+            <ff/>
+            </dynamics>
+          </direction-type>
+        <sound dynamics="124.44"/>
+        </direction>
+      <harmony placement="above"><melo:chord-name>Si:m3³/m5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Si","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Si:m3³","kind":"Named","name":"Si:m3³/m5","shape_root_from":"notes"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":null,"declared_additions":[],"declared_members":[0,-3,6,3],"duration":"1/2","id":"harmony:14:0","identity":"Si:m3³","name":"Si:m3³/m5","native_input":{"analytical_root_ngen":6,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":null,"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[0,-3,6,3],"out_of_scope_reason":null},"offset":"9","result":{"analytical_root":"Si","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Si:m3³","kind":"Named","name":"Si:m3³/m5","shape_root_from":"notes"},"selected_route":"as_written","source":{"label":"viio43","mode":"minor","offset_quarter_notes":"9","ordinal":14,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":6,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":null,"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[0,-3,6,3],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Si","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Si:m3³","kind":"Named","name":"Si:m3³/m5","shape_root_from":"notes"}},"interval":{"duration":"1/2","offset":"9"},"naming":{"construction_choice":null,"identity":"Si:m3³","name":"Si:m3³/m5","native_input":{"analytical_root_ngen":6,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":0,"function":null,"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":-2,"notes_ngen":[0,-3,6,3],"out_of_scope_reason":null},"result":{"analytical_root":"Si","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Si:m3³","kind":"Named","name":"Si:m3³/m5","shape_root_from":"notes"},"unrestricted_result":{"analytical_root":"Si","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Si:m3³","kind":"Named","name":"Si:m3³/m5","shape_root_from":"notes"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"9"},"observation":{"bass_ngen":0,"notes":[{"height":116.54094037952248,"n_gen":0,"n_per":-1},{"height":277.1826309768721,"n_gen":-3,"n_per":2},{"height":329.62755691287,"n_gen":6,"n_per":-3},{"height":391.99543598174927,"n_gen":3,"n_per":-1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="12" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>um</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>La5/3</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[-2,2,1],"duration":"1/2","id":"harmony:15:0","identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":2,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"offset":"19/2","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i6","mode":"minor","offset_quarter_notes":"19/2","ordinal":15,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":2,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"19/2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5/3","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":2,"notes_ngen":[-2,2,1],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/3","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"3/8","offset":"19/2"},"observation":{"bass_ngen":-2,"notes":[{"height":103.82617439498628,"n_gen":-2,"n_per":0},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0}],"status":"score_observed"}},{"interval":{"duration":"1/8","offset":"79/8"},"observation":{"bass_ngen":0,"notes":[{"height":116.54094037952248,"n_gen":0,"n_per":-1},{"height":329.62755691287,"n_gen":6,"n_per":-3},{"height":391.99543598174927,"n_gen":3,"n_per":-1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="99.03" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>3</duration>
+        <voice>1</voice>
+        <type>16th</type>
+        <dot default-x="115.69" default-y="-35"/>
+        <stem>up</stem>
+        <beam number="1">begin</beam>
+        <beam number="2">begin</beam>
+        <lyric number="1" default-x="0.22" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>mich,</text>
+          <extend/>
+          </lyric>
+        </note>
+      <note default-x="186.05" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <beam number="1">end</beam>
+        <beam number="2">end</beam>
+        <beam number="3">backward hook</beam>
+        </note>
+      <harmony placement="above"><melo:chord-name>La5/5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[2,1,-2],"duration":"1/2","id":"harmony:16:0","identity":"La5","name":"La5/5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":2,"notes_ngen":[2,1,-2],"out_of_scope_reason":null},"offset":"10","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i64","mode":"minor","offset_quarter_notes":"10","ordinal":16,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":2,"notes_ngen":[2,1,-2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/5","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"10"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5/5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":2,"next_bass_ngen":2,"notes_ngen":[2,1,-2],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5/5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"10"},"observation":{"bass_ngen":2,"notes":[{"height":130.8127826502993,"n_gen":2,"n_per":-2},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0},{"height":415.3046975799451,"n_gen":-2,"n_per":2}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="273.08" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>spät</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>Mi:So7</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"So"},"declared_additions":[],"declared_members":[2,6,3,0],"duration":"1/2","id":"harmony:17:0","identity":"Mi:So7","name":"Mi:So7","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[2,6,3,0],"out_of_scope_reason":null},"offset":"21/2","result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"V7","mode":"minor","offset_quarter_notes":"21/2","ordinal":17,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[2,6,3,0],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7","shape_root_from":"stated"}},"interval":{"duration":"1/2","offset":"21/2"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"So"},"identity":"Mi:So7","name":"Mi:So7","native_input":{"analytical_root_ngen":2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":2,"function":{"borrowed_from_mode":null,"shape_root":"So"},"mode":"La-mode","next_application_base_ngen":1,"next_bass_ngen":1,"notes_ngen":[2,6,3,0],"out_of_scope_reason":null},"result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"Mi","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"Mi:So7","kind":"Named","name":"Mi:So7","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"21/2"},"observation":{"bass_ngen":2,"notes":[{"height":65.40639132514966,"n_gen":2,"n_per":-3},{"height":233.08188075904496,"n_gen":0,"n_per":0},{"height":329.62755691287,"n_gen":6,"n_per":-3}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="360.11" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>und</text>
+          </lyric>
+        </note>
+      <harmony placement="above"><melo:chord-name>La5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"1","id":"harmony:18:0","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":null,"next_bass_ngen":null,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"11","result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"selected_route":"as_written","source":{"label":"i","mode":"minor","offset_quarter_notes":"11","ordinal":18,"original_row":null,"reader":"RomanText","resource_id":"analysis","tonic":"F"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":null,"next_bass_ngen":null,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"interval":{"duration":"1","offset":"11"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":{"borrowed_from_mode":null,"shape_root":"La"},"mode":"La-mode","next_application_base_ngen":null,"next_bass_ngen":null,"notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"},"unrestricted_result":{"analytical_root":"La","analytical_root_from":"stated","candidates":[],"folds":0,"identity":"La5","kind":"Named","name":"La5","shape_root_from":"stated"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"11"},"observation":{"bass_ngen":1,"notes":[{"height":87.30705785825097,"n_gen":1,"n_per":-2},{"height":207.65234878997256,"n_gen":-2,"n_per":1},{"height":261.6255653005986,"n_gen":2,"n_per":-1},{"height":349.2282314330039,"n_gen":1,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note default-x="447.14" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="2.15" default-y="-47.68" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>früh.</text>
+          </lyric>
+        </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+        </barline>
+      </measure>
+    </part>
+  <part id="P2">
+    <measure number="1" width="658.69">
+      <print>
+        <staff-layout number="1">
+          <staff-distance>70.56</staff-distance>
+          </staff-layout>
+        <staff-layout number="2">
+          <staff-distance>66.04</staff-distance>
+          </staff-layout>
+        </print>
+      <attributes>
+        <divisions>8</divisions>
+        <key>
+          <fifths>-4</fifths>
+          </key>
+        <time>
+          <beats>3</beats>
+          <beat-type>4</beat-type>
+          </time>
+        <staves>2</staves>
+        <clef number="1">
+          <sign>G</sign>
+          <line>2</line>
+          </clef>
+        <clef number="2">
+          <sign>F</sign>
+          <line>4</line>
+          </clef>
+        </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-y="-28.22" relative-y="-40">
+            <p/>
+            </dynamics>
+          </direction-type>
+        <staff>1</staff>
+        <sound dynamics="54.44"/>
+        </direction>
+      <attributes><melo:staff-state number="1">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>5</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="1" upper-n-gen="1"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><attributes><melo:staff-state number="2">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>5</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="-3" lower-n-gen="2" upper-n-per="-1" upper-n-gen="2"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><note default-x="135.75" default-y="-135.56">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>6</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <dot default-x="158.51" default-y="-135.56"/>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="210.23" default-y="-140.56">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        <beam number="1">begin</beam>
+        <beam number="2">begin</beam>
+        <beam number="3">begin</beam>
+        </note>
+      <note default-x="284.71" default-y="-145.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        <beam number="1">end</beam>
+        <beam number="2">end</beam>
+        <beam number="3">end</beam>
+        </note>
+      <note default-x="359.18" default-y="-145.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="433.66" default-y="-145.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="494.42" default-y="-140.56">
+        <grace/>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="508.14" default-y="-145.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="582.62" default-y="-150.56">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <backup>
+        <duration>24</duration>
+        </backup>
+      <note default-x="135.75" default-y="-226.6">
+        <pitch>
+          <step>F</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="1"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="135.75" default-y="-216.6">
+        <chord/>
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="-2"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="135.75" default-y="-206.6">
+        <chord/>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="359.18" default-y="-216.6">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="-2"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="359.18" default-y="-206.6">
+        <chord/>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="508.14" default-y="-221.6">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="3"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="496.28" default-y="-211.6">
+        <chord/>
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="0"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      <note default-x="508.14" default-y="-206.6">
+        <chord/>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      </measure>
+    <measure number="2" width="385.99">
+      <note default-x="12" default-y="-160.56">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="12" default-y="-145.56">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <direction placement="below">
+        <direction-type>
+          <words font-family="FreeSerif" font-size="12" font-style="italic" default-y="-84.43">cresc.</words>
+          </direction-type>
+        <direction-type>
+          <dashes type="start" number="1" default-y="-84.43"/>
+          </direction-type>
+        <staff>1</staff>
+        </direction>
+      <note default-x="86.48" default-y="-160.56">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="86.48" default-y="-140.56">
+        <chord/>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="160.95" default-y="-160.56">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="160.95" default-y="-145.56">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="160.95" default-y="-135.56">
+        <chord/>
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="235.43" default-y="-145.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="235.43" default-y="-135.56">
+        <chord/>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="5"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="309.91" default-y="-145.56">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="309.91" default-y="-130.56">
+        <chord/>
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="0"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <direction placement="below">
+        <direction-type>
+          <dashes type="stop" number="1"/>
+          </direction-type>
+        <staff>1</staff>
+        </direction>
+      <backup>
+        <duration>24</duration>
+        </backup>
+      <note default-x="12" default-y="-216.6">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="-2"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        <beam number="1">begin</beam>
+        </note>
+      <note default-x="86.48" default-y="-231.6">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-4" n-gen="6"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>down</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        </note>
+      <note default-x="160.95" default-y="-226.6">
+        <pitch>
+          <step>F</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="1"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        </note>
+      <note default-x="235.43" default-y="-231.6">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="-1"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <accidental>flat</accidental>
+        <stem>down</stem>
+        <staff>2</staff>
+        <beam number="1">end</beam>
+        </note>
+      <note default-x="309.91" default-y="-236.6">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="4"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <accidental>natural</accidental>
+        <stem>down</stem>
+        <staff>2</staff>
+        </note>
+      </measure>
+    <measure number="3" width="640.61">
+      <print new-system="yes">
+        <staff-layout number="1">
+          <staff-distance>85.71</staff-distance>
+          </staff-layout>
+        <staff-layout number="2">
+          <staff-distance>73.06</staff-distance>
+          </staff-layout>
+        </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-y="-51.42" relative-y="-40">
+            <f/>
+            </dynamics>
+          </direction-type>
+        <staff>1</staff>
+        <sound dynamics="106.67"/>
+        </direction>
+      <note default-x="116.85" default-y="-160.71">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="116.85" default-y="-145.71">
+        <chord/>
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="0"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="116.85" default-y="-125.71">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="203.88" default-y="-160.71">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="203.88" default-y="-150.71">
+        <chord/>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="5"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="203.88" default-y="-130.71">
+        <chord/>
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="290.9" default-y="-160.71">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="290.9" default-y="-145.71">
+        <chord/>
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="0"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="290.9" default-y="-135.71">
+        <chord/>
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="3" n-gen="-3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-y="-37.34" relative-y="-40">
+            <p/>
+            </dynamics>
+          </direction-type>
+        <staff>1</staff>
+        <sound dynamics="54.44"/>
+        </direction>
+      <note default-x="377.93" default-y="-160.71">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="377.93" default-y="-140.71">
+        <chord/>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="464.96" default-y="-175.71">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="464.96" default-y="-165.71">
+        <chord/>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="464.96" default-y="-145.71">
+        <chord/>
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="0"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="551.98" default-y="-175.71">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="551.98" default-y="-160.71">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="551.98" default-y="-150.71">
+        <chord/>
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>flat</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <backup>
+        <duration>24</duration>
+        </backup>
+      <note default-x="116.85" default-y="-258.78">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="-3"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <accidental cautionary="yes" parentheses="no">flat</accidental>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">begin</beam>
+        </note>
+      <note default-x="203.88" default-y="-263.78">
+        <pitch>
+          <step>C</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="2"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        </note>
+      <note default-x="290.9" default-y="-268.78">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="0"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        </note>
+      <note default-x="377.93" default-y="-273.78">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="-2"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        </note>
+      <note default-x="464.96" default-y="-278.78">
+        <pitch>
+          <step>G</step>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="3"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        </note>
+      <note default-x="551.98" default-y="-283.78">
+        <pitch>
+          <step>F</step>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="1"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">end</beam>
+        </note>
+      </measure>
+    <measure number="4" width="547.26">
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-42.63" relative-y="-40">
+            <ff/>
+            </dynamics>
+          </direction-type>
+        <staff>1</staff>
+        <sound dynamics="124.44"/>
+        </direction>
+      <note default-x="12" default-y="-170.71">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="23.86" default-y="-165.71">
+        <chord/>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="12" default-y="-155.71">
+        <chord/>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="99.03" default-y="-175.71">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>3</duration>
+        <voice>1</voice>
+        <type>16th</type>
+        <dot default-x="115.69" default-y="-170.71"/>
+        <stem>up</stem>
+        <staff>1</staff>
+        <beam number="1">begin</beam>
+        <beam number="2">begin</beam>
+        </note>
+      <note default-x="99.03" default-y="-160.71">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>3</duration>
+        <voice>1</voice>
+        <type>16th</type>
+        <dot default-x="115.69" default-y="-160.71"/>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="186.05" default-y="-165.71">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        <beam number="1">end</beam>
+        <beam number="2">end</beam>
+        <beam number="3">backward hook</beam>
+        </note>
+      <note default-x="186.05" default-y="-155.71">
+        <chord/>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="3"/><duration>1</duration>
+        <voice>1</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-y="-44.55" relative-y="-40">
+            <p/>
+            </dynamics>
+          </direction-type>
+        <staff>1</staff>
+        <sound dynamics="54.44"/>
+        </direction>
+      <note default-x="273.08" default-y="-175.71">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="273.08" default-y="-160.71">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="273.08" default-y="-150.71">
+        <chord/>
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="2" n-gen="-2"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="360.11" default-y="-180.71">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="0"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="360.11" default-y="-165.71">
+        <chord/>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="6"/><duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental cautionary="yes" parentheses="no">natural</accidental>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="447.14" default-y="-185.71">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="1" n-gen="-2"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="447.14" default-y="-175.71">
+        <chord/>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="2"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <note default-x="447.14" default-y="-160.71">
+        <chord/>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="1"/><duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <staff>1</staff>
+        </note>
+      <backup>
+        <duration>24</duration>
+        </backup>
+      <note default-x="12" default-y="-268.78">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="0"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">begin</beam>
+        </note>
+      <note default-x="99.03" default-y="-273.78">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="0" n-gen="-2"/><duration>3</duration>
+        <voice>5</voice>
+        <type>16th</type>
+        <dot default-x="115.69" default-y="-273.78"/>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">continue</beam>
+        <beam number="2">begin</beam>
+        </note>
+      <note default-x="186.05" default-y="-268.78">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-1" n-gen="0"/><duration>1</duration>
+        <voice>5</voice>
+        <type>32nd</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">end</beam>
+        <beam number="2">end</beam>
+        <beam number="3">backward hook</beam>
+        </note>
+      <note default-x="273.08" default-y="-263.78">
+        <pitch>
+          <step>C</step>
+          <octave>3</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="2"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">begin</beam>
+        </note>
+      <note default-x="360.11" default-y="-298.78">
+        <pitch>
+          <step>C</step>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-3" n-gen="2"/><duration>4</duration>
+        <voice>5</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        <beam number="1">end</beam>
+        </note>
+      <note default-x="447.14" default-y="-283.78">
+        <pitch>
+          <step>F</step>
+          <octave>2</octave>
+          </pitch>
+        <melo:pitch n-per="-2" n-gen="1"/><duration>8</duration>
+        <voice>5</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <staff>2</staff>
+        </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+        </barline>
+      </measure>
+    </part>
+  </score-partwise>

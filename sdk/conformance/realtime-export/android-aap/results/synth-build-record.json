@@ -1,0 +1,29 @@
+{
+ "apk": "sdk/examples/melopresto-jammer-kotlin/build/synth-claim/jammer-debug-b02465cd94d8.apk",
+ "apk_sha256": "b02465cd94d856fe1d3aafaeddd517d5b8f484c97dc312528ee55631c9f3f649",
+ "source_digest": "8eaea9d85f94a19a950b9fcfe7eae957575786f7317a58db403c94c6d5a1ec79",
+ "parts_sha256": {
+  "lib/arm64-v8a/libmelopresto_synth_aap.so": "3900ad84b0df9cc08fe584c6191ad6f7230c74dc0d00a947f648ead5f81364f1",
+  "lib/armeabi-v7a/libmelopresto_synth_aap.so": "65f15e56ddec6dd82e1a81ad613dce3d6b90a1f67b787b8e85b211ca793c2f37",
+  "assets/melo_sound_library.json": "e96906ebf1a345c54c838c0b7d108fa23de75483b6b8b1f9d66136f0d181d944",
+  "aap_metadata.xml": "117bef2377086b99d93e37a982e0184124c58579d41d4008205594a81214ea07"
+ },
+ "toolchain": {
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "cargo_ndk": "cargo-ndk 4.1.2",
+  "ndk": "28.2.13676358",
+  "cargo_home_config_sha256": null,
+  "path_independence": {
+   "built_through": "/tmp/melopresto-synth-aap-src",
+   "rustflags": [
+    "--remap-path-prefix=<alias>=/melopresto",
+    "--remap-path-prefix=<Cargo's home>=/cargo"
+   ]
+  }
+ },
+ "target_directory": "emptied before the build: Libraries/melo/target/melopresto-synth-claim",
+ "built_on": "2026-12-02",
+ "built_at_commit": "d3fa7d8093589c31c899f714eeb19096811c34a6",
+ "working_tree_had_changes": true
+}

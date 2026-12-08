@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="https://music-encoding.org/schema/5.1/mei-CMN.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" xmlns:jm="urn:melopresto:mei:1" xmlns:jx="urn:melopresto:musicxml:5" meiversion="5.1">
+  <meiHead>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">Synthetic 003</title>
+        <respStmt>
+          <persName role="composer">MeloPresto fixtures</persName>
+        </respStmt>
+      </titleStmt>
+      <pubStmt>
+        <unpub/>
+      </pubStmt>
+      <sourceDesc>
+        <source type="melo-provenance" xml:id="src-prov-1">
+          <bibl>
+            <identifier type="uri">../packages/melo-synthetic-003/score.musicxml</identifier>
+            <identifier type="sha-256">b90af3b2bc7de876da66b06cf19db46a22e346ca0aa702a82d9ab057e930221c</identifier>
+            <identifier type="media-type">application/xml</identifier>
+          </bibl>
+        </source>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <appInfo>
+        <application version="2.0.0" xml:id="app-melo2mei">
+          <name>melo2mei</name>
+        </application>
+        <application xml:id="app-src-1">
+          <name>mei-melo fixture author</name>
+        </application>
+      </appInfo>
+      <classDecls>
+        <taxonomy xml:id="melo.taxonomy">
+          <bibl>MeloPresto analysis controlled vocabulary v1</bibl>
+          <category xml:id="melo.outcome">
+            <category xml:id="melo.outcome.modulation">
+              <label>modulation</label>
+            </category>
+            <category xml:id="melo.outcome.tonicization">
+              <label>tonicization</label>
+            </category>
+            <category xml:id="melo.outcome.ambiguous">
+              <label>ambiguous</label>
+            </category>
+            <category xml:id="melo.outcome.insufficient-evidence">
+              <label>insufficient-evidence</label>
+            </category>
+          </category>
+          <category xml:id="melo.ambit">
+            <category xml:id="melo.ambit.tonic-bounded">
+              <label>tonic-bounded</label>
+            </category>
+            <category xml:id="melo.ambit.tonic-centered">
+              <label>tonic-centered</label>
+            </category>
+          </category>
+          <category xml:id="melo.melody">
+            <category xml:id="melo.melody.soprano">
+              <label>soprano</label>
+            </category>
+            <category xml:id="melo.melody.alto">
+              <label>alto</label>
+            </category>
+            <category xml:id="melo.melody.tenor">
+              <label>tenor</label>
+            </category>
+            <category xml:id="melo.melody.bass">
+              <label>bass</label>
+            </category>
+          </category>
+          <category xml:id="melo.ambiguity">
+            <category xml:id="melo.ambiguity.short-tonicization-vs-brief-modulation">
+              <label>short-tonicization-vs-brief-modulation</label>
+            </category>
+            <category xml:id="melo.ambiguity.pivot-region">
+              <label>pivot-region</label>
+            </category>
+            <category xml:id="melo.ambiguity.conflicting-cadence-evidence">
+              <label>conflicting-cadence-evidence</label>
+            </category>
+            <category xml:id="melo.ambiguity.insufficient-context">
+              <label>insufficient-context</label>
+            </category>
+          </category>
+        </taxonomy>
+      </classDecls>
+    </encodingDesc>
+    <workList>
+      <work>
+        <title>Tone Diamond point exercise</title>
+      </work>
+    </workList>
+    <extMeta>
+      <jm:record version="1">
+        <jm:musicxml>
+          <jx:reference-timeline>
+            <jx:initial-pitch alter="0" octave="4" step="D"/>
+            <jx:relative-key-change denominator="1" n-gen="-1" n-per="1" numerator="2"/>
+          </jx:reference-timeline>
+          <jm:part ref="#sd-1" part-id="P1" name="Soprano" abbrev="S.">
+            <jm:state xml:id="jmstate-P1-1" measure="1" off="0/1" annot="#st-P1-1">
+              <jx:staff-state>
+                <jx:scale>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                </jx:scale>
+                <jx:collection-rotation>0</jx:collection-rotation>
+                <jx:mode-rotation>0</jx:mode-rotation>
+                <jx:generator-cents>700</jx:generator-cents>
+                <jx:period-cents>1200</jx:period-cents>
+                <jx:tone-diamond x="50" y="-80"/>
+                <jx:embedding large-steps="5" small-steps="2"/>
+                <jx:extent lower-n-gen="-2" lower-n-per="1" upper-n-gen="2" upper-n-per="0"/>
+                <jx:tonic-ambit>tonic-centered</jx:tonic-ambit>
+              </jx:staff-state>
+            </jm:state>
+            <jm:state xml:id="jmstate-P1-2" measure="2" off="2/1" annot="#st-P1-2">
+              <jx:staff-state>
+                <jx:scale>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                </jx:scale>
+                <jx:collection-rotation>0</jx:collection-rotation>
+                <jx:mode-rotation>5</jx:mode-rotation>
+                <jx:generator-cents>700</jx:generator-cents>
+                <jx:period-cents>1200</jx:period-cents>
+                <jx:tone-diamond x="50" y="-80"/>
+                <jx:embedding large-steps="5" small-steps="2"/>
+                <jx:extent lower-n-gen="1" lower-n-per="0" upper-n-gen="1" upper-n-per="0"/>
+                <jx:tonic-ambit>tonic-centered</jx:tonic-ambit>
+              </jx:staff-state>
+            </jm:state>
+            <jm:state xml:id="jmstate-P1-3" measure="3" off="0/1" annot="#st-P1-3">
+              <jx:staff-state>
+                <jx:scale>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                </jx:scale>
+                <jx:collection-rotation>0</jx:collection-rotation>
+                <jx:mode-rotation>5</jx:mode-rotation>
+                <jx:generator-cents>700</jx:generator-cents>
+                <jx:period-cents>1200</jx:period-cents>
+                <jx:tone-diamond x="50" y="-80"/>
+                <jx:embedding large-steps="5" small-steps="2"/>
+                <jx:extent lower-n-gen="1" lower-n-per="-1" upper-n-gen="1" upper-n-per="-1"/>
+                <jx:tonic-ambit>tonic-centered</jx:tonic-ambit>
+              </jx:staff-state>
+            </jm:state>
+            <jm:notes>
+              <jm:note ref="#n-P1-1">
+                <jx:pitch n-per="1" n-gen="-2"/>
+              </jm:note>
+              <jm:note ref="#n-P1-2">
+                <jx:pitch n-per="0" n-gen="0"/>
+              </jm:note>
+              <jm:note ref="#n-P1-3">
+                <jx:pitch n-per="0" n-gen="2"/>
+              </jm:note>
+              <jm:note ref="#n-P1-4">
+                <jx:pitch n-per="1" n-gen="-2"/>
+              </jm:note>
+              <jm:note ref="#n-P1-5">
+                <jx:pitch n-per="1" n-gen="-1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-6">
+                <jx:pitch n-per="1" n-gen="-1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-7">
+                <jx:pitch n-per="0" n-gen="1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-8">
+                <jx:pitch n-per="-1" n-gen="1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-9">
+                <jx:pitch n-per="-1" n-gen="1"/>
+              </jm:note>
+            </jm:notes>
+          </jm:part>
+          <jm:measures>
+            <jm:measure ref="#m-1" len="4/1"/>
+            <jm:measure ref="#m-2" len="4/1"/>
+            <jm:measure ref="#m-3" len="4/1"/>
+          </jm:measures>
+          <jm:harmony>
+            <jm:event harm="#h-1" measure="1" off="0/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"declared_additions":[],"declared_members":[-2,2,-1],"duration":"7/2","id":"harmony:0","identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"offset":"0","result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"selected_route":"as_written","source":{"label":"Explicit synthetic C","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"interval":{"duration":"7/2","offset":"0"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"0"},"observation":{"bass_ngen":-2,"notes":[{"height":262.4541879886212,"n_gen":-2,"n_per":1}],"status":"score_observed"}},{"interval":{"duration":"1","offset":"1"},"observation":{"bass_ngen":2,"notes":[{"height":657.1737077384628,"n_gen":2,"n_per":0}],"status":"score_observed"}},{"interval":{"duration":"3/2","offset":"2"},"observation":{"bass_ngen":-2,"notes":[{"height":262.4541879886212,"n_gen":-2,"n_per":1},{"height":393.5923788649798,"n_gen":-1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-2" measure="1" off="7/2">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"So"},"declared_additions":[],"declared_members":[-1,3,0,-3],"duration":"1/2","id":"harmony:1","identity":"So7","name":"So7","native_input":{"analytical_root_ngen":-1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":null,"mode":"Do-mode","notes_ngen":[-1,3,0,-3],"out_of_scope_reason":null},"offset":"7/2","result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"},"selected_route":"as_written","source":{"label":"Explicit synthetic G","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":null,"mode":"Do-mode","notes_ngen":[-1,3,0,-3],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"}},"interval":{"duration":"1/2","offset":"7/2"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"So"},"identity":"So7","name":"So7","native_input":{"analytical_root_ngen":-1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":null,"mode":"Do-mode","notes_ngen":[-1,3,0,-3],"out_of_scope_reason":null},"result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"},"unrestricted_result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"7/2"},"observation":{"bass_ngen":-2,"notes":[{"height":262.4541879886212,"n_gen":-2,"n_per":1},{"height":393.5923788649798,"n_gen":-1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-3" measure="2" off="0/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"declared_additions":[],"declared_members":[-2,2,-1],"duration":"2","id":"harmony:2","identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"offset":"4","result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"selected_route":"as_written","source":{"label":"Explicit synthetic C","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"interval":{"duration":"2","offset":"4"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"2","offset":"4"},"observation":{"bass_ngen":-1,"notes":[{"height":393.5923788649798,"n_gen":-1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-4" measure="2" off="2/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"2","id":"harmony:3","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"6","result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"selected_route":"as_written","source":{"label":"Explicit synthetic A","resource_id":"score"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"interval":{"duration":"2","offset":"6"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"2","offset":"6"},"observation":{"bass_ngen":1,"notes":[{"height":438.21476505554375,"n_gen":1,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-5" measure="3" off="0/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"4","id":"harmony:4","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"8","result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"selected_route":"as_written","source":{"label":"Explicit synthetic D","resource_id":"score"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"interval":{"duration":"4","offset":"8"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"4","offset":"8"},"observation":{"bass_ngen":1,"notes":[{"height":292.4732665409489,"n_gen":1,"n_per":-1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+          </jm:harmony>
+          <jm:source-supplement strict="true">
+            <jm:source ref="#src-prov-1" role="master">standard-score</jm:source>
+          </jm:source-supplement>
+          <jm:encoding date="2026-08-26">
+            <jm:software>mei-melo fixture author</jm:software>
+            <jm:supports element="accidental" type="yes"/>
+          </jm:encoding>
+          <jm:misc name="melo-note">synthetic adversarial fixture</jm:misc>
+        </jm:musicxml>
+      </jm:record>
+    </extMeta>
+    <revisionDesc>
+      <change isodate="2026-12-08" label="melo-mei-generation" resp="#app-melo2mei" xml:id="change-gen">
+        <changeDesc>
+          <p>Generated by melo2mei 2.0.0 from the canonical MeloPresto MusicXML and structured review record.</p>
+        </changeDesc>
+      </change>
+    </revisionDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv label="Synthetic 003">
+        <score>
+          <scoreDef>
+            <meterSig count="4" unit="4"/>
+            <staffGrp symbol="bracket">
+              <staffDef n="1" lines="5" xml:id="sd-1" clef.shape="G" clef.line="2">
+                <label>Soprano</label>
+                <labelAbbr>S.</labelAbbr>
+                <keySig sig="0" mode="major"/>
+                <ambitus>
+                  <ambNote type="lowest" pname="c" oct="4"/>
+                  <ambNote type="highest" pname="e" oct="5"/>
+                </ambitus>
+              </staffDef>
+            </staffGrp>
+          </scoreDef>
+          <annot type="melo-tonic-ambit" class="#melo.ambit.tonic-centered" xml:id="amb-1">tonic-centered</annot>
+          <annot type="melo-melody-part" class="#melo.melody.soprano" xml:id="mel-1" plist="#sd-1">soprano</annot>
+          <section>
+            <measure n="1" xml:id="m-1">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="n-P1-1" pname="c" oct="4" dur="4">
+                    <verse n="1" label="melo-extend">
+                      <syl wordpos="i" con="d">Syn</syl>
+                    </verse>
+                  </note>
+                  <graceGrp grace="unacc">
+                    <note xml:id="n-P1-2" pname="d" oct="4" dur="8"/>
+                  </graceGrp>
+                  <note xml:id="n-P1-3" pname="e" oct="5" dur="4"/>
+                  <chord dur="2" xml:id="c-P1-4">
+                    <note xml:id="n-P1-4" pname="c" oct="4"/>
+                    <note xml:id="n-P1-5" pname="g" oct="4"/>
+                  </chord>
+                </layer>
+              </staff>
+              <harm type="melo-chord-name" xml:id="h-1" staff="1" startid="#n-P1-1">Do5</harm>
+              <harm type="melo-chord-name" xml:id="h-2" staff="1" tstamp="4.5">So7</harm>
+              <annot type="melo-tonal-state" staff="1" xml:id="st-P1-1" tstamp="1"/>
+            </measure>
+            <measure n="2" xml:id="m-2">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="n-P1-6" pname="g" oct="4" dur="2">
+                    <verse n="1">
+                      <syl wordpos="t">thetic</syl>
+                    </verse>
+                  </note>
+                  <note xml:id="n-P1-7" pname="a" oct="4" dur="2"/>
+                </layer>
+              </staff>
+              <harm type="melo-chord-name" xml:id="h-3" staff="1" startid="#n-P1-6">Do5</harm>
+              <harm type="melo-chord-name" xml:id="h-4" staff="1" startid="#n-P1-7">La5</harm>
+              <annot type="melo-tonal-state" staff="1" xml:id="st-P1-2" tstamp="3"/>
+            </measure>
+            <scoreDef>
+              <keySig sig="2s" mode="major"/>
+            </scoreDef>
+            <measure n="3" xml:id="m-3" right="end">
+              <staff n="1">
+                <layer n="1">
+                  <clef shape="F" line="4"/>
+                  <note xml:id="n-P1-8" pname="d" oct="4" dur="2"/>
+                  <clef shape="G" line="2"/>
+                  <note xml:id="n-P1-9" pname="d" oct="4" dur="2"/>
+                </layer>
+              </staff>
+              <fermata startid="#n-P1-9"/>
+              <harm type="melo-chord-name" xml:id="h-5" staff="1" startid="#n-P1-8">La5</harm>
+              <annot type="melo-tonal-state" staff="1" xml:id="st-P1-3" tstamp="1"/>
+              <tie xml:id="tie-1" startid="#n-P1-8" endid="#n-P1-9"/>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

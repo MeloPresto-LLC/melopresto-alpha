@@ -1,0 +1,21 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "six-sines-1",
+  "display_name": "Six Sines 1",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "Six Sines", "firmware_prefix": "1.", "route_prefix": "vst3"},
+  "facts": [
+    {"domain": "protocols", "key": "vst3_note_events", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/six-sines.measured.json#t0_key69_plain"},
+    {"domain": "microtuning", "key": "vst3_note_on_tuning", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/six-sines.measured.json#t1_key69_noteon_tuning_plus50"},
+    {"domain": "microtuning", "key": "vst3_tuning_expression", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/six-sines.measured.json#t3_key69_expr_plus50_at_start"},
+    {"domain": "microtuning", "key": "mpe", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/six-sines_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "ordering", "key": "note_identity", "value": "note_id", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/six-sines.measured.json#t7_two_notes_same_key"},
+    {"domain": "microtuning", "key": "mts_esp_client", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/six-sines-mts.measured.json#s1_mts_all_keys_plus50; sdk/conformance/realtime-export/results/stage4-probe/six-sines-mts.measured.json#s3_mts_one_key_minus31; sdk/conformance/realtime-export/results/stage4-e2e.json#six-sines-1/natural_note"},
+    {"domain": "microtuning", "key": "mts_esp_held_note_follows", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/six-sines-mts.measured.json#s2_mts_held_note_retuned; sdk/conformance/realtime-export/results/stage4-e2e.json#six-sines-1/held_note_after_change"},
+    {"domain": "microtuning", "key": "mts_esp_per_channel", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/six-sines-mts.measured.json#s4_mts_two_channels_two_tunings; sdk/conformance/realtime-export/results/stage4-probe/six-sines-mts.measured.json#s7_mts_one_channel_table; sdk/conformance/realtime-export/results/stage4-e2e.json#six-sines-1/sharp_and_flat_on_one_key"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage1-facts.json#six-sines-1", "sdk/conformance/realtime-export/results/stage1-e2e.json#six-sines-1", "sdk/conformance/realtime-export/results/stage4-facts.json#six-sines-1"]
+}

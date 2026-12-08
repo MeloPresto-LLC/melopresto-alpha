@@ -1,0 +1,18 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "uhhyou-syncsawsynth-0",
+  "display_name": "Uhhyou SyncSawSynth 0",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "SyncSawSynth", "firmware_prefix": "0.1.", "route_prefix": "vst3"},
+  "facts": [
+    {"domain": "protocols", "key": "vst3_note_events", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/uhhyou-SyncSawSynth.measured.json#t0_key69_plain"},
+    {"domain": "microtuning", "key": "vst3_note_on_tuning", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/uhhyou-SyncSawSynth.measured.json#t1_key69_noteon_tuning_plus50"},
+    {"domain": "microtuning", "key": "vst3_tuning_expression", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/uhhyou-SyncSawSynth.measured.json#t3_key69_expr_plus50_at_start"},
+    {"domain": "microtuning", "key": "mpe", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/uhhyou-SyncSawSynth.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "ordering", "key": "note_identity", "value": "note_id", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/uhhyou-SyncSawSynth.measured.json#t7_two_notes_same_key"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage1-facts.json#uhhyou-syncsawsynth-0", "sdk/conformance/realtime-export/results/stage1-e2e.json#uhhyou-syncsawsynth-0"]
+}

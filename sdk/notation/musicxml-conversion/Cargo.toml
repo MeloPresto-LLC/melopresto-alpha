@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-musicxml-conversion"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "MusicXML conversion workflows over melo-api: stock-score analysis, key regions, the Melo-Ready derivation and MeloPresto-MusicXML v5 enrichment."
+workspace = "../../../Libraries/melo"
+
+[dependencies]
+melo-api = { path = "../../../Libraries/melo/crates/melo-api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+roxmltree = "0.21.1"

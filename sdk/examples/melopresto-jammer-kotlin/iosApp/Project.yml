@@ -1,0 +1,149 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+name: MeloPrestoJammer
+options:
+  bundleIdPrefix: org.melopresto
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+schemes:
+  MeloPrestoJammer:
+    build:
+      targets:
+        MeloPrestoJammer: all
+    test:
+      config: Debug
+      targets:
+        - MeloPrestoJammerUITests
+targets:
+  MeloPrestoJammer:
+    type: application
+    platform: iOS
+    dependencies:
+      - target: MeloPrestoSingerExtension
+        embed: true
+        link: false
+      - target: MeloPrestoSynthExtension
+        embed: true
+        link: false
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - path: Tests/ExternalRouteProbe.swift
+      - path: InstrumentExtension/MeloPrestoInstrumentAudioUnit.mm
+      - path: ../app/build/generated/meloSoundLibrary/melo_sound_library.json
+        buildPhase: resources
+      - path: ../app/build/generated/meloReceiverProfiles/receiver-profiles.json
+        buildPhase: resources
+      - path: ../app/build/generated/notices
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.melopresto.jammer.ios
+        PRODUCT_NAME: MeloPresto Jammer
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: MeloPresto Jammer
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CLANG_ENABLE_OBJC_ARC: YES
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../../../apps/melopresto-synth-aap/plugin/ios/include"
+        SWIFT_OBJC_BRIDGING_HEADER: "$(SRCROOT)/Sources/Jammer-Bridging-Header.h"
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework MeloPrestoJammerShared -framework AudioToolbox -framework CoreAudio -framework CoreFoundation -framework Security -framework SystemConfiguration"
+        OTHER_LDFLAGS[sdk=iphonesimulator*]: "$(inherited) -framework MeloPrestoJammerShared -framework AudioToolbox -framework CoreAudio -framework CoreFoundation -framework Security -framework SystemConfiguration $(SRCROOT)/../../../../Libraries/melo/target/aarch64-apple-ios-sim/release/libmelopresto_jammer_engine.a -framework CoreMIDI $(SRCROOT)/../../../../Libraries/melo/target/ios-instruments/aarch64-apple-ios-sim/release/libmelopresto_instruments_ios.a"
+        OTHER_LDFLAGS[sdk=iphoneos*]: "$(inherited) -framework MeloPrestoJammerShared -framework AudioToolbox -framework CoreAudio -framework CoreFoundation -framework Security -framework SystemConfiguration $(SRCROOT)/../../../../Libraries/melo/target/aarch64-apple-ios/release/libmelopresto_jammer_engine.a -framework CoreMIDI $(SRCROOT)/../../../../Libraries/melo/target/ios-instruments/aarch64-apple-ios/release/libmelopresto_instruments_ios.a"
+    preBuildScripts:
+      - name: Build shared Kotlin framework
+        script: |
+          export JAVA_HOME="${JAVA_HOME:-/Applications/Dev/Android Studio.app/Contents/jbr/Contents/Home}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          cd "$SRCROOT/.."
+          ./gradlew :app:embedAndSignAppleFrameworkForXcode :app:writeMeloSoundLibraryAsset :app:writeMeloReceiverProfilesAsset :app:copyAapNotices :app:copyMeloSingerNotices
+  MeloPrestoJammerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/PlaySoundTests.swift
+      - path: Tests/ParitySoundTests.swift
+      - path: Tests/NativeScoreTests.swift
+    dependencies:
+      - target: MeloPrestoJammer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.melopresto.jammer.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+  MeloPrestoSingerExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: InstrumentExtension/MeloPrestoInstrumentAudioUnit.mm
+      - path: ../app/build/generated/meloSoundLibrary/melo_sound_library.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.melopresto.jammer.ios.singer
+        PRODUCT_NAME: MeloPrestoSinger
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: InstrumentExtension/Singer-Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CLANG_ENABLE_OBJC_ARC: YES
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../../../apps/melopresto-synth-aap/plugin/ios/include"
+        OTHER_LDFLAGS[sdk=iphonesimulator*]: "$(inherited) -framework Foundation -framework AVFoundation -framework AudioToolbox -framework CoreMIDI $(SRCROOT)/../../../../Libraries/melo/target/ios-instruments/aarch64-apple-ios-sim/release/libmelopresto_instruments_ios.a"
+        OTHER_LDFLAGS[sdk=iphoneos*]: "$(inherited) -framework Foundation -framework AVFoundation -framework AudioToolbox -framework CoreMIDI $(SRCROOT)/../../../../Libraries/melo/target/ios-instruments/aarch64-apple-ios/release/libmelopresto_instruments_ios.a"
+    preBuildScripts:
+      - name: Build Singer sound core
+        script: |
+          export JAVA_HOME="${JAVA_HOME:-/Applications/Dev/Android Studio.app/Contents/jbr/Contents/Home}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          cd "$SRCROOT/.."
+          ./gradlew :app:writeMeloSoundLibraryAsset
+          case "$SDK_NAME" in
+            iphonesimulator*) RUST_TARGET=aarch64-apple-ios-sim ;;
+            iphoneos*) RUST_TARGET=aarch64-apple-ios ;;
+            *) exit 1 ;;
+          esac
+          export CARGO_TARGET_DIR="$SRCROOT/../../../../Libraries/melo/target/ios-instruments"
+          cargo build --offline --locked --manifest-path "$SRCROOT/../../../apps/melopresto-synth-aap/plugin/ios/Cargo.toml" --target "$RUST_TARGET" --release
+  MeloPrestoSynthExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: InstrumentExtension/MeloPrestoInstrumentAudioUnit.mm
+      - path: ../app/build/generated/meloSoundLibrary/melo_sound_library.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.melopresto.jammer.ios.synth
+        PRODUCT_NAME: MeloPrestoSynth
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: InstrumentExtension/Synth-Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CLANG_ENABLE_OBJC_ARC: YES
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../../../apps/melopresto-synth-aap/plugin/ios/include"
+        OTHER_LDFLAGS[sdk=iphonesimulator*]: "$(inherited) -framework Foundation -framework AVFoundation -framework AudioToolbox -framework CoreMIDI $(SRCROOT)/../../../../Libraries/melo/target/ios-instruments/aarch64-apple-ios-sim/release/libmelopresto_instruments_ios.a"
+        OTHER_LDFLAGS[sdk=iphoneos*]: "$(inherited) -framework Foundation -framework AVFoundation -framework AudioToolbox -framework CoreMIDI $(SRCROOT)/../../../../Libraries/melo/target/ios-instruments/aarch64-apple-ios/release/libmelopresto_instruments_ios.a"
+    preBuildScripts:
+      - name: Build Synth sound core
+        script: |
+          export JAVA_HOME="${JAVA_HOME:-/Applications/Dev/Android Studio.app/Contents/jbr/Contents/Home}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          cd "$SRCROOT/.."
+          ./gradlew :app:writeMeloSoundLibraryAsset
+          case "$SDK_NAME" in
+            iphonesimulator*) RUST_TARGET=aarch64-apple-ios-sim ;;
+            iphoneos*) RUST_TARGET=aarch64-apple-ios ;;
+            *) exit 1 ;;
+          esac
+          export CARGO_TARGET_DIR="$SRCROOT/../../../../Libraries/melo/target/ios-instruments"
+          cargo build --offline --locked --manifest-path "$SRCROOT/../../../apps/melopresto-synth-aap/plugin/ios/Cargo.toml" --target "$RUST_TARGET" --release

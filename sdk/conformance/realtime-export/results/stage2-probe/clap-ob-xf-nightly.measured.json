@@ -1,0 +1,215 @@
+{
+ "format": "CLAP",
+ "name": "OB-Xf",
+ "vendor": "Surge Synth Team",
+ "version": "1.1.0.692",
+ "note_dialects_supported": 2,
+ "note_dialect_preferred": 2,
+ "sample_rate": 48000,
+ "plugin_file": "OB-Xf.clap",
+ "measured": [
+  {
+   "name": "c0_key69_plain",
+   "what": "CLAP note-on key 69, no tuning expression",
+   "peak": 0.121106,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.584,
+     "cents_from_key": -1.64
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.586,
+     "cents_from_key": -1.63
+    }
+   ]
+  },
+  {
+   "name": "c1_key69_expr_plus50_at_start",
+   "what": "CLAP note-on key 69, then tuning note expression +50 cents at the same instant, by note id",
+   "peak": 0.122871,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.152,
+     "cents_from_key": 0.6
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 440.146,
+     "cents_from_key": 0.57
+    }
+   ]
+  },
+  {
+   "name": "c2_key69_expr_minus31_at_start",
+   "what": "CLAP note-on key 69, then tuning note expression -31.2 cents at the same instant, by note id",
+   "peak": 0.118518,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.234,
+     "cents_from_key": -3.02
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.245,
+     "cents_from_key": -2.98
+    }
+   ]
+  },
+  {
+   "name": "c3_key69_expr_plus50_at_1s",
+   "what": "CLAP note-on key 69, tuning note expression +50 cents at 1.0 s, by note id (held-note retune)",
+   "peak": 0.130255,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.106,
+     "cents_from_key": 0.42
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 440.101,
+     "cents_from_key": 0.4
+    }
+   ]
+  },
+  {
+   "name": "c4_two_notes_same_key",
+   "what": "two CLAP note-ons on key 69 with note ids 1 and 2; tuning note expressions 0 and +50 cents by note id (same key, two pitches)",
+   "peak": 0.127301,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.989,
+     "cents_from_key": -0.04
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.991,
+     "cents_from_key": -0.04
+    }
+   ]
+  },
+  {
+   "name": "c5_key69_expr_plus50_no_note_id",
+   "what": "CLAP note-on key 69 with note id -1, tuning note expression +50 cents addressed by key and channel only (note id -1)",
+   "peak": 0.119772,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.694,
+     "cents_from_key": 2.73
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 440.678,
+     "cents_from_key": 2.67
+    }
+   ]
+  },
+  {
+   "name": "c6_key60_plain",
+   "what": "CLAP note-on key 60, no tuning expression",
+   "peak": 0.114825,
+   "early_0.3_0.9s": [
+    {
+     "hz": 261.375,
+     "cents_from_key": -1.66
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 261.371,
+     "cents_from_key": -1.68
+    }
+   ]
+  },
+  {
+   "name": "k0_midi_mpe_as_loaded_2400",
+   "what": "no MPE configuration message; bends one sample after the note-ons, sized for 2400 cents (+50 and -31.2 if MPE is on as loaded with that range; +100 and -62.4 if the range is 4800)",
+   "peak": 0.131098,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.66,
+     "cents_from_key": -1.34
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.66,
+     "cents_from_key": -1.34
+    }
+   ]
+  },
+  {
+   "name": "k1_midi_mpe_bend_before",
+   "what": "MPE configuration message sent; bends 5 ms before the note-ons, sized for 4800 cents",
+   "peak": 0.242253,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.407,
+     "cents_from_key": -2.33
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.409,
+     "cents_from_key": -2.33
+    }
+   ]
+  },
+  {
+   "name": "k2_midi_mpe_bend_after",
+   "what": "MPE on; bends one sample after the note-ons, sized for 4800 cents",
+   "peak": 0.246924,
+   "early_0.3_0.9s": [
+    {
+     "hz": 432.587,
+     "cents_from_key": -29.41
+    },
+    {
+     "hz": 452.866,
+     "cents_from_key": 49.9
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 432.583,
+     "cents_from_key": -29.43
+    },
+    {
+     "hz": 452.862,
+     "cents_from_key": 49.88
+    }
+   ]
+  },
+  {
+   "name": "k3_midi_mpe_range_1200",
+   "what": "MPE on; bend range set to 1200 cents by message on both member channels; bends one sample after the note-ons, sized for 1200 cents",
+   "peak": 0.237772,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.303,
+     "cents_from_key": 47.74
+    },
+    {
+     "hz": 431.52,
+     "cents_from_key": -33.69
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.295,
+     "cents_from_key": 47.71
+    },
+    {
+     "hz": 431.539,
+     "cents_from_key": -33.61
+    }
+   ]
+  }
+ ]
+}

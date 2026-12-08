@@ -1,0 +1,119 @@
+{
+ "melosound_version": "0.1",
+ "meta": {
+  "name": "LineOut",
+  "source": "Dynamic Tonality 2032 factory preset",
+  "authors": [
+   "Andrew Milne",
+   "Anthony Prechtl"
+  ],
+  "rights": {
+   "SPDX-FileCopyrightText": "Milne & Prechtl LLC",
+   "SPDX-License-Identifier": "CC-BY-4.0"
+  }
+ },
+ "tuning": {
+  "temperament": "syntonic",
+  "generator_cents": 700.0,
+  "period_cents": 1200.0,
+  "prime_limit": 0,
+  "reference_tone": 200.0,
+  "tone_diamond": {
+   "x": 0.0,
+   "y": 0.0
+  }
+ },
+ "exciter": {
+  "type": "impact",
+  "type_id": 0,
+  "impact": {
+   "hardness": 66
+  },
+  "pluck": {
+   "position": 74,
+   "size": 49
+  },
+  "bow": {
+   "attack": 15,
+   "decay": 100,
+   "sustain": 141.40001,
+   "release": 500
+  },
+  "noise": {
+   "attack": 15,
+   "decay": 100,
+   "sustain": 141.40001,
+   "release": 500
+  },
+  "continuous": {
+   "fade": 0,
+   "pitch": 10,
+   "q": 1
+  }
+ },
+ "resonator": {
+  "material": 38,
+  "brightness": 200,
+  "decay": 171,
+  "note_off_decay": 39
+ },
+ "body": {
+  "model": "DOUBLE BASS",
+  "model_index": 3,
+  "xfade": 48
+ },
+ "fx": {
+  "reverb": {
+   "mix": 0.212963,
+   "damping": 1.0,
+   "room_size": 0.12037
+  },
+  "vibrato": {
+   "amount": 0.004528,
+   "attack": 1524.52832,
+   "speed": 6.103774
+  }
+ },
+ "global": {
+  "volume": 0.871795
+ },
+ "expression": {
+  "arousal": {
+   "negative_scale": 0.25,
+   "retained_energy": 0.65,
+   "richness_band_boost_max": 4.0,
+   "doppelganger_width_erb_fraction_max": 0.35,
+   "doppelganger_width_exponent": 1.5,
+   "doppelganger_pair_energy_max": 0.8,
+   "doppelganger_pair_energy_ceiling": 0.95,
+   "brightness_offset_max": -120.0,
+   "brightness_tilt_divisor": 50.0,
+   "brightness_tilt_exponent": 0.35,
+   "master_gain_db_max": 6.0,
+   "resonator_brightness_depth": 0.8,
+   "resonator_decay_depth": 0.65,
+   "host_shimmer_depth": 0.85,
+   "host_shimmer_rate_hz": 4.1,
+   "doppelganger_shimmer_depth": 0.9,
+   "doppelganger_shimmer_rate_hz": 5.3,
+   "doppelganger_jitter_depth": 0.18,
+   "doppelganger_jitter_rate_hz": 6.7
+  },
+  "dynamics": {
+   "master_gain_depth": 0.15,
+   "volume_depth": 0.35,
+   "brightness_depth": 0.35,
+   "decay_depth": 0.2
+  },
+  "vibrato_intensity": {
+   "depth_max": 0.03,
+   "rate_min_hz": 4.5,
+   "rate_max_hz": 7.0
+  },
+  "tremolo_intensity": {
+   "depth_max": 0.75,
+   "rate_min_hz": 4.5,
+   "rate_max_hz": 7.0
+  }
+ }
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0">
+  <work><work-title>Tone Diamond point exercise</work-title></work>
+  <movement-title>Synthetic 003</movement-title>
+  <identification>
+    <creator type="composer">MeloPresto fixtures</creator>
+    <encoding>
+      <software>mei-melo fixture author</software>
+      <encoding-date>2026-08-26</encoding-date>
+      <supports element="accidental" type="yes"/>
+    </encoding>
+    
+  <miscellaneous>
+      <miscellaneous-field name="melo-note">synthetic adversarial fixture</miscellaneous-field>
+    <miscellaneous-field name="melo-lossy-projection">Lossy projection from a MeloPresto-extended document (version 5 or version 4); MeloPresto semantics were removed. The original is authoritative.</miscellaneous-field><miscellaneous-field name="melo-fallback-anchor">spelled-initial-with-relative-events</miscellaneous-field></miscellaneous></identification>
+  <part-list>
+    <score-part id="P1"><part-name>Soprano</part-name><part-abbreviation>S.</part-abbreviation></score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths><mode>major</mode></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line></clef>
+        </attributes>
+      <attributes/><direction placement="above"><direction-type><words>Do5</words></direction-type><staff>1</staff></direction><note>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <duration>4</duration><voice>1</voice><type>quarter</type>
+        <lyric number="1"><syllabic>begin</syllabic><text>Syn</text><extend/></lyric>
+      </note>
+      <note><grace slash="yes"/>
+        <pitch><step>D</step><octave>4</octave></pitch>
+        <voice>1</voice><type>eighth</type>
+        </note>
+      <note>
+        <pitch><step>E</step><octave>5</octave></pitch>
+        <duration>4</duration><voice>1</voice><type>quarter</type>
+        </note>
+      <note>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <duration>8</duration><voice>1</voice><type>half</type>
+        </note>
+      <note><chord/>
+        <pitch><step>G</step><octave>4</octave></pitch>
+        <duration>8</duration><voice>1</voice><type>half</type>
+        </note>
+      <backup><duration>2</duration></backup><direction placement="above"><direction-type><words>So7</words></direction-type><staff>1</staff></direction><forward><duration>2</duration></forward></measure>
+    <measure number="2">
+      <direction placement="above"><direction-type><words>Do5</words></direction-type><staff>1</staff></direction><note>
+        <pitch><step>G</step><octave>4</octave></pitch>
+        <duration>8</duration><voice>1</voice><type>half</type>
+        <lyric number="1"><syllabic>end</syllabic><text>thetic</text></lyric>
+      </note>
+      <attributes>
+        </attributes>
+      <attributes/><direction placement="above"><direction-type><words>La5</words></direction-type><staff>1</staff></direction><note>
+        <pitch><step>A</step><octave>4</octave></pitch>
+        <duration>8</duration><voice>1</voice><type>half</type>
+        </note>
+    </measure>
+    <measure number="3">
+      <attributes>
+        <key><fifths>2</fifths><mode>major</mode></key>
+        <clef><sign>F</sign><line>4</line></clef>
+        </attributes>
+      <attributes/><direction placement="above"><direction-type><words>La5</words></direction-type><staff>1</staff></direction><note>
+        <pitch><step>D</step><octave>4</octave></pitch>
+        <duration>8</duration><tie type="start"/>
+        <voice>1</voice><type>half</type>
+        <notations><tied type="start"/></notations>
+      </note>
+      <attributes>
+        <clef><sign>G</sign><line>2</line></clef>
+      </attributes>
+      <note>
+        <pitch><step>D</step><octave>4</octave></pitch>
+        <duration>8</duration><tie type="stop"/>
+        <voice>1</voice><type>half</type>
+        <notations><tied type="stop"/><fermata/></notations>
+      </note>
+      <barline location="right"><bar-style>light-heavy</bar-style></barline>
+    </measure>
+  </part>
+</score-partwise>

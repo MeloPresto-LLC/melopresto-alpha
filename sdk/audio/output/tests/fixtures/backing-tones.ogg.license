@@ -1,0 +1,9 @@
+SPDX-FileCopyrightText: 2026 Jim Plamondon
+SPDX-License-Identifier: Apache-2.0
+
+Original generated four-second stereo sine control: left 82.406889 Hz, right
+329.627563 Hz, 44,100 frames/second, signed 16-bit amplitude 12,000, 20 ms
+linear edge fades. Encoded with FFmpeg's native Vorbis encoder at quality 5.
+No third-party performance or composition is included.
+The encoder declares 176448 source frames, including 48 padding frames;
+independently checked with ffprobe. The source WAV contains 176400 frames.

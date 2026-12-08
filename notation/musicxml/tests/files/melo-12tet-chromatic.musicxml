@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.1" xmlns:melo="urn:melopresto:musicxml:4">
+  <work><work-title>12-TET chromatic, all five accidental classes</work-title></work>
+  <identification>
+    <encoding><software>MeloPresto melo-staff conformance fixtures</software></encoding>
+  </identification>
+  <part-list>
+    <score-part id="P1"><part-name>MeloStaff</part-name></score-part>
+  </part-list>
+  <part id="P1">
+  <measure number="1">
+    <attributes>
+      <divisions>4</divisions>      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>0</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch>
+        <step>D</step>
+        <octave>4</octave>
+      </pitch>
+      <melo:pitch n-per="0" n-gen="0"/>
+      <duration>2</duration>
+      <type>half</type>
+    </note>
+    <note>
+      <pitch>
+        <step>F</step>
+        <alter>1</alter>
+        <octave>4</octave>
+      </pitch>
+      <melo:pitch n-per="-2" n-gen="4"/>
+      <duration>2</duration>
+      <type>half</type>
+    </note>
+    <note>
+      <pitch>
+        <step>B</step>
+        <alter>-1</alter>
+        <octave>3</octave>
+      </pitch>
+      <melo:pitch n-per="2" n-gen="-4"/>
+      <duration>2</duration>
+      <type>half</type>
+    </note>
+  </measure>
+  <measure number="2">
+    <note>
+      <pitch>
+        <step>C</step>
+        <alter>2</alter>
+        <octave>5</octave>
+      </pitch>
+      <melo:pitch n-per="-6" n-gen="12"/>
+      <duration>2</duration>
+      <type>half</type>
+    </note>
+    <note>
+      <pitch>
+        <step>E</step>
+        <alter>-2</alter>
+        <octave>3</octave>
+      </pitch>
+      <melo:pitch n-per="6" n-gen="-12"/>
+      <duration>2</duration>
+      <type>half</type>
+    </note>
+  </measure>
+  </part>
+</score-partwise>

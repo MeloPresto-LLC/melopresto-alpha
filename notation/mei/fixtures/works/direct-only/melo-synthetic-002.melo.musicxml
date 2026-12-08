@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<score-partwise xmlns:melo="urn:melopresto:musicxml:5" version="4.0">
+  <work><work-title>Gap-adjacent change exercise</work-title></work>
+  <movement-title>Synthetic 002</movement-title>
+  <identification>
+    <creator type="composer">MeloPresto fixtures</creator>
+    <melo:provenance fallback-profile="strict"><melo:resource role="master" uri="../../packages/melo-synthetic-002/score.musicxml" media-type="application/xml" sha-256="c58bce91171461cc61391ad135d6b492b96d9584ed29490da90af4a18983ee5b">standard-score</melo:resource></melo:provenance><melo:melody-part>soprano</melo:melody-part></identification>
+  <melo:reference-timeline>
+  <melo:initial-pitch step="D" alter="0" octave="4"/>
+</melo:reference-timeline><part-list>
+    <score-part id="P1"><part-name>Soprano</part-name></score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths><mode>major</mode></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line></clef>
+        </attributes>
+      <attributes><melo:staff-state number="1">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>0</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="1" upper-n-gen="-1"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><harmony placement="above"><melo:chord-name>Do5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"declared_additions":[],"declared_members":[-2,2,-1],"duration":"8","id":"harmony:0","identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"offset":"0","result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"selected_route":"as_written","source":{"label":"Explicit synthetic C","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"interval":{"duration":"8","offset":"0"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"0"},"observation":{"bass_ngen":-2,"notes":[{"height":261.6255653005986,"n_gen":-2,"n_per":1}],"status":"score_observed"}},{"interval":{"duration":"1","offset":"1"},"observation":{"bass_ngen":null,"notes":[],"status":"silent"}},{"interval":{"duration":"2","offset":"2"},"observation":{"bass_ngen":-1,"notes":[{"height":391.9954359817493,"n_gen":-1,"n_per":1}],"status":"score_observed"}},{"interval":{"duration":"4","offset":"4"},"observation":{"bass_ngen":-2,"notes":[{"height":261.6255653005986,"n_gen":-2,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <melo:pitch n-per="1" n-gen="-2"/><duration>4</duration><voice>1</voice><type>quarter</type>
+        </note>
+      <forward><duration>4</duration></forward>
+      <attributes>
+        <key><fifths>1</fifths><mode>mixolydian</mode></key>
+        <clef><sign>G</sign><line>2</line><clef-octave-change>-2</clef-octave-change></clef>
+      </attributes>
+      <note>
+        <pitch><step>G</step><octave>4</octave></pitch>
+        <melo:pitch n-per="1" n-gen="-1"/><duration>8</duration><voice>1</voice><type>half</type>
+        </note>
+    </measure>
+    <measure number="2">
+      <note>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <melo:pitch n-per="1" n-gen="-2"/><duration>16</duration><voice>1</voice><type>whole</type>
+        </note>
+      <barline location="right"><bar-style>light-heavy</bar-style></barline>
+    </measure>
+  </part>
+</score-partwise>

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-audio-contracts"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+workspace = "../../../Libraries/melo"
+[dependencies]
+serde = {version="1", features=["derive"]}

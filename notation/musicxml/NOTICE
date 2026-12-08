@@ -1,0 +1,9 @@
+MeloPresto MusicXML extension
+
+Apache License 2.0 (see LICENSE) applies only to original MeloPresto contributions to this fork. These include the MeloPresto extension schemas (schema/melo-v5.xsd and schema/melo.xsd), its projection (schema/melo-to-standard.xsl), and original MeloPresto documentation and validation tooling. In files that combine upstream material and MeloPresto additions, the grant applies only to the additions, not to the underlying work.
+
+Upstream: MusicXML 4.1 Draft, copyright © 2004–2026 the Contributors to the MusicXML Specification, published by the W3C Music Notation Community Group. Upstream specification material remains under the applicable W3C terms in its source, including the W3C Community Contributor License Agreement for the 4.1 draft: https://www.w3.org/community/about/agreements/cla/. Original specification: https://www.w3.org/community/music-notation/.
+
+The combined schema (schema/musicxml.xsd) is modified from the MusicXML 4.1 Draft to carry MeloPresto extension namespaces and elements. The sound catalog (schema/sounds.xml) is modified to add the jammer sound identifier. This fork is not endorsed by W3C or the W3C Music Notation Community Group.
+
+Other third-party material retains its own terms, including the XML and XLink schemas, the ISO character-entity sets, the MIT-licensed SchXslt transpiler (tests/transpile.xsl), and the upstream MusicXML test suite. Keep the notices supplied with those files. The Apache license does not supersede them.

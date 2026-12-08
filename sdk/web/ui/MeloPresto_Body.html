@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<!--
+  MeloPresto Body  —  a MeloPresto-restyled reproduction of 2032's body / direct crossfade
+  control (body resonator model + body/direct XFade applied globally after the
+  summed voices).
+
+  WHAT THIS IS
+  ------------
+  A standalone, double-clickable component that controls the `body` slice:
+      { "model": <body name | "(none)">, "xfade": <0..100> }
+  - `model` selects one of 2032's body resonator sets (a modal resonator bank).
+  - `xfade` is the raw 2032 BodyXFade scalar (0..100) crossfading the dry voice
+    sum against the body-filtered sum, applied globally after the voices mix.
+  Faithful in BEHAVIOR to Dynamic Tonality 2032, not pixel-for-pixel.
+
+  SOURCE OF TRUTH / WIRING
+  ------------------------
+  2032 varnames:
+    - BodyModel  (umenu; outputs an int index into the body list). On the patch
+      the chosen name is shown on the LCD screen, hence SOURCE_MAP key
+      "LCDScreen::BodyModel".
+    - BodyXFade  (pictslider, rightvalue/topvalue 100, int outlet -> 0..100),
+      stored in 2032Presets.json as a [value, ramp] array; the leading scalar is
+      the raw crossfade. This component takes that scalar only and never exposes
+      the ramp.
+
+  The body model list below is INLINED verbatim (no fetch) from the `name`
+  field of every Sounds/library/bodies/*.body.json, in the canonical 2032
+  body-index order (which matches the 2032.mxf "BodyModel" umenu items). "(none)"
+  is prepended as the explicit no-body option.
+
+  Faithful engine interpretation (computed for display, applied at the engine
+  boundary — NOT stored in state):
+      direct_gain = 1 - xfade / 100
+      body_gain   = xfade * 0.28
+
+  This component OWNS only the `body` slice. getState() returns the inner slice
+  (NOT { body: slice }); the aggregator deep-merges it under KEY "body".
+
+  This file intentionally touches none of the engine/build files, uses no
+  network, no fetch, no localStorage, and no external CSS/JS/fonts.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeloPresto Body</title>
+
+<!-- ===== JUI kit (pasted verbatim from _Common_Conventions.md) ===== -->
+<style>
+:root{
+  --card:#fff; --ink:#1d2330; --muted:#6b7486; --line:#e3e7ef;
+  --accent:#3b6fe0; --accent-soft:#eaf0fd; --track:#eef1f7;
+  --major:#6f9bff; --minor:#ff8fb4; --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);
+  line-height:1.45;display:flex;justify-content:center;padding:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+  width:100%;max-width:560px}
+.panel h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.ctl{margin-bottom:13px}
+.ctl>label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.ctl .hint{color:var(--muted);font-weight:400;font-size:11px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;color:var(--ink);
+  padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.inline{display:flex;gap:10px}.inline .ctl{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:7px 4px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.readout{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+pre.state{margin:8px 0 0;background:#0f1422;color:#cfe0ff;border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:12px;overflow:auto}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;vertical-align:middle}
+</style>
+<script>
+const JUI = {
+  svg(tag, attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]); return e; },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  clone(v){ return typeof structuredClone==="function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)); },
+  scalar(v){ while(Array.isArray(v)) v = v.length ? v[0] : null; return v; }
+};
+</script>
+<!-- ===== end JUI kit ===== -->
+
+<!-- Component-local styling (xfade meter + gain facts). Scoped to the
+     component's own classes so it does not leak into other JUI components. -->
+<style>
+.jbody-xrow{display:flex;align-items:center;gap:10px}
+.jbody-xrow input[type=range]{flex:1}
+.jbody-xval{font-family:var(--mono);font-size:13px;font-weight:600;min-width:38px;text-align:right}
+.jbody-meter{margin:8px 0 2px;display:block;width:100%;touch-action:none;user-select:none}
+.jbody-meter .seg-direct{fill:var(--accent-soft)}
+.jbody-meter .seg-body{fill:var(--accent)}
+.jbody-meter .seg-line{stroke:var(--line);stroke-width:1}
+.jbody-meter .seg-lab{fill:var(--muted);font-size:9px;font-family:var(--sans)}
+.jbody-meter .seg-lab.inbar{fill:#fff;font-weight:600}
+.jbody-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:8px}
+.jbody-facts .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.jbody-facts .v{font-family:var(--mono);font-size:14px;font-weight:600}
+.jbody-facts .v small{font-family:var(--sans);font-weight:400;font-size:11px;color:var(--muted)}
+.jbody-note{font-size:11px;color:var(--muted);margin:10px 0 0}
+.jbody-note code{font-family:var(--mono);font-size:11px}
+</style>
+</head>
+<body>
+
+<!-- BEGIN MELO_COMPONENT_CLASS: MeloBody -->
+<script>
+"use strict";
+/* ----------------------------------------------------------------------------
+   MeloBody — the body resonator model + body/direct crossfade control.
+
+   Owns the whole `body` slice: { model, xfade }.
+   getState() returns the inner slice, NOT { body: slice }; the aggregator
+   deep-merges it into the shared state under KEY "body".
+
+   2032 source:
+     - BodyModel (umenu) -> body.model  (name string; LCD-screen label)
+     - BodyXFade (pictslider 0..100, int; [value, ramp] -> leading scalar) ->
+       body.xfade (RAW 0..100; NOT normalized to 0..1 in state).
+
+   Engine interpretation is computed only for the on-panel readout and lives at
+   the engine boundary, not in state:
+       direct_gain = 1 - xfade / 100
+       body_gain   = xfade * 0.28
+---------------------------------------------------------------------------- */
+class MeloBody {
+  static KEY = "body";
+  static OWNS = ["body.*"];
+  static DEFAULTS = { model: "CELLO", xfade: 20 };
+  static DESCRIPTOR = {
+    model: {
+      label: "Body model",
+      type: "enum",
+      default: "CELLO",
+      source: "2032 BodyModel (LCDScreen::BodyModel)",
+      help: "Modal resonator body applied after the summed voices. Names are the 2032 BodyModels (Milne & Prechtl). \"(none)\" disables the body filter."
+    },
+    xfade: {
+      label: "Body / direct crossfade",
+      min: 0,
+      max: 100,
+      step: 1,
+      default: 20,
+      unit: "",
+      source: "2032 BodyXFade",
+      help: "Raw 2032 crossfade 0..100 between the dry (direct) voice sum and the body-filtered sum, applied globally. Engine: direct_gain = 1 - xfade/100, body_gain = xfade * 0.28."
+    }
+  };
+  static SOURCE_MAP = {
+    "LCDScreen::BodyModel": "body.model",
+    BodyXFade: "body.xfade"
+  };
+
+  // Body model list — INLINED (no fetch) from the `name` field of every
+  // Sounds/library/bodies/*.body.json, in canonical 2032 body-index order
+  // (verified identical to the 2032.mxf "BodyModel" umenu items). "(none)" is
+  // the explicit no-body option and is intentionally first (not a 2032 index).
+  static BODIES = [
+    "(none)",
+    "ACOUSTIC GUITAR",
+    "CLASSICAL GUITAR",
+    "CELLO",
+    "DOUBLE BASS",
+    "MANDOLIN 1",
+    "MANDOLIN 2",
+    "GIANT MANDOBASS",
+    "BOUZOUKI",
+    "SMALL LUTE",
+    "SYRIAN OUD",
+    "BAGLAMA",
+    "BALALAIKA",
+    "ITALIAN ALTO REBEC",
+    "KANTELE",
+    "ELECTRIC GUITAR",
+    "ELECTRIC BASS",
+    "SMALL DJEMBE",
+    "LARGE DJEMBE",
+    "BODHRAN",
+    "EGYPTIAN TABLA",
+    "RECORDER IN F",
+    "LARGE END-BLOWN FLUTE",
+    "DIDGERIDOO",
+    "HARP",
+    "PIANO W/SUS ON PIN",
+    "PIANO W/SUS ON WOOD",
+    "PIANO W/O SUS ON PIN",
+    "PIANO W/O SUS ON WOOD",
+    "COAT RACK",
+    "COAT RACK WITH COAT",
+    "MUSIC STAND",
+    "DAMPED MUSIC STAND",
+    "CONTEMPORARY CHAIR",
+    "LERDAHL'S TONAL PITCH SPACE",
+    "ANTHONY'S HEAD",
+    "ANDY'S HEAD",
+    "HUMAN CHEST CAVITY"
+  ];
+
+  constructor(mountEl, opts = {}) {
+    if (typeof mountEl === "string") mountEl = document.getElementById(mountEl);
+    this.mount = mountEl;
+    this.listeners = [];
+    this.state = JUI.clone(MeloBody.DEFAULTS);
+
+    // Allow an initial slice through the normal (silent) update path.
+    const init = (opts && opts.state) ? opts.state : null;
+
+    this._build();
+    if (init) this.setState(init, { emit: false });
+    else this._render();
+  }
+
+  // ----- DOM construction --------------------------------------------------
+  _build() {
+    const dm = MeloBody.DESCRIPTOR.model;
+    const dx = MeloBody.DESCRIPTOR.xfade;
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    const h1 = document.createElement("h1");
+    h1.innerHTML = 'Body <span class="pill">2032 BodyModel &middot; restyled</span>';
+    panel.appendChild(h1);
+
+    const sub = document.createElement("p");
+    sub.className = "sub";
+    sub.textContent = "Body resonator model and the body/direct crossfade applied globally after the summed voices. Faithful in behavior to Dynamic Tonality 2032.";
+    panel.appendChild(sub);
+
+    // Body model dropdown
+    const modCtl = document.createElement("div");
+    modCtl.className = "ctl";
+    const modLab = document.createElement("label");
+    modLab.setAttribute("for", "jbody-model");
+    modLab.innerHTML = dm.label + ' <span class="hint">modal resonator set</span>';
+    this.modelSel = document.createElement("select");
+    this.modelSel.id = "jbody-model";
+    for (const name of MeloBody.BODIES) {
+      const o = document.createElement("option");
+      o.value = name;          // value === stable id === the body name string
+      o.textContent = name;
+      this.modelSel.appendChild(o);
+    }
+    modCtl.appendChild(modLab);
+    modCtl.appendChild(this.modelSel);
+    panel.appendChild(modCtl);
+
+    // Crossfade: slider + numeric value + meter
+    const xCtl = document.createElement("div");
+    xCtl.className = "ctl";
+    const xLab = document.createElement("label");
+    xLab.setAttribute("for", "jbody-xfade");
+    xLab.innerHTML = dx.label + ' <span class="hint">' + dx.min + "&ndash;" + dx.max +
+      " &middot; direct &harr; body</span>";
+    xCtl.appendChild(xLab);
+
+    const xrow = document.createElement("div");
+    xrow.className = "jbody-xrow";
+    this.range = document.createElement("input");
+    this.range.type = "range";
+    this.range.id = "jbody-xfade";
+    this.range.step = String(dx.step);
+    this.range.min = String(dx.min);
+    this.range.max = String(dx.max);
+    this.range.setAttribute("aria-label", dx.label);
+    this.xval = document.createElement("span");
+    this.xval.className = "jbody-xval";
+    xrow.appendChild(this.range);
+    xrow.appendChild(this.xval);
+    xCtl.appendChild(xrow);
+
+    // Crossfade meter (SVG): direct segment | body segment, click/drag to set.
+    this.svg = JUI.svg("svg", {
+      class: "jbody-meter", viewBox: "0 0 520 34",
+      width: 520, height: 34, preserveAspectRatio: "none"
+    });
+    const padX = 2, barY = 4, barH = 18, W = 520 - padX * 2;
+    this._geo = { padX, barY, barH, W };
+    this.segDirect = JUI.svg("rect", {
+      class: "seg-direct", x: padX, y: barY, width: W, height: barH, rx: 4
+    });
+    this.segBody = JUI.svg("rect", {
+      class: "seg-body", x: padX, y: barY, width: 0, height: barH, rx: 4
+    });
+    this.segLine = JUI.svg("line", {
+      class: "seg-line", x1: padX, y1: barY - 2, x2: padX, y2: barY + barH + 2
+    });
+    this.svg.appendChild(this.segDirect);
+    this.svg.appendChild(this.segBody);
+    this.svg.appendChild(this.segLine);
+    this.labDirect = JUI.svg("text", {
+      class: "seg-lab", x: padX + 6, y: barY + barH + 12, "text-anchor": "start"
+    });
+    this.labDirect.textContent = "direct";
+    this.labBody = JUI.svg("text", {
+      class: "seg-lab", x: padX + W - 6, y: barY + barH + 12, "text-anchor": "end"
+    });
+    this.labBody.textContent = "body";
+    this.svg.appendChild(this.labDirect);
+    this.svg.appendChild(this.labBody);
+    xCtl.appendChild(this.svg);
+    panel.appendChild(xCtl);
+
+    // Live facts: xfade (raw), direct gain, body gain.
+    const facts = document.createElement("div");
+    facts.className = "jbody-facts";
+    const mkFact = (key) => {
+      const wrap = document.createElement("div");
+      const k = document.createElement("div"); k.className = "k"; k.textContent = key;
+      const v = document.createElement("div"); v.className = "v";
+      wrap.appendChild(k); wrap.appendChild(v); facts.appendChild(wrap);
+      return v;
+    };
+    this.fXfade = mkFact("BodyXFade");
+    this.fDirect = mkFact("Direct gain");
+    this.fBody = mkFact("Body gain");
+    panel.appendChild(facts);
+
+    const note = document.createElement("p");
+    note.className = "jbody-note";
+    note.innerHTML = "Engine: <code>direct_gain = 1 &minus; xfade/100</code>, " +
+      "<code>body_gain = xfade &times; 0.28</code> (applied at the engine boundary; " +
+      "state stores the raw <code>xfade</code>).";
+    panel.appendChild(note);
+
+    // JSON readout (inner slice).
+    const ro = document.createElement("div");
+    ro.className = "readout";
+    const roLab = document.createElement("div");
+    roLab.className = "k";
+    roLab.style.cssText = "font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px";
+    roLab.textContent = "Component state";
+    this.statePre = document.createElement("pre");
+    this.statePre.className = "state";
+    ro.appendChild(roLab);
+    ro.appendChild(this.statePre);
+    panel.appendChild(ro);
+
+    this.mount.appendChild(panel);
+
+    // ----- events: every user edit goes through the same update path -------
+    this.modelSel.addEventListener("change", () => {
+      this.setState({ model: this.modelSel.value }, { emit: true });
+    });
+    this.range.addEventListener("input", () => {
+      this.setState({ xfade: parseFloat(this.range.value) }, { emit: true });
+    });
+    // Click / drag directly on the meter.
+    let dragging = false;
+    const fromEvent = (e) => {
+      const r = this.svg.getBoundingClientRect();
+      const px = (e.clientX - r.left) * (520 / r.width);
+      this.setState({ xfade: this._xToXfade(px) }, { emit: true });
+    };
+    this.svg.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      if (this.svg.setPointerCapture) this.svg.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    this.svg.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
+    const endDrag = () => { dragging = false; };
+    this.svg.addEventListener("pointerup", endDrag);
+    this.svg.addEventListener("pointercancel", endDrag);
+  }
+
+  // ----- geometry helpers --------------------------------------------------
+  _xfadeToX(v) {
+    const { padX, W } = this._geo;
+    const t = JUI.clamp(v, 0, 100) / 100;
+    return padX + t * W;
+  }
+  _xToXfade(px) {
+    const { padX, W } = this._geo;
+    const t = JUI.clamp((px - padX) / W, 0, 1);
+    return Math.round(t * 100);
+  }
+
+  // ----- clamping / validation --------------------------------------------
+  _clampXfade(v) {
+    const d = MeloBody.DESCRIPTOR.xfade;
+    v = JUI.scalar(v);                 // tolerate [value, ramp] -> leading scalar
+    v = typeof v === "number" ? v : parseFloat(v);
+    if (!isFinite(v)) v = d.default;
+    v = JUI.clamp(v, d.min, d.max);
+    return Math.round(v / d.step) * d.step;   // BodyXFade is an int control
+  }
+  // Accept only known body names (the dropdown can only represent these). An
+  // unknown string is ignored (keeps the current model) rather than corrupting
+  // state with a non-selectable id.
+  _normalizeModel(name) {
+    if (typeof name !== "string") return this.state.model;
+    return MeloBody.BODIES.indexOf(name) >= 0 ? name : this.state.model;
+  }
+
+  // ----- render UI from state ---------------------------------------------
+  _render() {
+    const m = this.state.model;
+    const x = this.state.xfade;
+
+    // model dropdown
+    if (this.modelSel.value !== m) this.modelSel.value = m;
+
+    // xfade slider + numeric echo (don't clobber an in-progress slider drag)
+    if (document.activeElement !== this.range) this.range.value = String(x);
+    this.xval.textContent = String(x);
+
+    // meter: direct fills 0..split, body fills split..end
+    const { padX, W } = this._geo;
+    const splitX = this._xfadeToX(x);
+    this.segDirect.setAttribute("x", padX);
+    this.segDirect.setAttribute("width", Math.max(0, splitX - padX));
+    this.segBody.setAttribute("x", splitX);
+    this.segBody.setAttribute("width", Math.max(0, (padX + W) - splitX));
+    this.segLine.setAttribute("x1", splitX);
+    this.segLine.setAttribute("x2", splitX);
+    // keep "direct"/"body" labels inside their segment when there is room
+    this.labDirect.setAttribute("class", "seg-lab" + (splitX - padX > 40 ? " inbar" : ""));
+    this.labBody.setAttribute("class", "seg-lab" + ((padX + W) - splitX > 34 ? " inbar" : ""));
+
+    // facts (engine interpretation, display only)
+    const directGain = 1 - x / 100;
+    const bodyGain = x * 0.28;
+    this.fXfade.innerHTML = String(x) + ' <small>raw</small>';
+    this.fDirect.innerHTML = directGain.toFixed(3) +
+      (m === "(none)" ? ' <small>(no body)</small>' : "");
+    this.fBody.innerHTML = (m === "(none)" ? "0.000" : bodyGain.toFixed(3)) +
+      ' <small>&times;</small>';
+
+    // JSON readout (inner slice)
+    if (this.statePre) this.statePre.textContent = JSON.stringify(this.getState(), null, 2);
+  }
+
+  // ----- public API --------------------------------------------------------
+  getState() { return JUI.clone(this.state); }
+
+  setState(partial, { emit = false } = {}) {
+    if (partial) {
+      if (Object.prototype.hasOwnProperty.call(partial, "model")) {
+        this.state.model = this._normalizeModel(partial.model);
+      }
+      if (Object.prototype.hasOwnProperty.call(partial, "xfade")) {
+        this.state.xfade = this._clampXfade(partial.xfade);
+      }
+    }
+    this._render();
+    if (emit) this._emit();
+    return this;
+  }
+
+  onChange(fn) { if (typeof fn === "function") this.listeners.push(fn); return this; }
+
+  reset({ emit = true } = {}) {
+    return this.setState(JUI.clone(MeloBody.DEFAULTS), { emit });
+  }
+
+  _emit() {
+    const s = this.getState();
+    for (const fn of this.listeners) fn(s);
+  }
+}
+</script>
+<!-- END MELO_COMPONENT_CLASS: MeloBody -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<div id="jbody-mount"></div>
+<script>
+"use strict";
+// One demo instance. The aggregator ignores this harness and instantiates the
+// class itself; here it drives the standalone double-clickable file.
+(function () {
+  const demo = new MeloBody(document.getElementById("jbody-mount"));
+  // Show how a consumer would nest this slice under KEY and react.
+  demo.onChange(function (slice) {
+    const merged = { body: slice };
+    if (window.console) console.log("MeloBody ->", JSON.stringify(merged));
+  });
+  // expose for console / verification
+  window.meloBody = demo;
+})();
+</script>
+<!-- END MELO_COMPONENT_DEMO -->
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<score-partwise version="4.0"><part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list>
+<part id="P1"><measure number="1"><attributes><divisions>7</divisions></attributes>
+<note><pitch><step>C</step><octave>4</octave></pitch><duration>7</duration><tie type="start"/></note>
+<note><pitch><step>C</step><octave>4</octave></pitch><duration>7</duration><tie type="stop"/></note></measure>
+<measure number="2"><attributes><divisions>3</divisions></attributes>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>3</duration></note>
+<note><pitch><step>F</step><octave>4</octave></pitch><duration>3</duration></note></measure></part></score-partwise>
