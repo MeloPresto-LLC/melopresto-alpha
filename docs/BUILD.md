@@ -1,6 +1,6 @@
 # Build and test the MeloPresto Alpha
 
-These are developer paths for the Alpha source, not instructions to install a public release. Use the source revision and assets listed in the release notes. Run commands from the source root unless directed otherwise. The local checks below establish what built, not that an independent machine can already build the future GitHub release without additional inputs.
+Run commands from the Alpha source root unless directed otherwise. Use the exact source revision in the release notes. Previous local test results below describe the tested builds, not every combination of machine, platform, or release revision. See [Install and try](INSTALL.md) for when to build from source and what can be installed.
 
 ## Android Jammer
 
@@ -17,9 +17,11 @@ The debug Android application package (APK) is at `app/build/outputs/apk/debug/a
 
 ## iPhone Jammer
 
-Use an Apple silicon Mac with Xcode, XcodeGen, and the Android build dependencies above, because Gradle generates the shared build assets. The local checks used Xcode 27.2 and XcodeGen 2.49.0. Install the Rust `aarch64-apple-ios` and `aarch64-apple-ios-sim` targets. The deployment target in the project is iOS 16.0. Export the Gradle property below from the same verified AAP path used for Android; leave the Rust output in its default workspace location.
+Use an Apple silicon Mac with Xcode, XcodeGen, and the Android build dependencies above, because Gradle generates the shared build assets. The local checks used Xcode 27.2 and XcodeGen 2.49.0. Install the Rust `aarch64-apple-ios` and `aarch64-apple-ios-sim` targets. The deployment target in the project is iOS 16.0. Set `JAVA_HOME` to your installed JDK 17 or later, and `ANDROID_HOME` to your Android SDK directory. Export the Gradle property below from the same verified AAP path used for Android; leave the Rust output in its default workspace location.
 
 ```sh
+: "${JAVA_HOME:?Set JAVA_HOME to the root of your JDK first}"
+export JAVA_HOME
 export ORG_GRADLE_PROJECT_aapCoreAar="$AAP_CORE_AAR"
 cd sdk/examples/melopresto-jammer-kotlin/iosApp
 ./build_ios.sh simulator
@@ -32,11 +34,11 @@ Both local builds contained the MeloSinger and MeloPresto Synth extensions. The 
 
 MeloSinger and MeloPresto Synth are Virtual Studio Technology 3 (VST3) plug-ins. The local verification used an Apple silicon Mac, Xcode 27.2, CMake 4.4.0, Ninja 1.13.2, Rust 1.96.0 and the [Steinberg VST3 software development kit](https://github.com/steinbergmedia/vst3sdk) at tag `v3.8.1_build_84` (commit `3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96`, including its submodules). The development kit is a separate dependency. Follow the build and asset instructions for the instrument you want.
 
-- **MeloSinger:** Follow “Build and verify on macOS” in `sdk/audio/melosinger/README.md`. The script takes the full paths to the SDK and to a new build directory. The local test supplemented the source set with checksum-verified voice recordings; a clean public build requires that those inputs be available in the released set.
+- **MeloSinger:** Follow “Build and verify on macOS” in `sdk/audio/melosinger/README.md`. The script takes the full paths to the SDK and to a new build directory. This source includes the eight checksum-verified voice recordings used by the build. Their [attribution and license](../sdk/audio/melosinger/ATTRIBUTION.md) are separate from the plug-in code.
 - **MeloPresto Synth:** Use `Libraries/melo/hosts/vst3/CMakeLists.txt`. From `Libraries/melo`, build the Rust library with `cargo build --locked --release -p melo-synth-bridge --lib`. Configure the VST3 target with `MELO_SYNTH_BUILD_PLUGIN=ON`, the SDK directory in `MELO_SYNTH_VST3_SDK_DIR`, and an explicit build directory. The build reads the pinned sound library in `Sounds/library`; do not substitute assets from another source revision. Build `MeloPrestoSynth` and `validator`, then run the validator against the produced bundle.
 
 Both local plug-ins passed 47 validator checks each. MeloSinger passed 12 additional pitch and silence cases, and MeloPresto Synth passed its host and processing checks. These are Apple silicon development builds, not signed packages for distribution. A release must state supported macOS versions, provide an actual package and verify that it is detected in a supported host.
 
 ## MeloPresto Score
 
-MeloPresto Score is a fork of MuseScore Studio. Upstream MuseScore build steps by themselves do not build MeloPresto Score. The local integration check verified the connection to the revised shared MeloPresto code, not a complete app. A runnable build guide needs the exact Score revision, matching public shared-code revision and dependencies, and successful bridge, full build and clean Mac installation tests. Do not use a source revision from a different release or private credentials.
+MeloPresto Score is a fork of MuseScore Studio. Upstream MuseScore build steps by themselves do not build MeloPresto Score. Follow the macOS build guide in the Score repository at the revision named in the release notes. It needs the exact corresponding Alpha Core revision. The full prior Mac build used a local Core copy and did not include the final Narrow Clef changes. Do not substitute an unrelated Core revision or a private credential.

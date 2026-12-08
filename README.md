@@ -13,7 +13,7 @@ Look for the prerelease in [GitHub Releases](https://github.com/MeloPresto-LLC/m
 | MeloSinger and MeloPresto Synth for Mac | Both local Apple silicon plug-ins passed the Virtual Studio Technology 3 (VST3) format validator. These are local test builds. No signed distribution installer or publicly downloadable package has been verified. |
 | MeloPresto Score for Mac | The connection to the shared MeloPresto code passed its local check. A full build from publicly available source and a clean Mac install have not been verified. |
 
-See [Build and test](docs/BUILD.md) for the developer paths and what remains unverified. For normal Alpha use, follow the install steps in the release notes when a build appears. Do not change device-wide security settings to install an Alpha package.
+See [Install and try](docs/INSTALL.md) for package and source-build paths, and [Build and test](docs/BUILD.md) for the developer commands. For normal Alpha use, follow the install steps in the release notes when a build appears. Do not change device-wide security settings to install an Alpha package.
 
 ## Work with scores and notation
 
