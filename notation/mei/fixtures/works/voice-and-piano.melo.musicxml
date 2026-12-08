@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<score-partwise xmlns:melo="urn:melopresto:musicxml:5" version="4.0"><identification><melo:provenance fallback-profile="strict"><melo:resource role="master" uri="../packages/voice-and-piano/score.musicxml" media-type="application/xml" sha-256="ac8add6141568f4bb3a425fe30ebf0e9d24f33b3bf8ab77362c70d209acdc289">standard-score</melo:resource></melo:provenance></identification><melo:reference-timeline>
+  <melo:initial-pitch step="D" alter="0" octave="4"/>
+</melo:reference-timeline><part-list><score-part id="P1"><part-name>Voice</part-name></score-part><score-part id="P2"><part-name>Piano</part-name></score-part></part-list>
+<part id="P1"><measure number="1"><attributes><divisions>2</divisions><key><fifths>0</fifths></key><time><beats>2</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<attributes><melo:staff-state number="1">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>0</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="-1" upper-n-gen="2"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><harmony placement="above"><melo:chord-name>Do5</melo:chord-name><melo:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"declared_function","shape_root":"Do"},"declared_additions":[],"declared_members":[-2,2,-1],"duration":"2","id":"h1","identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"Do"},"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"offset":"0","result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"selected_route":"as_written","source":{"label":"I","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"Do"},"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"interval":{"duration":"2","offset":"0"},"naming":{"construction_choice":{"basis":"declared_function","shape_root":"Do"},"identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":{"borrowed_from_mode":null,"shape_root":"Do"},"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"0"},"observation":{"bass_ngen":-2,"notes":[{"height":261.6255653005986,"n_gen":-2,"n_per":1}],"status":"score_observed"}},{"interval":{"duration":"1","offset":"1"},"observation":{"bass_ngen":2,"notes":[{"height":329.62755691287,"n_gen":2,"n_per":-1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</melo:chord-evidence><staff>1</staff></harmony><note id="c"><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>2</duration><type>quarter</type><lyric><text>Keep</text></lyric></note>
+<note id="e"><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>2</duration><type>quarter</type><lyric><text>words</text></lyric></note>
+</measure></part><part id="P2"><measure number="1"><attributes><divisions>2</divisions><key><fifths>0</fifths></key><time><beats>2</beats><beat-type>4</beat-type></time><staves>2</staves><clef><sign>G</sign><line>2</line></clef></attributes>
+<attributes><melo:staff-state number="1">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>0</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="-1" upper-n-gen="2"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><attributes><melo:staff-state number="2">
+  <melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale>
+  <melo:collection-rotation>0</melo:collection-rotation>
+  <melo:mode-rotation>0</melo:mode-rotation>
+  <melo:generator-cents>700</melo:generator-cents>
+  <melo:period-cents>1200</melo:period-cents>
+  <melo:embedding large-steps="5" small-steps="2"/>
+  <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="-1" upper-n-gen="2"/>
+  <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+</melo:staff-state></attributes><note id="upper-c"><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>2</duration><voice>1</voice><type>quarter</type><staff>1</staff><lyric><text>Keep</text></lyric></note>
+<note id="upper-e"><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>2</duration><voice>1</voice><type>quarter</type><staff>1</staff><lyric><text>words</text></lyric></note>
+<backup><duration>4</duration></backup><note id="lower-c"><pitch><step>C</step><octave>4</octave></pitch><melo:pitch n-per="1" n-gen="-2"/><duration>2</duration><voice>2</voice><type>quarter</type><staff>2</staff><lyric><text>Keep</text></lyric></note>
+<note id="lower-e"><pitch><step>E</step><octave>4</octave></pitch><melo:pitch n-per="-1" n-gen="2"/><duration>2</duration><voice>2</voice><type>quarter</type><staff>2</staff><lyric><text>words</text></lyric></note>
+</measure></part></score-partwise>

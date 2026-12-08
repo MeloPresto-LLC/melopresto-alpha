@@ -1,0 +1,114 @@
+{
+ "name": "Dexed",
+ "vendor": "Digital Suburban",
+ "sdk_version": "VST 3.8.0",
+ "has_note_expression_controller": false,
+ "note_expressions": [],
+ "has_midi_mapping": true,
+ "sample_rate": 48000,
+ "plugin_file": "Dexed.vst3",
+ "measured": [
+  {
+   "name": "d0_bend_0_samples_after_note_on",
+   "what": "key 69 on member channel 1; pitch bend of +50 cents sent 0 samples after the note-on (0 = same sample offset)",
+   "peak": 0.135247,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.0,
+     "cents_from_key": -0.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.81,
+     "cents_from_key": -0.75
+    }
+   ]
+  },
+  {
+   "name": "d1_bend_1_samples_after_note_on",
+   "what": "key 69 on member channel 1; pitch bend of +50 cents sent 1 samples after the note-on (0 = same sample offset)",
+   "peak": 0.133868,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.84,
+     "cents_from_key": 49.8
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.719,
+     "cents_from_key": 49.34
+    }
+   ]
+  },
+  {
+   "name": "d16_bend_16_samples_after_note_on",
+   "what": "key 69 on member channel 1; pitch bend of +50 cents sent 16 samples after the note-on (0 = same sample offset)",
+   "peak": 0.133868,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.84,
+     "cents_from_key": 49.8
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.719,
+     "cents_from_key": 49.34
+    }
+   ]
+  },
+  {
+   "name": "d64_bend_64_samples_after_note_on",
+   "what": "key 69 on member channel 1; pitch bend of +50 cents sent 64 samples after the note-on (0 = same sample offset)",
+   "peak": 0.133868,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.84,
+     "cents_from_key": 49.8
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.719,
+     "cents_from_key": 49.34
+    }
+   ]
+  },
+  {
+   "name": "d256_bend_256_samples_after_note_on",
+   "what": "key 69 on member channel 1; pitch bend of +50 cents sent 256 samples after the note-on (0 = same sample offset)",
+   "peak": 0.134384,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.84,
+     "cents_from_key": 49.8
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.769,
+     "cents_from_key": 49.53
+    }
+   ]
+  },
+  {
+   "name": "d960_bend_960_samples_after_note_on",
+   "what": "key 69 on member channel 1; pitch bend of +50 cents sent 960 samples after the note-on (0 = same sample offset)",
+   "peak": 0.135097,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.84,
+     "cents_from_key": 49.8
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.899,
+     "cents_from_key": 50.02
+    }
+   ]
+  }
+ ]
+}

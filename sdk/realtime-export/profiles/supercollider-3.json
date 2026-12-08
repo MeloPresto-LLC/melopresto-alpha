@@ -1,0 +1,21 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "supercollider-3",
+  "display_name": "SuperCollider 3 direct OSC",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "supercollider", "firmware_prefix": "3.", "route_prefix": "osc:"},
+  "facts": [
+    {"domain": "protocols", "key": "osc", "value": true},
+    {"domain": "controls", "key": "legacy_osc_map", "value": true}
+  ],
+  "control_maps": [
+    {"map_version": 1, "source_semantic": "arousal", "scope": "global", "destination": {"kind": "osc_parameter", "address": "/n_set", "argument_index": 2, "parameter": "arousal"}, "source_range": {"minimum": -1.0, "maximum": 1.0}, "target_range": {"minimum": -1.0, "maximum": 1.0}, "invert": false, "dead_zone": 0.001, "curve": "linear", "smoothing": {"time_ms": 10.0}, "preferred_rate": 60.0, "maximum_rate": 120.0, "unchanged_threshold": 0.001, "neutral_value": 0.0, "required_capability": {"domain": "controls", "key": "legacy_osc_map", "expected": true}},
+    {"map_version": 1, "source_semantic": "blue_axis", "scope": "global", "destination": {"kind": "osc_parameter", "address": "/n_set", "argument_index": 2, "parameter": "blue_axis"}, "source_range": {"minimum": -1.0, "maximum": 1.0}, "target_range": {"minimum": -1.0, "maximum": 1.0}, "invert": false, "dead_zone": 0.001, "curve": "linear", "smoothing": {"time_ms": 10.0}, "preferred_rate": 60.0, "maximum_rate": 120.0, "unchanged_threshold": 0.001, "neutral_value": 0.0, "required_capability": {"domain": "controls", "key": "legacy_osc_map", "expected": true}},
+    {"map_version": 1, "source_semantic": "motion_vibrato_intensity", "scope": "global", "destination": {"kind": "osc_parameter", "address": "/n_set", "argument_index": 2, "parameter": "motion_vibrato_intensity"}, "source_range": {"minimum": 0.0, "maximum": 1.0}, "target_range": {"minimum": 0.0, "maximum": 1.0}, "invert": false, "dead_zone": 0.001, "curve": "linear", "smoothing": {"time_ms": 10.0}, "preferred_rate": 60.0, "maximum_rate": 120.0, "unchanged_threshold": 0.001, "neutral_value": 0.0, "required_capability": {"domain": "controls", "key": "legacy_osc_map", "expected": true}},
+    {"map_version": 1, "source_semantic": "tremolo_intensity", "scope": "global", "destination": {"kind": "osc_parameter", "address": "/n_set", "argument_index": 2, "parameter": "tremolo_intensity"}, "source_range": {"minimum": 0.0, "maximum": 1.0}, "target_range": {"minimum": 0.0, "maximum": 1.0}, "invert": false, "dead_zone": 0.001, "curve": "linear", "smoothing": {"time_ms": 10.0}, "preferred_rate": 60.0, "maximum_rate": 120.0, "unchanged_threshold": 0.001, "neutral_value": 0.0, "required_capability": {"domain": "controls", "key": "legacy_osc_map", "expected": true}}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/evidence/phase-0-preflight.md#supercollider"]
+}

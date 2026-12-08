@@ -1,0 +1,18 @@
+[package]
+name = "dt-tuning"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-synth = { path = "../dt-synth" }
+
+[features]
+# The reader of the just-intonation tables in 2032's own temperament files,
+# for the tests of `melo-sound` that compare the Kernel with 2032. Only those
+# tests turn it on (`KERN-006`).
+reference-2032-tables = []
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-musescore-bridge"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "C ABI binding crate over melo-api for the MuseScore fork (MeloPresto Staff, delivered as MeloStaff Milestone 1); the GPL/Apache license seam."
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+melo-api = { path = "../melo-api" }
+melo-vst3-staff-profile = { path = "../../../../sdk/realtime-export/vst3-profile" }
+melo-realtime-session = { path = "../../../../sdk/realtime-export/session" }
+serde_json = "1"
+
+[dev-dependencies]
+# Test only: holds the plug-in parameter identifiers the Score drives to the
+# MeloPresto Synth plug-in's registry. The fork's staticlib does not link it.
+melo-synth-bridge = { path = "../melo-synth-bridge" }

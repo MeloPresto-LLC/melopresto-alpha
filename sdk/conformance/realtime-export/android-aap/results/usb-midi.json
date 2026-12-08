@@ -1,0 +1,722 @@
+{
+ "what": "MeloPresto Jammer on a phone sending MIDI 1.0 over the USB cable to a Mac (phone USB function: MIDI with debugging); the bytes as they arrived, against the session crate's MidiPortOutput for the same receiver statement and notes, and their sounding pitch in Surge XT 1.3.4 (CLAP) through the probe's bytes mode",
+ "recorded_by": "sdk/conformance/realtime-export/android-aap/run_usb_midi.py, usb_midi_capture.swift and usb_midi_check.py",
+ "notes": "the pitch run's note-buttons Re0, La0, Ti0, Fa0, Do1 in quarter-comma meantone (Reference Pitch D4 at A4 = 440 Hz)",
+ "receivers": {
+  "MPE_synthesizer": {
+   "mode": "LegacyMidi1Mpe",
+   "profile": null,
+   "reason": "the user states that the receiver is a conforming MPE synthesizer; MIDI 1 and MPE are confirmed",
+   "runs": {
+    "run1": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "MPE synthesizer"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent each note with its own pitch. Reason: the user states that the receiver is a conforming MPE synthesizer; MIDI 1 and MPE are confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 2,
+     "last_setup_matches": true,
+     "note_messages": "15 of 15",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       108.459,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 1,
+       "against": "the lattice pitch",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 2,
+       "against": "the lattice pitch",
+       "error_cents": -0.093
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 3,
+       "against": "the lattice pitch",
+       "error_cents": -0.28
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 4,
+       "against": "the lattice pitch",
+       "error_cents": 0.281
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 5,
+       "against": "the lattice pitch",
+       "error_cents": 0.187
+      }
+     ]
+    },
+    "run2": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "MPE synthesizer"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent each note with its own pitch. Reason: the user states that the receiver is a conforming MPE synthesizer; MIDI 1 and MPE are confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 3,
+     "last_setup_matches": true,
+     "note_messages": "15 of 15",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       49.166,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 1,
+       "against": "the lattice pitch",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 2,
+       "against": "the lattice pitch",
+       "error_cents": -0.093
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 3,
+       "against": "the lattice pitch",
+       "error_cents": -0.28
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 4,
+       "against": "the lattice pitch",
+       "error_cents": 0.281
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 5,
+       "against": "the lattice pitch",
+       "error_cents": 0.187
+      }
+     ]
+    },
+    "run3": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "MPE synthesizer"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent each note with its own pitch. Reason: the user states that the receiver is a conforming MPE synthesizer; MIDI 1 and MPE are confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 3,
+     "last_setup_matches": true,
+     "note_messages": "15 of 15",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ],
+      [
+       0.0,
+       null
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 1,
+       "against": "the lattice pitch",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 2,
+       "against": "the lattice pitch",
+       "error_cents": -0.093
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 3,
+       "against": "the lattice pitch",
+       "error_cents": -0.28
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 4,
+       "against": "the lattice pitch",
+       "error_cents": 0.281
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 5,
+       "against": "the lattice pitch",
+       "error_cents": 0.187
+      }
+     ]
+    }
+   }
+  },
+  "Surge_XT_1_on_a_MIDI_port": {
+   "mode": "LegacyMidi1Mpe",
+   "profile": "surge-xt-1-midi-port",
+   "reason": "the user states that the receiver is Surge XT 1 on a MIDI port (receiver profile surge-xt-1-midi-port); MIDI 1 and MPE are confirmed",
+   "runs": {
+    "run1": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "Surge XT 1 on a MIDI port"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent each note with its own pitch (profile surge-xt-1-midi-port). Reason: the user states that the receiver is Surge XT 1 on a MIDI port (receiver profile surge-xt-1-midi-port); MIDI 1 and MPE are confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 1,
+     "last_setup_matches": true,
+     "note_messages": "15 of 15",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 1,
+       "against": "the lattice pitch",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 2,
+       "against": "the lattice pitch",
+       "error_cents": 0.004
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 3,
+       "against": "the lattice pitch",
+       "error_cents": 0.012
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 4,
+       "against": "the lattice pitch",
+       "error_cents": -0.011
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 5,
+       "against": "the lattice pitch",
+       "error_cents": -0.008
+      }
+     ]
+    },
+    "run2": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "Surge XT 1 on a MIDI port"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent each note with its own pitch (profile surge-xt-1-midi-port). Reason: the user states that the receiver is Surge XT 1 on a MIDI port (receiver profile surge-xt-1-midi-port); MIDI 1 and MPE are confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 3,
+     "last_setup_matches": true,
+     "note_messages": "15 of 15",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       84.125
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 1,
+       "against": "the lattice pitch",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 2,
+       "against": "the lattice pitch",
+       "error_cents": 0.004
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 3,
+       "against": "the lattice pitch",
+       "error_cents": 0.012
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 4,
+       "against": "the lattice pitch",
+       "error_cents": -0.011
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 5,
+       "against": "the lattice pitch",
+       "error_cents": -0.008
+      }
+     ]
+    },
+    "run3": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "Surge XT 1 on a MIDI port"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent each note with its own pitch (profile surge-xt-1-midi-port). Reason: the user states that the receiver is Surge XT 1 on a MIDI port (receiver profile surge-xt-1-midi-port); MIDI 1 and MPE are confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 2,
+     "last_setup_matches": true,
+     "note_messages": "15 of 15",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ],
+      [
+       null,
+       0.0
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 1,
+       "against": "the lattice pitch",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 2,
+       "against": "the lattice pitch",
+       "error_cents": 0.004
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 3,
+       "against": "the lattice pitch",
+       "error_cents": 0.012
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 4,
+       "against": "the lattice pitch",
+       "error_cents": -0.011
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 5,
+       "against": "the lattice pitch",
+       "error_cents": -0.008
+      }
+     ]
+    }
+   }
+  },
+  "nothing_stated": {
+   "mode": "LegacyMidi1Basic",
+   "profile": null,
+   "reason": "MIDI 1 is confirmed; no richer tuning facility is confirmed",
+   "runs": {
+    "run1": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "Key numbers alone"
+      ],
+      "status": []
+     },
+     "setups_seen_before_the_notes": 0,
+     "last_setup_matches": true,
+     "note_messages": "9 of 10",
+     "all_note_messages_match": false,
+     "differences": [
+      {
+       "index": 9,
+       "expected": [
+        128,
+        72,
+        0
+       ],
+       "captured": null,
+       "time_ns": null,
+       "match": false
+      }
+     ],
+     "bend_and_note_on_microseconds": [
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.0
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.0
+      }
+     ]
+    },
+    "run2": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "Key numbers alone"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent key numbers alone. There every note sounds at the nearest key of 12-TET (12-tone equal temperament). The port's name decided the receiver. Reason: MIDI 1 is confirmed; no richer tuning facility is confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 0,
+     "last_setup_matches": true,
+     "note_messages": "10 of 10",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.0
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.0
+      }
+     ]
+    },
+    "run3": {
+     "screen": {
+      "marked": [
+       "Built-in",
+       "Android USB Peripheral Port, port 0, MIDI 1.0",
+       "Key numbers alone"
+      ],
+      "status": [
+       "Android USB Peripheral Port, port 0, MIDI 1.0 is sent key numbers alone. There every note sounds at the nearest key of 12-TET (12-tone equal temperament). The port's name decided the receiver. Reason: MIDI 1 is confirmed; no richer tuning facility is confirmed."
+      ]
+     },
+     "setups_seen_before_the_notes": 0,
+     "last_setup_matches": true,
+     "note_messages": "10 of 10",
+     "all_note_messages_match": true,
+     "differences": [],
+     "bend_and_note_on_microseconds": [
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ]
+     ],
+     "pitch": [
+      {
+       "note_button": "Re0",
+       "key": 62,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "La0",
+       "key": 69,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.0
+      },
+      {
+       "note_button": "Ti0",
+       "key": 71,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "Fa0",
+       "key": 65,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.001
+      },
+      {
+       "note_button": "Do1",
+       "key": 72,
+       "channel": 0,
+       "against": "the nearest key",
+       "error_cents": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

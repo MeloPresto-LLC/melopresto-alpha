@@ -1,0 +1,1703 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="https://music-encoding.org/schema/5.1/mei-CMN.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" xmlns:jm="urn:melopresto:mei:1" xmlns:jx="urn:melopresto:musicxml:5" meiversion="5.1">
+  <meiHead>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">Synthetic 001</title>
+        <respStmt>
+          <persName role="composer">MeloPresto fixtures</persName>
+          <persName role="melo-reviewer" xml:id="resp-r1">mei-melo fixture author</persName>
+          <name role="melo-review-agent" xml:id="resp-agent">mei-melo fixture author</name>
+        </respStmt>
+      </titleStmt>
+      <pubStmt>
+        <unpub/>
+      </pubStmt>
+      <sourceDesc>
+        <source type="score" xml:id="src-score">
+          <bibl>
+            <identifier type="uri">fixtures/works/melo-synthetic-001.melo.musicxml</identifier>
+            <identifier type="sha-256">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</identifier>
+            <identifier type="revision">fixture</identifier>
+          </bibl>
+        </source>
+        <source type="analysis" xml:id="src-analysis">
+          <bibl>
+            <identifier type="uri">fixtures/works/melo-synthetic-001.analysis.txt</identifier>
+            <identifier type="sha-256">bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</identifier>
+            <identifier type="revision">fixture</identifier>
+          </bibl>
+        </source>
+        <source type="melo-provenance" xml:id="src-prov-1">
+          <bibl>
+            <identifier type="uri">../packages/melo-synthetic-001/score.musicxml</identifier>
+            <identifier type="sha-256">4a05d356115262412a2eb454908468c44464e080fbcff7b74685c9bb66317189</identifier>
+            <identifier type="media-type">application/xml</identifier>
+          </bibl>
+        </source>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <appInfo>
+        <application version="2.0.0" xml:id="app-melo2mei">
+          <name>melo2mei</name>
+        </application>
+        <application xml:id="app-src-1">
+          <name>mei-melo fixture author</name>
+        </application>
+      </appInfo>
+      <classDecls>
+        <taxonomy xml:id="melo.taxonomy">
+          <bibl>MeloPresto analysis controlled vocabulary v1</bibl>
+          <category xml:id="melo.outcome">
+            <category xml:id="melo.outcome.modulation">
+              <label>modulation</label>
+            </category>
+            <category xml:id="melo.outcome.tonicization">
+              <label>tonicization</label>
+            </category>
+            <category xml:id="melo.outcome.ambiguous">
+              <label>ambiguous</label>
+            </category>
+            <category xml:id="melo.outcome.insufficient-evidence">
+              <label>insufficient-evidence</label>
+            </category>
+          </category>
+          <category xml:id="melo.ambit">
+            <category xml:id="melo.ambit.tonic-bounded">
+              <label>tonic-bounded</label>
+            </category>
+            <category xml:id="melo.ambit.tonic-centered">
+              <label>tonic-centered</label>
+            </category>
+          </category>
+          <category xml:id="melo.melody">
+            <category xml:id="melo.melody.soprano">
+              <label>soprano</label>
+            </category>
+            <category xml:id="melo.melody.alto">
+              <label>alto</label>
+            </category>
+            <category xml:id="melo.melody.tenor">
+              <label>tenor</label>
+            </category>
+            <category xml:id="melo.melody.bass">
+              <label>bass</label>
+            </category>
+          </category>
+          <category xml:id="melo.ambiguity">
+            <category xml:id="melo.ambiguity.short-tonicization-vs-brief-modulation">
+              <label>short-tonicization-vs-brief-modulation</label>
+            </category>
+            <category xml:id="melo.ambiguity.pivot-region">
+              <label>pivot-region</label>
+            </category>
+            <category xml:id="melo.ambiguity.conflicting-cadence-evidence">
+              <label>conflicting-cadence-evidence</label>
+            </category>
+            <category xml:id="melo.ambiguity.insufficient-context">
+              <label>insufficient-context</label>
+            </category>
+          </category>
+        </taxonomy>
+      </classDecls>
+    </encodingDesc>
+    <workList>
+      <work>
+        <identifier type="melo-work-id">melo-synthetic-001</identifier>
+        <title>Synthetic carrier exercise</title>
+      </work>
+    </workList>
+    <extMeta>
+      <jm:record version="1">
+        <jm:musicxml work-id="melo-synthetic-001">
+          <jx:reference-timeline>
+            <jx:initial-pitch alter="0" octave="4" step="D"/>
+            <jx:relative-key-change denominator="1" n-gen="-1" n-per="1" numerator="2"/>
+          </jx:reference-timeline>
+          <jm:part ref="#sd-1" part-id="P1" name="Soprano" abbrev="S.">
+            <jm:state xml:id="jmstate-P1-1" measure="1" off="0/1" annot="#st-P1-1">
+              <jx:staff-state>
+                <jx:scale>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                </jx:scale>
+                <jx:collection-rotation>0</jx:collection-rotation>
+                <jx:mode-rotation>0</jx:mode-rotation>
+                <jx:generator-cents>700</jx:generator-cents>
+                <jx:period-cents>1200</jx:period-cents>
+                <jx:embedding large-steps="5" small-steps="2"/>
+                <jx:extent lower-n-gen="-2" lower-n-per="1" upper-n-gen="2" upper-n-per="0"/>
+                <jx:tonic-ambit>tonic-centered</jx:tonic-ambit>
+              </jx:staff-state>
+            </jm:state>
+            <jm:state xml:id="jmstate-P1-2" measure="2" off="2/1" annot="#st-P1-2">
+              <jx:staff-state>
+                <jx:scale>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                </jx:scale>
+                <jx:collection-rotation>0</jx:collection-rotation>
+                <jx:mode-rotation>5</jx:mode-rotation>
+                <jx:generator-cents>696</jx:generator-cents>
+                <jx:period-cents>1200</jx:period-cents>
+                <jx:embedding large-steps="5" small-steps="2"/>
+                <jx:extent lower-n-gen="1" lower-n-per="0" upper-n-gen="1" upper-n-per="0"/>
+                <jx:tonic-ambit>tonic-centered</jx:tonic-ambit>
+              </jx:staff-state>
+            </jm:state>
+            <jm:state xml:id="jmstate-P1-3" measure="3" off="0/1" annot="#st-P1-3">
+              <jx:staff-state>
+                <jx:scale>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>M2</jx:step>
+                  <jx:step>m2</jx:step>
+                  <jx:step>M2</jx:step>
+                </jx:scale>
+                <jx:collection-rotation>0</jx:collection-rotation>
+                <jx:mode-rotation>5</jx:mode-rotation>
+                <jx:generator-cents>696</jx:generator-cents>
+                <jx:period-cents>1200</jx:period-cents>
+                <jx:embedding large-steps="5" small-steps="2"/>
+                <jx:extent lower-n-gen="1" lower-n-per="-1" upper-n-gen="1" upper-n-per="-1"/>
+                <jx:tonic-ambit>tonic-centered</jx:tonic-ambit>
+              </jx:staff-state>
+            </jm:state>
+            <jm:notes>
+              <jm:note ref="#n-P1-1">
+                <jx:pitch n-per="1" n-gen="-2"/>
+              </jm:note>
+              <jm:note ref="#n-P1-2">
+                <jx:pitch n-per="0" n-gen="0"/>
+              </jm:note>
+              <jm:note ref="#n-P1-3">
+                <jx:pitch n-per="0" n-gen="2"/>
+              </jm:note>
+              <jm:note ref="#n-P1-4">
+                <jx:pitch n-per="1" n-gen="-2"/>
+              </jm:note>
+              <jm:note ref="#n-P1-5">
+                <jx:pitch n-per="1" n-gen="-1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-6">
+                <jx:pitch n-per="1" n-gen="-1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-7">
+                <jx:pitch n-per="0" n-gen="1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-8">
+                <jx:pitch n-per="-1" n-gen="1"/>
+              </jm:note>
+              <jm:note ref="#n-P1-9">
+                <jx:pitch n-per="-1" n-gen="1"/>
+              </jm:note>
+            </jm:notes>
+            <jm:trajectory measure="1" off="0/1" staff="1">
+              <jx:tuning-trajectory>
+                <jx:segment duration-divisions="3840" end-cents="696" interpolation="cubic-bezier" start-cents="700">
+                  <jx:control time="0.25" value-cents="699"/>
+                  <jx:control time="0.75" value-cents="697"/>
+                </jx:segment>
+              </jx:tuning-trajectory>
+            </jm:trajectory>
+          </jm:part>
+          <jm:measures>
+            <jm:measure ref="#m-1" len="4/1"/>
+            <jm:measure ref="#m-2" len="4/1"/>
+            <jm:measure ref="#m-3" len="4/1"/>
+          </jm:measures>
+          <jm:harmony>
+            <jm:event harm="#h-1" measure="1" off="0/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"declared_additions":[],"declared_members":[-2,2,-1],"duration":"7/2","id":"harmony:0","identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"offset":"0","result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"selected_route":"as_written","source":{"label":"Explicit synthetic C","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"interval":{"duration":"7/2","offset":"0"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1","offset":"0"},"observation":{"bass_ngen":-2,"notes":[{"height":261.6255653005986,"n_gen":-2,"n_per":1}],"status":"score_observed"}},{"interval":{"duration":"1","offset":"1"},"observation":{"bass_ngen":2,"notes":[{"height":658.4939522022241,"n_gen":2,"n_per":0}],"status":"score_observed"}},{"interval":{"duration":"3/2","offset":"2"},"observation":{"bass_ngen":-2,"notes":[{"height":262.2307475751889,"n_gen":-2,"n_per":1},{"height":392.4485485448408,"n_gen":-1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-2" measure="1" off="7/2">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"So"},"declared_additions":[],"declared_members":[-1,3,0,-3],"duration":"1/2","id":"harmony:1","identity":"So7","name":"So7","native_input":{"analytical_root_ngen":-1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":null,"mode":"Do-mode","notes_ngen":[-1,3,0,-3],"out_of_scope_reason":null},"offset":"7/2","result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"},"selected_route":"as_written","source":{"label":"Explicit synthetic G","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":null,"mode":"Do-mode","notes_ngen":[-1,3,0,-3],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"}},"interval":{"duration":"1/2","offset":"7/2"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"So"},"identity":"So7","name":"So7","native_input":{"analytical_root_ngen":-1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-1,"function":null,"mode":"Do-mode","notes_ngen":[-1,3,0,-3],"out_of_scope_reason":null},"result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"},"unrestricted_result":{"folds":0,"identity":"So7","kind":"Named","name":"So7"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"1/2","offset":"7/2"},"observation":{"bass_ngen":-2,"notes":[{"height":262.2307475751889,"n_gen":-2,"n_per":1},{"height":392.4485485448408,"n_gen":-1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-3" measure="2" off="0/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"declared_additions":[],"declared_members":[-2,2,-1],"duration":"2","id":"harmony:2","identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"offset":"4","result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"selected_route":"as_written","source":{"label":"Explicit synthetic C","resource_id":"score"},"source_native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"interval":{"duration":"2","offset":"4"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"Do"},"identity":"Do5","name":"Do5","native_input":{"analytical_root_ngen":-2,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":-2,"function":null,"mode":"Do-mode","notes_ngen":[-2,2,-1],"out_of_scope_reason":null},"result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"},"unrestricted_result":{"folds":0,"identity":"Do5","kind":"Named","name":"Do5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"2","offset":"4"},"observation":{"bass_ngen":-1,"notes":[{"height":392.9021848665682,"n_gen":-1,"n_per":1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-4" measure="2" off="2/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"2","id":"harmony:3","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"6","result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"selected_route":"as_written","source":{"label":"Explicit synthetic A","resource_id":"score"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"interval":{"duration":"2","offset":"6"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"2","offset":"6"},"observation":{"bass_ngen":1,"notes":[{"height":438.98455767189023,"n_gen":1,"n_per":0}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+            <jm:event harm="#h-5" measure="3" off="0/1">
+              <jm:chord-evidence origin="generated">{"analysis":{"adopted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"attempted_routes":["as_written"],"bass_basis":"source_declared","construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"declared_additions":[],"declared_members":[1,-2,2],"duration":"4","id":"harmony:4","identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"offset":"8","result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"selected_route":"as_written","source":{"label":"Explicit synthetic D","resource_id":"score"},"source_native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"interval":{"duration":"4","offset":"8"},"naming":{"construction_choice":{"basis":"unique_normalizer_result","shape_root":"La"},"identity":"La5","name":"La5","native_input":{"analytical_root_ngen":1,"analytical_root_sounded":true,"application_base_ngen":null,"bass_ngen":1,"function":null,"mode":"La-mode","notes_ngen":[1,-2,2],"out_of_scope_reason":null},"result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"},"unrestricted_result":{"folds":0,"identity":"La5","kind":"Named","name":"La5"}},"observation_status":"score_observed","observations":[{"interval":{"duration":"4","offset":"8"},"observation":{"bass_ngen":1,"notes":[{"height":293.6647679174076,"n_gen":1,"n_per":-1}],"status":"score_observed"}}],"schema":"melo.chord-evidence.v1"}</jm:chord-evidence>
+            </jm:event>
+          </jm:harmony>
+          <jm:source-supplement strict="true">
+            <jm:source ref="#src-prov-1" role="master">standard-score</jm:source>
+          </jm:source-supplement>
+          <jm:encoding date="2026-08-26">
+            <jm:software>mei-melo fixture author</jm:software>
+            <jm:supports element="accidental" type="yes"/>
+          </jm:encoding>
+          <jm:misc name="melo-note">synthetic adversarial fixture</jm:misc>
+        </jm:musicxml>
+        <jm:review schema="melo.satb100-editorial-review-register.v1">
+          <jm:work>
+            <jm:o>
+              <jm:o n="title">
+                <jm:s n="manifest_title">Synthetic carrier exercise</jm:s>
+                <jm:s n="output_title">Synthetic 001</jm:s>
+                <jm:s n="setting_identity">synthetic</jm:s>
+                <jm:a n="notes"/>
+              </jm:o>
+              <jm:s n="composer">MeloPresto fixtures</jm:s>
+              <jm:s n="family">synthetic</jm:s>
+              <jm:o n="source">
+                <jm:s n="score_source">mei-melo</jm:s>
+                <jm:o n="rights">
+                  <jm:s n="score">synthetic, this repository</jm:s>
+                  <jm:s n="analysis">synthetic, this repository</jm:s>
+                </jm:o>
+              </jm:o>
+              <jm:o n="output">
+                <jm:s n="path">fixtures/works/melo-synthetic-001.melo.musicxml</jm:s>
+                <jm:s n="sha256">cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</jm:s>
+              </jm:o>
+              <jm:o n="native">
+                <jm:s n="status">not-run</jm:s>
+              </jm:o>
+              <jm:s n="review_status">verified</jm:s>
+              <jm:num n="confidence">0.9</jm:num>
+              <jm:o n="focused_review">
+                <jm:b n="flag">true</jm:b>
+                <jm:a n="locations">
+                  <jm:o>
+                    <jm:num n="measure">2</jm:num>
+                    <jm:s n="beat">3</jm:s>
+                  </jm:o>
+                </jm:a>
+              </jm:o>
+              <jm:o n="findings">
+                <jm:o n="chords">
+                  <jm:s n="status">pass</jm:s>
+                  <jm:a n="evidence"/>
+                  <jm:a n="issues"/>
+                  <jm:a n="notes"/>
+                </jm:o>
+              </jm:o>
+              <jm:s n="release_classification">fixture</jm:s>
+              <jm:a n="blockers"/>
+              <jm:a n="limitations">
+                <jm:s>synthetic data; musical facts are structural placeholders</jm:s>
+              </jm:a>
+              <jm:o n="selected_analysis">
+                <jm:o n="manifest">
+                  <jm:s n="schema">melopresto.melo-ready.v1</jm:s>
+                  <jm:o n="work">
+                    <jm:s n="id">melo-synthetic-001</jm:s>
+                    <jm:s n="movement_id">one</jm:s>
+                    <jm:s n="edition_id">test</jm:s>
+                    <jm:s n="title">Explicit MEI carrier fixture 001</jm:s>
+                    <jm:s n="coverage">complete-work</jm:s>
+                    <jm:s n="profile">complete-score</jm:s>
+                  </jm:o>
+                  <jm:a n="resources">
+                    <jm:o>
+                      <jm:s n="id">score</jm:s>
+                      <jm:s n="role">standard-score</jm:s>
+                      <jm:s n="uri">score.musicxml</jm:s>
+                      <jm:s n="sha256">4a05d356115262412a2eb454908468c44464e080fbcff7b74685c9bb66317189</jm:s>
+                      <jm:o n="producer">
+                        <jm:s n="name">test</jm:s>
+                        <jm:s n="version">1</jm:s>
+                      </jm:o>
+                    </jm:o>
+                  </jm:a>
+                  <jm:o n="anchors">
+                    <jm:s n="score_resource_id">score</jm:s>
+                    <jm:o n="score_map">
+                      <jm:a n="notes">
+                        <jm:o>
+                          <jm:s n="id">P1:m1:n1</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">1</jm:num>
+                          <jm:s n="measure_number">1</jm:s>
+                          <jm:num n="order">1</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">0</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">4</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">C</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m1:n2</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">1</jm:num>
+                          <jm:s n="measure_number">1</jm:s>
+                          <jm:num n="order">2</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">4</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">0</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">true</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">D</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m1:n3</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">1</jm:num>
+                          <jm:s n="measure_number">1</jm:s>
+                          <jm:num n="order">3</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">4</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">4</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">E</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">5</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m1:n4</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">1</jm:num>
+                          <jm:s n="measure_number">1</jm:s>
+                          <jm:num n="order">4</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">C</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m1:n5</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">1</jm:num>
+                          <jm:s n="measure_number">1</jm:s>
+                          <jm:num n="order">5</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">true</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">G</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m2:n1</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">2</jm:num>
+                          <jm:s n="measure_number">2</jm:s>
+                          <jm:num n="order">1</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">G</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m2:n2</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">2</jm:num>
+                          <jm:s n="measure_number">2</jm:s>
+                          <jm:num n="order">2</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">3</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties"/>
+                          <jm:o n="pitch">
+                            <jm:s n="step">A</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m3:n1</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">3</jm:num>
+                          <jm:s n="measure_number">3</jm:s>
+                          <jm:num n="order">1</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">2</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties">
+                            <jm:s>start</jm:s>
+                          </jm:a>
+                          <jm:o n="pitch">
+                            <jm:s n="step">D</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="id">P1:m3:n2</jm:s>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:s n="voice">1</jm:s>
+                          <jm:num n="staff">1</jm:num>
+                          <jm:num n="measure">3</jm:num>
+                          <jm:s n="measure_number">3</jm:s>
+                          <jm:num n="order">2</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">5</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="kind">pitch</jm:s>
+                          <jm:b n="grace">false</jm:b>
+                          <jm:b n="chord">false</jm:b>
+                          <jm:a n="ties">
+                            <jm:s>stop</jm:s>
+                          </jm:a>
+                          <jm:o n="pitch">
+                            <jm:s n="step">D</jm:s>
+                            <jm:s n="alter">0</jm:s>
+                            <jm:s n="octave">4</jm:s>
+                          </jm:o>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="measures">
+                        <jm:o>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:num n="ordinal">1</jm:num>
+                          <jm:s n="number">1</jm:s>
+                          <jm:o n="at">
+                            <jm:num n="numerator">0</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:num n="ordinal">2</jm:num>
+                          <jm:s n="number">2</jm:s>
+                          <jm:o n="at">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="part">P1</jm:s>
+                          <jm:num n="ordinal">3</jm:num>
+                          <jm:s n="number">3</jm:s>
+                          <jm:o n="at">
+                            <jm:num n="numerator">2</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:o n="duration">
+                            <jm:num n="numerator">1</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                        </jm:o>
+                      </jm:a>
+                      <jm:o n="duration">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                    </jm:o>
+                    <jm:a n="source_maps"/>
+                    <jm:a n="occurrence_map"/>
+                  </jm:o>
+                  <jm:o n="reference_timeline">
+                    <jm:o n="initial_pitch">
+                      <jm:num n="alter">0</jm:num>
+                      <jm:num n="octave">4</jm:num>
+                      <jm:s n="step">D</jm:s>
+                    </jm:o>
+                    <jm:a n="relative_key_changes">
+                      <jm:o>
+                        <jm:o n="at">
+                          <jm:num n="denominator">1</jm:num>
+                          <jm:num n="numerator">2</jm:num>
+                        </jm:o>
+                        <jm:num n="n_per">1</jm:num>
+                        <jm:num n="n_gen">-1</jm:num>
+                        <jm:s n="decision_id">transition:2</jm:s>
+                      </jm:o>
+                    </jm:a>
+                  </jm:o>
+                  <jm:a n="configurations">
+                    <jm:o>
+                      <jm:s n="id">voice</jm:s>
+                      <jm:s n="part">P1</jm:s>
+                      <jm:num n="staff">1</jm:num>
+                      <jm:a n="states">
+                        <jm:o>
+                          <jm:o n="at">
+                            <jm:num n="denominator">1</jm:num>
+                            <jm:num n="numerator">0</jm:num>
+                          </jm:o>
+                          <jm:s n="context_id">context:0</jm:s>
+                          <jm:s n="decision_id">opening</jm:s>
+                          <jm:o n="configuration">
+                            <jm:num n="collection_rotation">0</jm:num>
+                            <jm:o n="embedding">
+                              <jm:num n="large_steps">5</jm:num>
+                              <jm:num n="small_steps">2</jm:num>
+                            </jm:o>
+                            <jm:o n="extent">
+                              <jm:o n="lower">
+                                <jm:num n="nGen">-2</jm:num>
+                                <jm:num n="nPer">1</jm:num>
+                              </jm:o>
+                              <jm:o n="upper">
+                                <jm:num n="nGen">-2</jm:num>
+                                <jm:num n="nPer">2</jm:num>
+                              </jm:o>
+                            </jm:o>
+                            <jm:num n="generator_cents">700.0</jm:num>
+                            <jm:num n="mode_rotation">0</jm:num>
+                            <jm:num n="period_cents">1200.0</jm:num>
+                            <jm:a n="scale">
+                              <jm:s>M2</jm:s>
+                              <jm:s>m2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>m2</jm:s>
+                              <jm:s>M2</jm:s>
+                            </jm:a>
+                            <jm:s n="schema">melostaff-v3</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:o n="at">
+                            <jm:num n="denominator">2</jm:num>
+                            <jm:num n="numerator">3</jm:num>
+                          </jm:o>
+                          <jm:s n="context_id">context:1</jm:s>
+                          <jm:s n="decision_id">transition:1</jm:s>
+                          <jm:o n="configuration">
+                            <jm:num n="collection_rotation">0</jm:num>
+                            <jm:o n="embedding">
+                              <jm:num n="large_steps">5</jm:num>
+                              <jm:num n="small_steps">2</jm:num>
+                            </jm:o>
+                            <jm:o n="extent">
+                              <jm:o n="lower">
+                                <jm:num n="nGen">-2</jm:num>
+                                <jm:num n="nPer">1</jm:num>
+                              </jm:o>
+                              <jm:o n="upper">
+                                <jm:num n="nGen">-2</jm:num>
+                                <jm:num n="nPer">2</jm:num>
+                              </jm:o>
+                            </jm:o>
+                            <jm:num n="generator_cents">700.0</jm:num>
+                            <jm:num n="mode_rotation">5</jm:num>
+                            <jm:num n="period_cents">1200.0</jm:num>
+                            <jm:a n="scale">
+                              <jm:s>M2</jm:s>
+                              <jm:s>m2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>m2</jm:s>
+                              <jm:s>M2</jm:s>
+                            </jm:a>
+                            <jm:s n="schema">melostaff-v3</jm:s>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:o n="at">
+                            <jm:num n="denominator">1</jm:num>
+                            <jm:num n="numerator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="context_id">context:2</jm:s>
+                          <jm:s n="decision_id">transition:2</jm:s>
+                          <jm:o n="configuration">
+                            <jm:num n="collection_rotation">0</jm:num>
+                            <jm:o n="embedding">
+                              <jm:num n="large_steps">5</jm:num>
+                              <jm:num n="small_steps">2</jm:num>
+                            </jm:o>
+                            <jm:o n="extent">
+                              <jm:o n="lower">
+                                <jm:num n="nGen">-2</jm:num>
+                                <jm:num n="nPer">1</jm:num>
+                              </jm:o>
+                              <jm:o n="upper">
+                                <jm:num n="nGen">-2</jm:num>
+                                <jm:num n="nPer">2</jm:num>
+                              </jm:o>
+                            </jm:o>
+                            <jm:num n="generator_cents">700.0</jm:num>
+                            <jm:num n="mode_rotation">5</jm:num>
+                            <jm:num n="period_cents">1200.0</jm:num>
+                            <jm:a n="scale">
+                              <jm:s>M2</jm:s>
+                              <jm:s>m2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>M2</jm:s>
+                              <jm:s>m2</jm:s>
+                              <jm:s>M2</jm:s>
+                            </jm:a>
+                            <jm:s n="schema">melostaff-v3</jm:s>
+                          </jm:o>
+                        </jm:o>
+                      </jm:a>
+                    </jm:o>
+                  </jm:a>
+                  <jm:o n="roles">
+                    <jm:a n="melody_note_ids">
+                      <jm:s>P1:m1:n1</jm:s>
+                      <jm:s>P1:m1:n2</jm:s>
+                      <jm:s>P1:m1:n3</jm:s>
+                      <jm:s>P1:m1:n4</jm:s>
+                      <jm:s>P1:m1:n5</jm:s>
+                      <jm:s>P1:m2:n1</jm:s>
+                      <jm:s>P1:m2:n2</jm:s>
+                      <jm:s>P1:m3:n1</jm:s>
+                      <jm:s>P1:m3:n2</jm:s>
+                    </jm:a>
+                    <jm:s n="unpitched">preserve</jm:s>
+                    <jm:a n="staves">
+                      <jm:o>
+                        <jm:s n="part">P1</jm:s>
+                        <jm:num n="staff">1</jm:num>
+                        <jm:s n="target_instrument">jammer</jm:s>
+                      </jm:o>
+                    </jm:a>
+                  </jm:o>
+                  <jm:a n="harmonies">
+                    <jm:o>
+                      <jm:s n="id">harmony:0</jm:s>
+                      <jm:o n="start">
+                        <jm:num n="numerator">0</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:o n="end">
+                        <jm:num n="numerator">7</jm:num>
+                        <jm:num n="denominator">8</jm:num>
+                      </jm:o>
+                      <jm:s n="decision_id">select:harmony:0</jm:s>
+                      <jm:s n="kind">chord</jm:s>
+                      <jm:o n="root">
+                        <jm:s n="step">C</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:o n="bass">
+                        <jm:s n="step">C</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:a n="members">
+                        <jm:o>
+                          <jm:s n="step">C</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">E</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">G</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="additions"/>
+                      <jm:a n="omissions"/>
+                      <jm:z n="application_base"/>
+                      <jm:z n="function"/>
+                      <jm:o n="source">
+                        <jm:s n="label">Explicit synthetic C</jm:s>
+                        <jm:s n="resource_id">score</jm:s>
+                      </jm:o>
+                      <jm:a n="observed_note_ids">
+                        <jm:s>P1:m1:n1</jm:s>
+                        <jm:s>P1:m1:n3</jm:s>
+                        <jm:s>P1:m1:n4</jm:s>
+                        <jm:s>P1:m1:n5</jm:s>
+                      </jm:a>
+                      <jm:s n="staff_id">voice</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:1</jm:s>
+                      <jm:o n="start">
+                        <jm:num n="numerator">7</jm:num>
+                        <jm:num n="denominator">8</jm:num>
+                      </jm:o>
+                      <jm:o n="end">
+                        <jm:num n="numerator">1</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:s n="decision_id">select:harmony:1</jm:s>
+                      <jm:s n="kind">chord</jm:s>
+                      <jm:o n="root">
+                        <jm:s n="step">G</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:o n="bass">
+                        <jm:s n="step">G</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:a n="members">
+                        <jm:o>
+                          <jm:s n="step">G</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">B</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">D</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">F</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="additions"/>
+                      <jm:a n="omissions"/>
+                      <jm:z n="application_base"/>
+                      <jm:z n="function"/>
+                      <jm:o n="source">
+                        <jm:s n="label">Explicit synthetic G</jm:s>
+                        <jm:s n="resource_id">score</jm:s>
+                      </jm:o>
+                      <jm:a n="observed_note_ids">
+                        <jm:s>P1:m1:n4</jm:s>
+                        <jm:s>P1:m1:n5</jm:s>
+                      </jm:a>
+                      <jm:s n="staff_id">voice</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:2</jm:s>
+                      <jm:o n="start">
+                        <jm:num n="numerator">1</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:o n="end">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">2</jm:num>
+                      </jm:o>
+                      <jm:s n="decision_id">select:harmony:2</jm:s>
+                      <jm:s n="kind">chord</jm:s>
+                      <jm:o n="root">
+                        <jm:s n="step">C</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:o n="bass">
+                        <jm:s n="step">C</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:a n="members">
+                        <jm:o>
+                          <jm:s n="step">C</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">E</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">G</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="additions"/>
+                      <jm:a n="omissions"/>
+                      <jm:z n="application_base"/>
+                      <jm:z n="function"/>
+                      <jm:o n="source">
+                        <jm:s n="label">Explicit synthetic C</jm:s>
+                        <jm:s n="resource_id">score</jm:s>
+                      </jm:o>
+                      <jm:a n="observed_note_ids">
+                        <jm:s>P1:m2:n1</jm:s>
+                      </jm:a>
+                      <jm:s n="staff_id">voice</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:3</jm:s>
+                      <jm:o n="start">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">2</jm:num>
+                      </jm:o>
+                      <jm:o n="end">
+                        <jm:num n="numerator">2</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:s n="decision_id">select:harmony:3</jm:s>
+                      <jm:s n="kind">chord</jm:s>
+                      <jm:o n="root">
+                        <jm:s n="step">A</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:o n="bass">
+                        <jm:s n="step">A</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:a n="members">
+                        <jm:o>
+                          <jm:s n="step">A</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">C</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">E</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="additions"/>
+                      <jm:a n="omissions"/>
+                      <jm:z n="application_base"/>
+                      <jm:z n="function"/>
+                      <jm:o n="source">
+                        <jm:s n="label">Explicit synthetic A</jm:s>
+                        <jm:s n="resource_id">score</jm:s>
+                      </jm:o>
+                      <jm:a n="observed_note_ids">
+                        <jm:s>P1:m2:n2</jm:s>
+                      </jm:a>
+                      <jm:s n="staff_id">voice</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:4</jm:s>
+                      <jm:o n="start">
+                        <jm:num n="numerator">2</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:o n="end">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:s n="decision_id">select:harmony:4</jm:s>
+                      <jm:s n="kind">chord</jm:s>
+                      <jm:o n="root">
+                        <jm:s n="step">D</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:o n="bass">
+                        <jm:s n="step">D</jm:s>
+                        <jm:num n="alter">0</jm:num>
+                        <jm:num n="octave">4</jm:num>
+                      </jm:o>
+                      <jm:a n="members">
+                        <jm:o>
+                          <jm:s n="step">D</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">F</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="step">A</jm:s>
+                          <jm:num n="alter">0</jm:num>
+                          <jm:num n="octave">4</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="additions"/>
+                      <jm:a n="omissions"/>
+                      <jm:z n="application_base"/>
+                      <jm:z n="function"/>
+                      <jm:o n="source">
+                        <jm:s n="label">Explicit synthetic D</jm:s>
+                        <jm:s n="resource_id">score</jm:s>
+                      </jm:o>
+                      <jm:a n="observed_note_ids">
+                        <jm:s>P1:m3:n1</jm:s>
+                        <jm:s>P1:m3:n2</jm:s>
+                      </jm:a>
+                      <jm:s n="staff_id">voice</jm:s>
+                    </jm:o>
+                  </jm:a>
+                  <jm:o n="candidate_stack">
+                    <jm:o n="opening">
+                      <jm:s n="id">context:0</jm:s>
+                      <jm:s n="reference_id">{"alter": 0, "octave": 4, "step": "D"}</jm:s>
+                      <jm:s n="collection_id">{"collection_rotation": 0, "embedding": {"large_steps": 5, "small_steps": 2}, "scale": ["M2", "m2", "M2", "M2", "M2", "m2", "M2"]}</jm:s>
+                      <jm:s n="mode_id">Do</jm:s>
+                    </jm:o>
+                    <jm:z n="home"/>
+                    <jm:o n="history">
+                      <jm:s n="opening_context_id">context:0</jm:s>
+                      <jm:z n="home_context_id"/>
+                      <jm:b n="complete_work">true</jm:b>
+                      <jm:a n="events">
+                        <jm:o>
+                          <jm:s n="candidate_id">transition:1</jm:s>
+                          <jm:o n="at">
+                            <jm:num n="numerator">3</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:s n="operation">mode-change</jm:s>
+                          <jm:s n="frame_id">frame:opening</jm:s>
+                          <jm:s n="context_id">context:1</jm:s>
+                          <jm:a n="popped_frames"/>
+                          <jm:num n="depth">1</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="candidate_id">transition:2</jm:s>
+                          <jm:o n="at">
+                            <jm:num n="numerator">2</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:s n="operation">push</jm:s>
+                          <jm:s n="frame_id">frame:transition:2</jm:s>
+                          <jm:s n="context_id">context:2</jm:s>
+                          <jm:a n="popped_frames"/>
+                          <jm:num n="depth">2</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:a n="open_frames">
+                        <jm:s>frame:transition:2</jm:s>
+                      </jm:a>
+                      <jm:a n="decision_revisions">
+                        <jm:o>
+                          <jm:s n="candidate_id">transition:1</jm:s>
+                          <jm:num n="revision">1</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">3</jm:num>
+                            <jm:num n="denominator">2</jm:num>
+                          </jm:o>
+                          <jm:b n="adopt">true</jm:b>
+                          <jm:s n="evaluated_source">context:0</jm:s>
+                          <jm:s n="evaluated_destination">context:1</jm:s>
+                          <jm:s n="policy_version">test-policy-1</jm:s>
+                        </jm:o>
+                        <jm:o>
+                          <jm:s n="candidate_id">transition:2</jm:s>
+                          <jm:num n="revision">1</jm:num>
+                          <jm:o n="at">
+                            <jm:num n="numerator">2</jm:num>
+                            <jm:num n="denominator">1</jm:num>
+                          </jm:o>
+                          <jm:b n="adopt">true</jm:b>
+                          <jm:s n="evaluated_source">context:1</jm:s>
+                          <jm:s n="evaluated_destination">context:2</jm:s>
+                          <jm:s n="policy_version">test-policy-1</jm:s>
+                        </jm:o>
+                      </jm:a>
+                    </jm:o>
+                  </jm:o>
+                  <jm:a n="decisions">
+                    <jm:o>
+                      <jm:s n="id">opening</jm:s>
+                      <jm:s n="dimension">configuration</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">0</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">context:0</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">transition:1</jm:s>
+                      <jm:s n="dimension">tonal</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">2</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="evaluated_source">context:0</jm:s>
+                      <jm:s n="evaluated_destination">context:1</jm:s>
+                      <jm:b n="adopt">true</jm:b>
+                      <jm:a n="dependencies"/>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">transition:2</jm:s>
+                      <jm:s n="dimension">tonal</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">2</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="evaluated_source">context:1</jm:s>
+                      <jm:s n="evaluated_destination">context:2</jm:s>
+                      <jm:b n="adopt">true</jm:b>
+                      <jm:a n="dependencies"/>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">select-fixture-retuning</jm:s>
+                      <jm:s n="dimension">tuning</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">0</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">fixture-retuning</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">select:harmony:0</jm:s>
+                      <jm:s n="dimension">harmony</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">0</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">harmony:0</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">select:harmony:1</jm:s>
+                      <jm:s n="dimension">harmony</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">7</jm:num>
+                        <jm:num n="denominator">8</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">harmony:1</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">select:harmony:2</jm:s>
+                      <jm:s n="dimension">harmony</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">1</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">harmony:2</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">select:harmony:3</jm:s>
+                      <jm:s n="dimension">harmony</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">2</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">harmony:3</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">select:harmony:4</jm:s>
+                      <jm:s n="dimension">harmony</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">2</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:num n="revision">1</jm:num>
+                      <jm:s n="policy_version">test-policy-1</jm:s>
+                      <jm:s n="reason">Independent fixture selection</jm:s>
+                      <jm:a n="evidence_ids">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                      <jm:num n="confidence">1.0</jm:num>
+                      <jm:s n="selected_id">harmony:4</jm:s>
+                    </jm:o>
+                  </jm:a>
+                  <jm:o n="derivation_policy">
+                    <jm:s n="kernel_contract">melopresto.melo-ready-derivation.v1</jm:s>
+                    <jm:s n="naming_contract">melo.chord-evidence.v1</jm:s>
+                    <jm:s n="melody_scope">explicit source melody</jm:s>
+                    <jm:o n="ambit_reference">
+                      <jm:s n="staff_id">voice</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">0</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                    </jm:o>
+                    <jm:s n="extent">kernel-fit-source-notes</jm:s>
+                    <jm:s n="spelling">preserve-source</jm:s>
+                    <jm:s n="source_pitch_treatment">written-pitch-evidence</jm:s>
+                  </jm:o>
+                  <jm:o n="provenance">
+                    <jm:s n="producer">independent test</jm:s>
+                    <jm:s n="policy_version">test-policy-1</jm:s>
+                    <jm:a n="tools">
+                      <jm:o>
+                        <jm:s n="name">fixture</jm:s>
+                        <jm:s n="version">1</jm:s>
+                      </jm:o>
+                    </jm:a>
+                    <jm:o n="parameters"/>
+                    <jm:a n="evidence_ids">
+                      <jm:s>score</jm:s>
+                    </jm:a>
+                    <jm:z n="associated_mei_id"/>
+                  </jm:o>
+                  <jm:a n="tonal_candidates">
+                    <jm:o>
+                      <jm:s n="id">transition:1</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">3</jm:num>
+                        <jm:num n="denominator">2</jm:num>
+                      </jm:o>
+                      <jm:o n="context">
+                        <jm:s n="id">context:1</jm:s>
+                        <jm:s n="reference_id">{"alter": 0, "octave": 4, "step": "D"}</jm:s>
+                        <jm:s n="collection_id">{"collection_rotation": 0, "embedding": {"large_steps": 5, "small_steps": 2}, "scale": ["M2", "m2", "M2", "M2", "M2", "m2", "M2"]}</jm:s>
+                        <jm:s n="mode_id">La</jm:s>
+                      </jm:o>
+                      <jm:a n="evidence">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">transition:2</jm:s>
+                      <jm:o n="at">
+                        <jm:num n="numerator">2</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:o n="context">
+                        <jm:s n="id">context:2</jm:s>
+                        <jm:s n="reference_id">{"alter": 0, "octave": 4, "step": "G"}</jm:s>
+                        <jm:s n="collection_id">{"collection_rotation": 0, "embedding": {"large_steps": 5, "small_steps": 2}, "scale": ["M2", "m2", "M2", "M2", "M2", "m2", "M2"]}</jm:s>
+                        <jm:s n="mode_id">La</jm:s>
+                      </jm:o>
+                      <jm:a n="evidence">
+                        <jm:s>score</jm:s>
+                      </jm:a>
+                    </jm:o>
+                  </jm:a>
+                  <jm:a n="tuning_trajectories">
+                    <jm:o>
+                      <jm:s n="id">fixture-retuning</jm:s>
+                      <jm:o n="start">
+                        <jm:num n="numerator">0</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:o n="end">
+                        <jm:num n="numerator">1</jm:num>
+                        <jm:num n="denominator">1</jm:num>
+                      </jm:o>
+                      <jm:s n="staff_id">voice</jm:s>
+                      <jm:num n="generator_start_cents">700.0</jm:num>
+                      <jm:num n="generator_end_cents">696.0</jm:num>
+                      <jm:s n="interpolation">cubic-bezier</jm:s>
+                      <jm:a n="control_points">
+                        <jm:o>
+                          <jm:num n="time">0.25</jm:num>
+                          <jm:num n="value_cents">699.0</jm:num>
+                        </jm:o>
+                        <jm:o>
+                          <jm:num n="time">0.75</jm:num>
+                          <jm:num n="value_cents">697.0</jm:num>
+                        </jm:o>
+                      </jm:a>
+                      <jm:s n="decision_id">select-fixture-retuning</jm:s>
+                    </jm:o>
+                  </jm:a>
+                </jm:o>
+                <jm:o n="validation_receipt">
+                  <jm:s n="schema">melopresto.melo-ready-validation.v1</jm:s>
+                  <jm:s n="package_sha256">66b269f1bb33eafba55b1534da77b2637e3975a3994c14fca31fdeb7b623909c</jm:s>
+                  <jm:s n="score_sha256">4a05d356115262412a2eb454908468c44464e080fbcff7b74685c9bb66317189</jm:s>
+                  <jm:num n="resources">1</jm:num>
+                  <jm:num n="note_events">9</jm:num>
+                  <jm:num n="melody_notes">9</jm:num>
+                  <jm:a n="checks">
+                    <jm:s>resource-digests</jm:s>
+                    <jm:s>exact-score-map</jm:s>
+                    <jm:s>melody-and-staff-links</jm:s>
+                    <jm:s>complete-schema</jm:s>
+                    <jm:s>decision-evidence</jm:s>
+                    <jm:s>candidate-history-replay</jm:s>
+                    <jm:s>selected-contexts</jm:s>
+                    <jm:s>harmonic-coverage</jm:s>
+                    <jm:s>kernel-derivation</jm:s>
+                    <jm:s>structural-context-identities</jm:s>
+                    <jm:s>selected-chord-names</jm:s>
+                  </jm:a>
+                  <jm:b n="ready">true</jm:b>
+                  <jm:b n="source_preserved">true</jm:b>
+                  <jm:o n="validation">
+                    <jm:o n="xsd">
+                      <jm:b n="passed">true</jm:b>
+                      <jm:s n="diagnostic">melo-synthetic-001.melo.musicxml: xsd validation passed</jm:s>
+                    </jm:o>
+                    <jm:o n="schematron">
+                      <jm:b n="passed">true</jm:b>
+                      <jm:s n="diagnostic">melo-synthetic-001.melo.musicxml: schematron validation passed</jm:s>
+                    </jm:o>
+                  </jm:o>
+                  <jm:o n="execution">
+                    <jm:s n="schema">melopresto.execution-identity.v1</jm:s>
+                    <jm:s n="kernel">927eea2da388d899b03235d57d14c139434e48267d03364873e4b42c97b32ad1</jm:s>
+                    <jm:s n="adapters">ef11a51704d989cda798ca8ddbefcd86fd9384a5f827390895eab0352da07f42</jm:s>
+                    <jm:s n="schemas">f840381e549fc9658abdb4f0c821b9cdb03d99885ef2a1651a57267cf76be02d</jm:s>
+                    <jm:s n="musicxml_validation">2afd1be7cb29e3bada55f77e5c6a398f088f6358143a365b3f8a0337fb64f3b8</jm:s>
+                    <jm:o n="runtime">
+                      <jm:s n="python">3.13.14</jm:s>
+                      <jm:s n="cargo">cargo 1.96.0 (30a34c682 2026-05-25)</jm:s>
+                      <jm:s n="rustc">rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: aarch64-apple-darwin
+release: 1.96.0
+LLVM version: 22.1.2</jm:s>
+                      <jm:s n="xmllint">xmllint: using libxml version 20913
+   compiled with: Threads Tree Output Push Reader Patterns Writer SAXv1 FTP HTTP DTDValid HTML Legacy C14N Catalog XPath XPointer XInclude ICU ISO8859X Unicode Regexps Automata Schemas Schematron Modules Debug Zlib</jm:s>
+                      <jm:o n="packages">
+                        <jm:s n="lxml">6.1.2</jm:s>
+                        <jm:s n="jsonschema">4.26.0</jm:s>
+                        <jm:s n="music21">10.5.0</jm:s>
+                        <jm:s n="mido">1.3.3</jm:s>
+                        <jm:s n="harte-library">0.4.5</jm:s>
+                        <jm:s n="lark">1.3.1</jm:s>
+                        <jm:s n="jams">0.3.5</jm:s>
+                        <jm:s n="pandas">3.0.5</jm:s>
+                        <jm:s n="mir_eval">0.8.2</jm:s>
+                        <jm:s n="sortedcontainers">2.4.0</jm:s>
+                      </jm:o>
+                    </jm:o>
+                  </jm:o>
+                  <jm:s n="cache_key">9c713cac2f00d0c356964df8dfe50ff3d51452d078b9ce04438b7a61ce4b8f3e</jm:s>
+                  <jm:s n="output_sha256">e0f3078688fd84f7ecad4150c9c0b304b21dab8b2ceb3c9c7ec176a64249c4d4</jm:s>
+                  <jm:a n="harmonies">
+                    <jm:o>
+                      <jm:s n="id">harmony:0</jm:s>
+                      <jm:s n="name">Do5</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:1</jm:s>
+                      <jm:s n="name">So7</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:2</jm:s>
+                      <jm:s n="name">Do5</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:3</jm:s>
+                      <jm:s n="name">La5</jm:s>
+                    </jm:o>
+                    <jm:o>
+                      <jm:s n="id">harmony:4</jm:s>
+                      <jm:s n="name">La5</jm:s>
+                    </jm:o>
+                  </jm:a>
+                  <jm:a n="extent_projections">
+                    <jm:o>
+                      <jm:s n="part">P1</jm:s>
+                      <jm:num n="staff">1</jm:num>
+                      <jm:a n="states">
+                        <jm:o>
+                          <jm:o n="at">
+                            <jm:num n="denominator">1</jm:num>
+                            <jm:num n="numerator">0</jm:num>
+                          </jm:o>
+                          <jm:o n="extent">
+                            <jm:o n="lower">
+                              <jm:num n="nGen">-2</jm:num>
+                              <jm:num n="nPer">1</jm:num>
+                            </jm:o>
+                            <jm:o n="upper">
+                              <jm:num n="nGen">2</jm:num>
+                              <jm:num n="nPer">0</jm:num>
+                            </jm:o>
+                          </jm:o>
+                          <jm:o n="pitches">
+                            <jm:o n="lower">
+                              <jm:num n="alter">0</jm:num>
+                              <jm:s n="anchor">explicit-reference</jm:s>
+                              <jm:num n="octave">4</jm:num>
+                              <jm:s n="step">C</jm:s>
+                            </jm:o>
+                            <jm:o n="upper">
+                              <jm:num n="alter">0</jm:num>
+                              <jm:s n="anchor">explicit-reference</jm:s>
+                              <jm:num n="octave">5</jm:num>
+                              <jm:s n="step">E</jm:s>
+                            </jm:o>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:o n="at">
+                            <jm:num n="denominator">2</jm:num>
+                            <jm:num n="numerator">3</jm:num>
+                          </jm:o>
+                          <jm:o n="extent">
+                            <jm:o n="lower">
+                              <jm:num n="nGen">1</jm:num>
+                              <jm:num n="nPer">0</jm:num>
+                            </jm:o>
+                            <jm:o n="upper">
+                              <jm:num n="nGen">1</jm:num>
+                              <jm:num n="nPer">0</jm:num>
+                            </jm:o>
+                          </jm:o>
+                          <jm:o n="pitches">
+                            <jm:o n="lower">
+                              <jm:num n="alter">0</jm:num>
+                              <jm:s n="anchor">explicit-reference</jm:s>
+                              <jm:num n="octave">4</jm:num>
+                              <jm:s n="step">A</jm:s>
+                            </jm:o>
+                            <jm:o n="upper">
+                              <jm:num n="alter">0</jm:num>
+                              <jm:s n="anchor">explicit-reference</jm:s>
+                              <jm:num n="octave">4</jm:num>
+                              <jm:s n="step">A</jm:s>
+                            </jm:o>
+                          </jm:o>
+                        </jm:o>
+                        <jm:o>
+                          <jm:o n="at">
+                            <jm:num n="denominator">1</jm:num>
+                            <jm:num n="numerator">2</jm:num>
+                          </jm:o>
+                          <jm:o n="extent">
+                            <jm:o n="lower">
+                              <jm:num n="nGen">1</jm:num>
+                              <jm:num n="nPer">-1</jm:num>
+                            </jm:o>
+                            <jm:o n="upper">
+                              <jm:num n="nGen">1</jm:num>
+                              <jm:num n="nPer">-1</jm:num>
+                            </jm:o>
+                          </jm:o>
+                          <jm:o n="pitches">
+                            <jm:o n="lower">
+                              <jm:num n="alter">0</jm:num>
+                              <jm:s n="anchor">explicit-reference</jm:s>
+                              <jm:num n="octave">4</jm:num>
+                              <jm:s n="step">D</jm:s>
+                            </jm:o>
+                            <jm:o n="upper">
+                              <jm:num n="alter">0</jm:num>
+                              <jm:s n="anchor">explicit-reference</jm:s>
+                              <jm:num n="octave">4</jm:num>
+                              <jm:s n="step">D</jm:s>
+                            </jm:o>
+                          </jm:o>
+                        </jm:o>
+                      </jm:a>
+                    </jm:o>
+                  </jm:a>
+                </jm:o>
+                <jm:s n="manifest_sha256">66b269f1bb33eafba55b1534da77b2637e3975a3994c14fca31fdeb7b623909c</jm:s>
+              </jm:o>
+            </jm:o>
+          </jm:work>
+          <jm:audit change="#change-1">
+            <jm:o>
+              <jm:s n="field">review_status</jm:s>
+              <jm:z n="prior_value"/>
+              <jm:s n="new_value">verified</jm:s>
+            </jm:o>
+          </jm:audit>
+          <jm:adjudication annot="#adj-1">
+            <jm:o>
+              <jm:s n="transition_id">melo-synthetic-001:transition:001</jm:s>
+              <jm:o n="source_analysis">
+                <jm:s n="line_or_event">L1: synthetic</jm:s>
+              </jm:o>
+              <jm:o n="source_location">
+                <jm:num n="measure">2</jm:num>
+                <jm:s n="beat">3</jm:s>
+                <jm:b n="mid_measure">true</jm:b>
+              </jm:o>
+              <jm:o n="output_location">
+                <jm:num n="measure">2</jm:num>
+                <jm:s n="beat">3</jm:s>
+                <jm:num n="displayed_bar">2</jm:num>
+                <jm:s n="pickup_convention">first measure number=1, implicit=False</jm:s>
+              </jm:o>
+              <jm:s n="offset_quarter_notes">6/1</jm:s>
+              <jm:s n="prior_state">C major</jm:s>
+              <jm:s n="proposed_state">A minor</jm:s>
+              <jm:s n="operational_action">state-change</jm:s>
+              <jm:b n="emitted_marker">true</jm:b>
+              <jm:a n="reasons">
+                <jm:s>pivot-region</jm:s>
+                <jm:s>synthetic</jm:s>
+              </jm:a>
+              <jm:num n="confidence">0.5</jm:num>
+              <jm:s n="ambiguity_class">pivot-region</jm:s>
+              <jm:b n="changed_from_frozen">false</jm:b>
+              <jm:b n="changed_from_earlier_research">false</jm:b>
+              <jm:z n="visual_review_receipt"/>
+              <jm:o n="musical_review">
+                <jm:s n="result">agree</jm:s>
+              </jm:o>
+              <jm:s n="future_focused_review_reason">synthetic fixture</jm:s>
+              <jm:a n="audit_history"/>
+            </jm:o>
+          </jm:adjudication>
+        </jm:review>
+      </jm:record>
+    </extMeta>
+    <revisionDesc>
+      <change isodate="2026-08-26" label="fixture-authoring" xml:id="change-1" resp="#resp-agent">
+        <changeDesc>
+          <p>authored as a synthetic adversarial fixture</p>
+        </changeDesc>
+      </change>
+      <change isodate="2026-09-14" label="melo-mei-generation" resp="#app-melo2mei" xml:id="change-gen">
+        <changeDesc>
+          <p>Generated by melo2mei 2.0.0 from the canonical MeloPresto MusicXML and structured review record.</p>
+        </changeDesc>
+      </change>
+    </revisionDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv label="Synthetic 001">
+        <score>
+          <scoreDef>
+            <meterSig count="4" unit="4"/>
+            <staffGrp symbol="bracket">
+              <staffDef n="1" lines="5" xml:id="sd-1" clef.shape="G" clef.line="2">
+                <label>Soprano</label>
+                <labelAbbr>S.</labelAbbr>
+                <keySig sig="0" mode="major"/>
+                <ambitus>
+                  <ambNote type="lowest" pname="c" oct="4"/>
+                  <ambNote type="highest" pname="e" oct="5"/>
+                </ambitus>
+              </staffDef>
+            </staffGrp>
+          </scoreDef>
+          <annot type="melo-tonic-ambit" class="#melo.ambit.tonic-centered" xml:id="amb-1">tonic-centered</annot>
+          <annot type="melo-melody-part" class="#melo.melody.soprano" xml:id="mel-1" plist="#sd-1">soprano</annot>
+          <annot type="melo-focused-review" xml:id="fr-1">
+            <p>synthetic fixture exercising every JiMS carrier</p>
+          </annot>
+          <section>
+            <measure n="1" xml:id="m-1">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="n-P1-1" pname="c" oct="4" dur="4">
+                    <verse n="1" label="melo-extend">
+                      <syl wordpos="i" con="d">Syn</syl>
+                    </verse>
+                  </note>
+                  <graceGrp grace="unacc">
+                    <note xml:id="n-P1-2" pname="d" oct="4" dur="8"/>
+                  </graceGrp>
+                  <note xml:id="n-P1-3" pname="e" oct="5" dur="4"/>
+                  <chord dur="2" xml:id="c-P1-4">
+                    <note xml:id="n-P1-4" pname="c" oct="4"/>
+                    <note xml:id="n-P1-5" pname="g" oct="4"/>
+                  </chord>
+                </layer>
+              </staff>
+              <harm type="melo-chord-name" xml:id="h-1" staff="1" startid="#n-P1-1">Do5</harm>
+              <harm type="melo-chord-name" xml:id="h-2" staff="1" tstamp="4.5">So7</harm>
+              <annot type="melo-tonal-state" staff="1" xml:id="st-P1-1" tstamp="1"/>
+            </measure>
+            <measure n="2" xml:id="m-2">
+              <staff n="1">
+                <layer n="1">
+                  <note xml:id="n-P1-6" pname="g" oct="4" dur="2">
+                    <verse n="1">
+                      <syl wordpos="t">thetic</syl>
+                    </verse>
+                  </note>
+                  <note xml:id="n-P1-7" pname="a" oct="4" dur="2"/>
+                </layer>
+              </staff>
+              <harm type="melo-chord-name" xml:id="h-3" staff="1" startid="#n-P1-6">Do5</harm>
+              <harm type="melo-chord-name" xml:id="h-4" staff="1" startid="#n-P1-7">La5</harm>
+              <annot type="melo-tonal-state" staff="1" xml:id="st-P1-2" tstamp="3"/>
+              <annot type="melo-adjudication" xml:id="adj-1" class="#melo.outcome.ambiguous" tstamp="3" resp="#resp-missing" plist="#st-P1-2">
+                <p>Synthetic ambiguous mid-bar transition with an emitted marker.</p>
+                <p>
+                  <ptr type="melo-evidence" target="fixtures/works/melo-synthetic-001.melo.musicxml#m2"/>
+                  <ptr type="melo-source-analysis" target="fixtures/works/melo-synthetic-001.analysis.txt"/>
+                </p>
+              </annot>
+            </measure>
+            <scoreDef>
+              <keySig sig="2s" mode="major"/>
+            </scoreDef>
+            <measure n="3" xml:id="m-3" right="end">
+              <staff n="1">
+                <layer n="1">
+                  <clef shape="F" line="4"/>
+                  <note xml:id="n-P1-8" pname="d" oct="4" dur="2"/>
+                  <clef shape="G" line="2"/>
+                  <note xml:id="n-P1-9" pname="d" oct="4" dur="2"/>
+                </layer>
+              </staff>
+              <fermata startid="#n-P1-9"/>
+              <harm type="melo-chord-name" xml:id="h-5" staff="1" startid="#n-P1-8">La5</harm>
+              <annot type="melo-tonal-state" staff="1" xml:id="st-P1-3" tstamp="1"/>
+              <tie xml:id="tie-1" startid="#n-P1-8" endid="#n-P1-9"/>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

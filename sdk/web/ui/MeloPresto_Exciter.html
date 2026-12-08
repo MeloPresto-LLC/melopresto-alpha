@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!--
+  MeloPresto Exciter — a MeloPresto-restyled reproduction of 2032's exciter definition.
+
+  WHAT THIS IS
+  ------------
+  A standalone, double-clickable component for the excitation parameters of
+  Dynamic Tonality 2032 (Prechtl & Milne), reproduced as a clean, reusable,
+  MeloPresto-styled control — faithful in BEHAVIOR, not in pixels. Style and
+  architecture follow the retired JiMS_TuningPanel.html prototype (no longer in the tree).
+
+  2032 source objects:
+    - ExciterType        (number 0..3; here 0->impact, 1->continuous, 2->mic)
+    - ImpactHardness     (pictslider 0..100)
+    - Bow{Attack,Decay,Sustain,Release}    (pictctrl ADSR)
+    - Noise{Attack,Decay,Sustain,Release}  (pictctrl ADSR)
+    - Continuous{Fade,Pitch,Q}             (pictsliders)
+    - p Mic              (live input subpatch; *~ gain, default unity)
+
+  RAW-2032-SCALAR STATE
+  ---------------------
+  Component state stores raw 2032 scalar values. Engine-side transforms live at
+  the engine boundary, NOT here:
+    - ADSR sustain (raw 0..200) -> engine multiplies by 0.005
+    - continuous_pitch          -> engine squares it for the noise centre freq
+    - [value, ramp] arrays      -> canonical state keeps only the leading scalar
+
+  This file intentionally touches none of the engine/build files and uses no
+  network, localStorage, fetch, or external CSS/JS/fonts.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeloPresto Exciter</title>
+
+<!-- ==== JUI kit (pasted verbatim from _Common_Conventions.md) ==== -->
+<style>
+:root{
+  --card:#fff; --ink:#1d2330; --muted:#6b7486; --line:#e3e7ef;
+  --accent:#3b6fe0; --accent-soft:#eaf0fd; --track:#eef1f7;
+  --major:#6f9bff; --minor:#ff8fb4; --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);
+  line-height:1.45;display:flex;justify-content:center;padding:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+  width:100%;max-width:560px}
+.panel h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.ctl{margin-bottom:13px}
+.ctl>label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.ctl .hint{color:var(--muted);font-weight:400;font-size:11px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;color:var(--ink);
+  padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.inline{display:flex;gap:10px}.inline .ctl{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:7px 4px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.readout{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+pre.state{margin:8px 0 0;background:#0f1422;color:#cfe0ff;border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:12px;overflow:auto}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;vertical-align:middle}
+</style>
+<script>
+const JUI = {
+  svg(tag, attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]); return e; },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  clone(v){ return typeof structuredClone==="function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)); },
+  scalar(v){ while(Array.isArray(v)) v = v.length ? v[0] : null; return v; }
+};
+</script>
+<!-- ==== end JUI kit ==== -->
+
+<!-- A few component-local layout helpers (no new globals; pure CSS). -->
+<style>
+.exciter .group{border:1px solid var(--line);border-radius:11px;padding:11px 12px 4px;margin-bottom:13px}
+.exciter .group>.glabel{font-size:11px;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.4px;margin:0 0 9px}
+.exciter .adsr{display:flex;gap:9px}
+.exciter .adsr .ctl{flex:1;margin-bottom:9px}
+.exciter .val{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;float:right}
+.exciter .modehint{font-size:11.5px;color:var(--muted);background:var(--accent-soft);
+  border-radius:9px;padding:9px 11px;margin-bottom:13px}
+.exciter [hidden]{display:none}
+</style>
+</head>
+<body>
+  <div class="panel exciter">
+    <h1>MeloPresto Exciter <span class="pill">2032 exciter · restyled</span></h1>
+    <p class="sub">Excitation source for the modal resonator — impact, continuous (bow + noise), or live mic. Only the active mode's controls are shown; inactive-mode values are preserved.</p>
+    <div id="exciterMount"></div>
+    <div class="readout">
+      <pre class="state" id="state"></pre>
+    </div>
+  </div>
+
+<!-- BEGIN MELO_COMPONENT_CLASS: MeloExciter -->
+<script>
+"use strict";
+/* ----------------------------------------------------------------------------
+   MeloExciter — mode-switched excitation control (impact / continuous / mic).
+
+   Owns every excitation parameter, including live input gain (mic_gain), which
+   belongs here rather than in Output. State is RAW 2032 scalars; engine-side
+   transforms (sustain * 0.005, continuous_pitch^2, [value, ramp] leading
+   scalar) are applied at the engine boundary, not in this UI.
+
+   Behavior (per Unit 02):
+     - Segmented mode control: impact | continuous | mic.
+     - Show only the active mode's controls; preserve inactive-mode state.
+     - Impact mode      -> Impact Softness (2032 source: ImpactHardness).
+     - Continuous mode  -> Bow ADSR, Noise ADSR, Continuous Fade/Pitch/Q.
+     - Mic mode         -> Mic Gain + a hint that live-audio setup is external.
+     - setState may update inactive-mode values without revealing that mode.
+---------------------------------------------------------------------------- */
+class MeloExciter {
+  static KEY = "exciter";
+  static OWNS = ["exciter.*"];
+
+  // Canonical neutral defaults for this slice (raw 2032 scalars).
+  static DEFAULTS = {
+    mode: "impact",
+    impact_hardness: 50,
+    bow:   { attack_ms: 15, decay_ms: 100, sustain: 141, release_ms: 500 },
+    noise: { attack_ms: 15, decay_ms: 100, sustain: 141, release_ms: 500 },
+    continuous_fade: 0,
+    continuous_pitch: 1,
+    continuous_q: 1,
+    mic_gain: 1
+  };
+
+  // mode <-> 2032 ExciterType integer. 0->impact, 1->continuous, 2->mic.
+  static MODES = ["impact", "continuous", "mic"];
+
+  // path -> { label, min, max, step, default, unit, source, help }
+  // Ranges taken from 2032.mxf UI objects (pictslider endpoints / pictctrl range).
+  static DESCRIPTOR = {
+    "mode":              { label: "Mode", source: "ExciterType",
+                           help: "0 impact · 1 continuous · 2 mic" },
+    "impact_hardness":   { label: "Impact Softness", min: 0, max: 100, step: 1, default: 50,
+                           unit: "", source: "ImpactHardness",
+                           help: "2032 source: ImpactHardness. Higher values lengthen and quiet the click, making the attack softer/darker." },
+
+    "bow.attack_ms":     { label: "Attack",  min: 0, max: 500, step: 1, default: 15,
+                           unit: "ms", source: "BowAttack" },
+    "bow.decay_ms":      { label: "Decay",   min: 0, max: 500, step: 1, default: 100,
+                           unit: "ms", source: "BowDecay" },
+    "bow.sustain":       { label: "Sustain", min: 0, max: 200, step: 1, default: 141,
+                           unit: "", source: "BowSustain",
+                           help: "Raw 2032 value 0..200; engine applies * 0.005." },
+    "bow.release_ms":    { label: "Release", min: 0, max: 500, step: 1, default: 500,
+                           unit: "ms", source: "BowRelease" },
+
+    "noise.attack_ms":   { label: "Attack",  min: 0, max: 500, step: 1, default: 15,
+                           unit: "ms", source: "NoiseAttack" },
+    "noise.decay_ms":    { label: "Decay",   min: 0, max: 500, step: 1, default: 100,
+                           unit: "ms", source: "NoiseDecay" },
+    "noise.sustain":     { label: "Sustain", min: 0, max: 200, step: 1, default: 141,
+                           unit: "", source: "NoiseSustain",
+                           help: "Raw 2032 value 0..200; engine applies * 0.005." },
+    "noise.release_ms":  { label: "Release", min: 0, max: 500, step: 1, default: 500,
+                           unit: "ms", source: "NoiseRelease" },
+
+    "continuous_fade":   { label: "Continuous Fade", min: 0, max: 100, step: 0.1, default: 0,
+                           unit: "", source: "ContinuousFade" },
+    // MeloPresto extension: 2032 pictslider draws endpoints 10..88, but canonical
+    // presets use values down to 1. We widen to 0..100 so no preset is clipped.
+    "continuous_pitch":  { label: "Continuous Pitch", min: 0, max: 100, step: 0.1, default: 1,
+                           unit: "", source: "ContinuousPitch (MeloPresto extension 0..100; 2032 UI approx. 10..88)",
+                           help: "Raw control; engine squares it for the noise centre freq. Values outside the 2032 UI range are MeloPresto extensions." },
+    "continuous_q":      { label: "Continuous Q", min: 1, max: 25, step: 0.1, default: 1,
+                           unit: "", source: "ContinuousQ" },
+    // MeloPresto extension: 2032 'p Mic' uses a bare *~ multiplier (no UI endpoints in
+    // the patch); unity = 1. 0..4 is the browser-panel input-gain range.
+    "mic_gain":          { label: "Mic Gain", min: 0, max: 4, step: 0.01, default: 1,
+                           unit: "x", source: "p Mic + MeloPresto browser input extension",
+                           help: "Live input gain (multiplier); 1 = unity. Browser mic enablement is a MeloPresto extension." }
+  };
+
+  // 2032 PascalCase field -> canonical path (secondary load path).
+  static SOURCE_MAP = {
+    ExciterType: "exciter.mode",
+    ImpactHardness: "exciter.impact_hardness",
+    BowAttack: "exciter.bow.attack_ms",
+    BowDecay: "exciter.bow.decay_ms",
+    BowSustain: "exciter.bow.sustain",
+    BowRelease: "exciter.bow.release_ms",
+    NoiseAttack: "exciter.noise.attack_ms",
+    NoiseDecay: "exciter.noise.decay_ms",
+    NoiseSustain: "exciter.noise.sustain",
+    NoiseRelease: "exciter.noise.release_ms",
+    ContinuousFade: "exciter.continuous_fade",
+    ContinuousPitch: "exciter.continuous_pitch",
+    ContinuousQ: "exciter.continuous_q"
+  };
+
+  constructor(mountEl, opts = {}) {
+    this.mount = mountEl;
+    this.listeners = [];
+    this.state = JUI.clone(MeloExciter.DEFAULTS);
+    if (opts.state) this._mergeKnown(opts.state, this.state);
+    this.inputs = {};
+    this._build();
+    this._syncInputs();
+    this._render();
+  }
+
+  // ---- public API -----------------------------------------------------------
+  getState() { return JUI.clone(this.state); }
+
+  setState(partial, options = {}) {
+    const { emit = false } = options;
+    if (partial && typeof partial === "object") this._mergeKnown(partial, this.state);
+    this._syncInputs();
+    this._render();
+    if (emit) this._emit();
+    return this;
+  }
+
+  onChange(fn) { if (typeof fn === "function") this.listeners.push(fn); return this; }
+
+  reset(options = {}) {
+    const { emit = true } = options;
+    this.state = JUI.clone(MeloExciter.DEFAULTS);
+    this._syncInputs();
+    this._render();
+    if (emit) this._emit();
+    return this;
+  }
+
+  // ---- merge / clamp ---------------------------------------------------------
+  // Deep-merges known keys only; clamps numerics to DESCRIPTOR; accepts the raw
+  // 2032 [value, ramp] form by taking its leading scalar.
+  _mergeKnown(src, dst) {
+    if (src == null || typeof src !== "object") return;
+    if ("mode" in src) {
+      const m = MeloExciter._coerceMode(src.mode);
+      if (m != null) dst.mode = m;
+    }
+    this._setNum(src, dst, "impact_hardness");
+    this._setNum(src, dst, "continuous_fade");
+    this._setNum(src, dst, "continuous_pitch");
+    this._setNum(src, dst, "continuous_q");
+    this._setNum(src, dst, "mic_gain");
+    for (const grp of ["bow", "noise"]) {
+      if (src[grp] && typeof src[grp] === "object") {
+        for (const k of ["attack_ms", "decay_ms", "sustain", "release_ms"]) {
+          this._setNum(src[grp], dst[grp], k, grp + "." + k);
+        }
+      }
+    }
+  }
+
+  _setNum(src, dst, key, descKey) {
+    if (!(key in src)) return;
+    let v = JUI.scalar(src[key]);          // tolerate [value, ramp]
+    v = Number(v);
+    if (!Number.isFinite(v)) return;
+    const d = MeloExciter.DESCRIPTOR[descKey || key];
+    if (d && d.min != null && d.max != null) v = JUI.clamp(v, d.min, d.max);
+    dst[key] = v;
+  }
+
+  static _coerceMode(m) {
+    if (typeof m === "number") {
+      const s = JUI.scalar(m);
+      return MeloExciter.MODES[s] || null;
+    }
+    if (Array.isArray(m)) return MeloExciter._coerceMode(JUI.scalar(m));
+    if (typeof m === "string") {
+      const lc = m.toLowerCase();
+      return MeloExciter.MODES.indexOf(lc) >= 0 ? lc : null;
+    }
+    return null;
+  }
+
+  // ---- DOM construction ------------------------------------------------------
+  _build() {
+    const D = MeloExciter.DESCRIPTOR;
+
+    // Mode segmented control
+    const modeCtl = document.createElement("div");
+    modeCtl.className = "ctl";
+    const modeLabel = document.createElement("label");
+    modeLabel.textContent = "Mode ";
+    const modeHint = document.createElement("span");
+    modeHint.className = "hint";
+    modeHint.textContent = "(excitation source)";
+    modeLabel.appendChild(modeHint);
+    const seg = document.createElement("div");
+    seg.className = "seg";
+    this._modeBtns = {};
+    MeloExciter.MODES.forEach((m) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.mode = m;
+      b.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+      b.setAttribute("aria-pressed", String(m === this.state.mode));
+      b.addEventListener("click", () => {
+        this.state.mode = m;
+        this._syncInputs();
+        this._render();
+        this._emit();
+      });
+      seg.appendChild(b);
+      this._modeBtns[m] = b;
+    });
+    modeCtl.appendChild(modeLabel);
+    modeCtl.appendChild(seg);
+    this.mount.appendChild(modeCtl);
+
+    // --- Impact panel ---
+    this.panelImpact = document.createElement("div");
+    this.panelImpact.appendChild(this._slider("impact_hardness", D["impact_hardness"]));
+
+    // --- Continuous panel (bow ADSR, noise ADSR, fade/pitch/q) ---
+    this.panelContinuous = document.createElement("div");
+    this.panelContinuous.appendChild(
+      this._adsrGroup("Bow envelope", "bow", D));
+    this.panelContinuous.appendChild(
+      this._adsrGroup("Noise envelope", "noise", D));
+    const cont = document.createElement("div");
+    cont.className = "group";
+    const cl = document.createElement("p");
+    cl.className = "glabel";
+    cl.textContent = "Continuous";
+    cont.appendChild(cl);
+    cont.appendChild(this._slider("continuous_fade", D["continuous_fade"]));
+    cont.appendChild(this._slider("continuous_pitch", D["continuous_pitch"]));
+    cont.appendChild(this._slider("continuous_q", D["continuous_q"]));
+    this.panelContinuous.appendChild(cont);
+
+    // --- Mic panel ---
+    this.panelMic = document.createElement("div");
+    const micNote = document.createElement("div");
+    micNote.className = "modehint";
+    micNote.textContent = "Live input mode. This component sets only the input gain; live-audio device routing and monitoring are configured outside this component.";
+    this.panelMic.appendChild(micNote);
+    this.panelMic.appendChild(this._slider("mic_gain", D["mic_gain"]));
+
+    this.mount.appendChild(this.panelImpact);
+    this.mount.appendChild(this.panelContinuous);
+    this.mount.appendChild(this.panelMic);
+  }
+
+  // Builds a labelled range+number control bound to a scalar state path.
+  _slider(path, d) {
+    const ctl = document.createElement("div");
+    ctl.className = "ctl";
+    const label = document.createElement("label");
+    label.textContent = d.label + " ";
+    if (d.help) {
+      const h = document.createElement("span");
+      h.className = "hint";
+      h.textContent = d.unit ? "(" + d.unit + ")" : "";
+      label.appendChild(h);
+    }
+    const val = document.createElement("span");
+    val.className = "val";
+    label.appendChild(val);
+
+    const range = document.createElement("input");
+    range.type = "range";
+    range.min = d.min; range.max = d.max; range.step = d.step;
+
+    const apply = (raw) => {
+      this._writePath(path, raw);
+      this._syncOne(path);
+      this._render();
+      this._emit();
+    };
+    range.addEventListener("input", () => apply(range.value));
+
+    ctl.appendChild(label);
+    ctl.appendChild(range);
+    this.inputs[path] = { range, val, d };
+    return ctl;
+  }
+
+  // Builds one ADSR row (attack/decay/sustain/release) for "bow" or "noise".
+  _adsrGroup(title, grp, D) {
+    const wrap = document.createElement("div");
+    wrap.className = "group";
+    const gl = document.createElement("p");
+    gl.className = "glabel";
+    gl.textContent = title;
+    wrap.appendChild(gl);
+    const row = document.createElement("div");
+    row.className = "adsr";
+    [["attack_ms", "A"], ["decay_ms", "D"], ["sustain", "S"], ["release_ms", "R"]].forEach(([k, letter]) => {
+      const path = grp + "." + k;
+      const d = D[path];
+      const ctl = document.createElement("div");
+      ctl.className = "ctl";
+      const label = document.createElement("label");
+      label.textContent = letter + " ";
+      const sub = document.createElement("span");
+      sub.className = "hint";
+      sub.textContent = d.unit ? "(" + d.unit + ")" : "";
+      label.appendChild(sub);
+      const val = document.createElement("span");
+      val.className = "val";
+      label.appendChild(val);
+      const range = document.createElement("input");
+      range.type = "range";
+      range.min = d.min; range.max = d.max; range.step = d.step;
+      range.addEventListener("input", () => {
+        this._writePath(path, range.value);
+        this._syncOne(path);
+        this._render();
+        this._emit();
+      });
+      ctl.appendChild(label);
+      ctl.appendChild(range);
+      row.appendChild(ctl);
+      this.inputs[path] = { range, val, d };
+    });
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  // ---- state path read/write -------------------------------------------------
+  _readPath(path) {
+    const parts = path.split(".");
+    let o = this.state;
+    for (const p of parts) { if (o == null) return undefined; o = o[p]; }
+    return o;
+  }
+
+  _writePath(path, raw) {
+    const d = MeloExciter.DESCRIPTOR[path];
+    let v = Number(JUI.scalar(raw));
+    if (!Number.isFinite(v)) return;
+    if (d && d.min != null && d.max != null) v = JUI.clamp(v, d.min, d.max);
+    const parts = path.split(".");
+    let o = this.state;
+    for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+    o[parts[parts.length - 1]] = v;
+  }
+
+  // ---- UI sync ---------------------------------------------------------------
+  _syncInputs() {
+    for (const path in this.inputs) this._syncOne(path);
+    // mode buttons
+    if (this._modeBtns) {
+      for (const m in this._modeBtns) {
+        this._modeBtns[m].setAttribute("aria-pressed", String(m === this.state.mode));
+      }
+    }
+  }
+
+  _syncOne(path) {
+    const slot = this.inputs[path];
+    if (!slot) return;
+    const v = this._readPath(path);
+    if (v == null) return;
+    slot.range.value = v;
+    const d = slot.d;
+    slot.val.textContent = (d.step && d.step < 1) ? Number(v).toFixed(2) : String(v);
+  }
+
+  // Show only the active mode's controls; inactive panels keep their DOM/state.
+  _render() {
+    if (this.panelImpact) this.panelImpact.hidden = this.state.mode !== "impact";
+    if (this.panelContinuous) this.panelContinuous.hidden = this.state.mode !== "continuous";
+    if (this.panelMic) this.panelMic.hidden = this.state.mode !== "mic";
+  }
+
+  _emit() {
+    const s = this.getState();
+    this.listeners.forEach((fn) => fn(s));
+  }
+}
+</script>
+<!-- END MELO_COMPONENT_CLASS: MeloExciter -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<script>
+"use strict";
+// Demo harness — one instance, wired to the JSON readout. The aggregator omits
+// this block and instantiates MeloExciter against its own mount.
+window.meloExciter = new MeloExciter(document.getElementById("exciterMount"))
+  .onChange((s) => {
+    document.getElementById("state").textContent =
+      JSON.stringify({ exciter: s }, null, 2);
+  });
+// Initial readout paint (constructor does not emit).
+document.getElementById("state").textContent =
+  JSON.stringify({ exciter: window.meloExciter.getState() }, null, 2);
+</script>
+<!-- END MELO_COMPONENT_DEMO -->
+</body>
+</html>

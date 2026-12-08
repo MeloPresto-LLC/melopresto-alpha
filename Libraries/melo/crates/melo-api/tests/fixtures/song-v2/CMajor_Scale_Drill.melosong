@@ -1,0 +1,31 @@
+{
+  "format_version": 2,
+  "song_id": "jims-prototype-cmajor-scale-001",
+  "title": "C Major Scale Drill",
+  "artist": "JiMS",
+  "duration_ms": 10200,
+  "tempo_bpm": 90,
+  "time_signature": [4, 4],
+  "key": "C",
+  "mode": "Do",
+  "license": "Public Domain",
+  "difficulty_levels": {
+    "easy": {
+      "notes": [
+        {"onset_ms": 0,     "duration_ms": 550,  "solfa": "Do", "octave": 0, "velocity": 90},
+        {"onset_ms": 667,   "duration_ms": 550,  "solfa": "Re", "octave": 0, "velocity": 90},
+        {"onset_ms": 1333,  "duration_ms": 550,  "solfa": "Mi", "octave": 0, "velocity": 90},
+        {"onset_ms": 2000,  "duration_ms": 550,  "solfa": "Fa", "octave": 0, "velocity": 90},
+        {"onset_ms": 2667,  "duration_ms": 550,  "solfa": "So", "octave": 0, "velocity": 90},
+        {"onset_ms": 3333,  "duration_ms": 550,  "solfa": "La", "octave": 0, "velocity": 90},
+        {"onset_ms": 4000,  "duration_ms": 1200, "solfa": "Ti", "octave": 0, "velocity": 110},
+        {"onset_ms": 5333,  "duration_ms": 550,  "solfa": "La", "octave": 0, "velocity": 90},
+        {"onset_ms": 6000,  "duration_ms": 550,  "solfa": "So", "octave": 0, "velocity": 90},
+        {"onset_ms": 6667,  "duration_ms": 550,  "solfa": "Fa", "octave": 0, "velocity": 90},
+        {"onset_ms": 7333,  "duration_ms": 550,  "solfa": "Mi", "octave": 0, "velocity": 90},
+        {"onset_ms": 8000,  "duration_ms": 550,  "solfa": "Re", "octave": 0, "velocity": 90},
+        {"onset_ms": 8667,  "duration_ms": 1500, "solfa": "Do", "octave": 0, "velocity": 110}
+      ]
+    }
+  }
+}

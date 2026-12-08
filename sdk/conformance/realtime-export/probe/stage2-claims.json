@@ -1,0 +1,517 @@
+{
+ "profiles": [
+  {
+   "profile_id": "six-sines-1-clap",
+   "display_name": "Six Sines 1 (CLAP)",
+   "route": "clap",
+   "plugin": {
+    "name": "Six Sines",
+    "version_prefix": "1.",
+    "measured_version": "1.2.0.18ecb36"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "clap_tuning_expression",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-six-sines",
+       "test": "c1_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "run": "clap-six-sines",
+       "test": "c3_key69_expr_plus50_at_1s",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": false,
+     "evidence": [
+      {
+       "run": "clap-six-sines",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "note_id",
+     "evidence": [
+      {
+       "run": "clap-six-sines",
+       "test": "c4_two_notes_same_key",
+       "window": "early",
+       "would_show": [
+        0.0,
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "surge-xt-1-clap",
+   "display_name": "Surge XT 1 (CLAP)",
+   "route": "clap",
+   "plugin": {
+    "name": "Surge XT",
+    "version_prefix": "1.",
+    "measured_version": "1.3.4"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "clap_tuning_expression",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "c1_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "run": "clap-surge-xt",
+       "test": "c3_key69_expr_plus50_at_1s",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "configuration_message",
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "k0_midi_mpe_as_loaded_2400",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 12,
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "k3_midi_mpe_range_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "k3_midi_mpe_range_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": false,
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "k1_midi_mpe_bend_before",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "note_id",
+     "evidence": [
+      {
+       "run": "clap-surge-xt",
+       "test": "c4_two_notes_same_key",
+       "window": "early",
+       "would_show": [
+        0.0,
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "dexed-1-clap",
+   "display_name": "Dexed 1 (CLAP)",
+   "route": "clap",
+   "plugin": {
+    "name": "Dexed",
+    "version_prefix": "1.",
+    "measured_version": "1.1.0"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "clap_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "clap-dexed",
+       "test": "c1_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      },
+      {
+       "run": "clap-dexed",
+       "test": "c3_key69_expr_plus50_at_1s",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k0_midi_mpe_as_loaded_2400",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "already_on",
+     "evidence": [
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k0_midi_mpe_as_loaded_2400",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 24,
+     "evidence": [
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": false,
+     "evidence": [
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k3_midi_mpe_range_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k1_midi_mpe_bend_before",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": false
+      },
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        25.0,
+        -15.6
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "evidence": [
+      {
+       "run": "clap-dexed-mpe",
+       "test": "k0_midi_mpe_as_loaded_2400",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "ob-xf-nightly-clap",
+   "display_name": "OB-Xf nightly (1.1, CLAP)",
+   "route": "clap",
+   "tolerance_cents": 5.0,
+   "plugin": {
+    "name": "OB-Xf",
+    "version_prefix": "1.1.",
+    "measured_version": "1.1.0.692 (nightly 2026-11-22, d5719be)"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "clap_tuning_expression",
+     "value": false,
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly",
+       "test": "c1_key69_expr_plus50_at_start",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      },
+      {
+       "run": "clap-ob-xf-nightly",
+       "test": "c3_key69_expr_plus50_at_1s",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_enable",
+     "value": "configuration_message",
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k0_midi_mpe_as_loaded_2400",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_semitones",
+     "value": 12,
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k3_midi_mpe_range_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mpe_pitch_bend_range_settable",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k3_midi_mpe_range_1200",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mpe_pitch_bend_follows_note_on",
+     "value": true,
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k1_midi_mpe_bend_before",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      },
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "note_identity",
+     "value": "channel_and_key",
+     "evidence": [
+      {
+       "run": "clap-ob-xf-nightly-mpe",
+       "test": "k2_midi_mpe_bend_after",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

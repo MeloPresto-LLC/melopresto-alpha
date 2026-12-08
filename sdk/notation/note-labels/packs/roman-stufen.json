@@ -1,0 +1,61 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "roman-stufen",
+  "display_name": "Roman Stufen",
+  "tradition": "German Stufentheorie-style Roman numerals",
+  "description": "Relative Roman-numeral scale-step labels keyed to MeloPresto m5.",
+  "language": "de",
+  "script": "Latn",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "♭♭IV",
+    "Du": "♭♭I",
+    "Su": "♭♭V",
+    "Ru": "♭♭II",
+    "Lu": "♭♭VI",
+    "Mu": "♭♭III",
+    "Tu": "♭♭VII",
+    "Fe": "♭IV",
+    "De": "♭I",
+    "Se": "♭V",
+    "Ra": "♭II",
+    "Le": "♭VI",
+    "Me": "♭III",
+    "Te": "♭VII",
+    "Fa": "IV",
+    "Do": "I",
+    "So": "V",
+    "Re": "II",
+    "La": "VI",
+    "Mi": "III",
+    "Ti": "VII",
+    "Fi": "♯IV",
+    "Di": "♯I",
+    "Si": "♯V",
+    "Ri": "♯II",
+    "Li": "♯VI",
+    "My": "♯III",
+    "Ty": "♯VII",
+    "Fy": "♯♯IV",
+    "Dy": "♯♯I",
+    "Sy": "♯♯V",
+    "Ry": "♯♯II",
+    "Ly": "♯♯VI",
+    "Mw": "♯♯III",
+    "Tw": "♯♯VII"
+  },
+  "source_notes": [
+    "Derived from the complete Stufentheorie table in Results_NoteNameResearch.md.",
+    "Research table used the old m5=+10 Di canonical reference; this pack keys that note class as Ty."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 6.4"
+  ]
+}

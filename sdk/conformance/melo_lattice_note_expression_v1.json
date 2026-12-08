@@ -1,0 +1,685 @@
+{
+  "encoding": "VST3 discrete-step: normalized = (coord - min) / step_count; coord = min + round(normalized * step_count); valueDesc.minimum = 0.0, valueDesc.maximum = 1.0, valueDesc.stepCount = step_count, flags = kIsOneShot | kIsAbsolute, unitId = -1",
+  "generated_by": "melo-vst3::lattice_note_expression_fixture_json (cargo run -p melo-vst3 --example lattice_note_expression_fixture)",
+  "nGen": {
+    "default_normalized": 0.5,
+    "max": 17,
+    "min": -17,
+    "name": "melo.note.nGen",
+    "rows": [
+      {
+        "coord": -17,
+        "normalized": 0.0
+      },
+      {
+        "coord": -16,
+        "normalized": 0.029411764705882353
+      },
+      {
+        "coord": -15,
+        "normalized": 0.058823529411764705
+      },
+      {
+        "coord": -14,
+        "normalized": 0.08823529411764706
+      },
+      {
+        "coord": -13,
+        "normalized": 0.11764705882352941
+      },
+      {
+        "coord": -12,
+        "normalized": 0.14705882352941177
+      },
+      {
+        "coord": -11,
+        "normalized": 0.17647058823529413
+      },
+      {
+        "coord": -10,
+        "normalized": 0.20588235294117646
+      },
+      {
+        "coord": -9,
+        "normalized": 0.23529411764705882
+      },
+      {
+        "coord": -8,
+        "normalized": 0.2647058823529412
+      },
+      {
+        "coord": -7,
+        "normalized": 0.29411764705882354
+      },
+      {
+        "coord": -6,
+        "normalized": 0.3235294117647059
+      },
+      {
+        "coord": -5,
+        "normalized": 0.35294117647058826
+      },
+      {
+        "coord": -4,
+        "normalized": 0.38235294117647056
+      },
+      {
+        "coord": -3,
+        "normalized": 0.4117647058823529
+      },
+      {
+        "coord": -2,
+        "normalized": 0.4411764705882353
+      },
+      {
+        "coord": -1,
+        "normalized": 0.47058823529411764
+      },
+      {
+        "coord": 0,
+        "normalized": 0.5
+      },
+      {
+        "coord": 1,
+        "normalized": 0.5294117647058824
+      },
+      {
+        "coord": 2,
+        "normalized": 0.5588235294117647
+      },
+      {
+        "coord": 3,
+        "normalized": 0.5882352941176471
+      },
+      {
+        "coord": 4,
+        "normalized": 0.6176470588235294
+      },
+      {
+        "coord": 5,
+        "normalized": 0.6470588235294118
+      },
+      {
+        "coord": 6,
+        "normalized": 0.6764705882352942
+      },
+      {
+        "coord": 7,
+        "normalized": 0.7058823529411765
+      },
+      {
+        "coord": 8,
+        "normalized": 0.7352941176470589
+      },
+      {
+        "coord": 9,
+        "normalized": 0.7647058823529411
+      },
+      {
+        "coord": 10,
+        "normalized": 0.7941176470588235
+      },
+      {
+        "coord": 11,
+        "normalized": 0.8235294117647058
+      },
+      {
+        "coord": 12,
+        "normalized": 0.8529411764705882
+      },
+      {
+        "coord": 13,
+        "normalized": 0.8823529411764706
+      },
+      {
+        "coord": 14,
+        "normalized": 0.9117647058823529
+      },
+      {
+        "coord": 15,
+        "normalized": 0.9411764705882353
+      },
+      {
+        "coord": 16,
+        "normalized": 0.9705882352941176
+      },
+      {
+        "coord": 17,
+        "normalized": 1.0
+      }
+    ],
+    "step_count": 34,
+    "type_id": 100001,
+    "type_id_hex": "0x000186A1"
+  },
+  "nPer": {
+    "default_normalized": 0.5039370078740157,
+    "max": 63,
+    "min": -64,
+    "name": "melo.note.nPer",
+    "rows": [
+      {
+        "coord": -64,
+        "normalized": 0.0
+      },
+      {
+        "coord": -63,
+        "normalized": 0.007874015748031496
+      },
+      {
+        "coord": -62,
+        "normalized": 0.015748031496062992
+      },
+      {
+        "coord": -61,
+        "normalized": 0.023622047244094488
+      },
+      {
+        "coord": -60,
+        "normalized": 0.031496062992125984
+      },
+      {
+        "coord": -59,
+        "normalized": 0.03937007874015748
+      },
+      {
+        "coord": -58,
+        "normalized": 0.047244094488188976
+      },
+      {
+        "coord": -57,
+        "normalized": 0.05511811023622047
+      },
+      {
+        "coord": -56,
+        "normalized": 0.06299212598425197
+      },
+      {
+        "coord": -55,
+        "normalized": 0.07086614173228346
+      },
+      {
+        "coord": -54,
+        "normalized": 0.07874015748031496
+      },
+      {
+        "coord": -53,
+        "normalized": 0.08661417322834646
+      },
+      {
+        "coord": -52,
+        "normalized": 0.09448818897637795
+      },
+      {
+        "coord": -51,
+        "normalized": 0.10236220472440945
+      },
+      {
+        "coord": -50,
+        "normalized": 0.11023622047244094
+      },
+      {
+        "coord": -49,
+        "normalized": 0.11811023622047244
+      },
+      {
+        "coord": -48,
+        "normalized": 0.12598425196850394
+      },
+      {
+        "coord": -47,
+        "normalized": 0.13385826771653545
+      },
+      {
+        "coord": -46,
+        "normalized": 0.14173228346456693
+      },
+      {
+        "coord": -45,
+        "normalized": 0.14960629921259844
+      },
+      {
+        "coord": -44,
+        "normalized": 0.15748031496062992
+      },
+      {
+        "coord": -43,
+        "normalized": 0.16535433070866143
+      },
+      {
+        "coord": -42,
+        "normalized": 0.1732283464566929
+      },
+      {
+        "coord": -41,
+        "normalized": 0.18110236220472442
+      },
+      {
+        "coord": -40,
+        "normalized": 0.1889763779527559
+      },
+      {
+        "coord": -39,
+        "normalized": 0.1968503937007874
+      },
+      {
+        "coord": -38,
+        "normalized": 0.2047244094488189
+      },
+      {
+        "coord": -37,
+        "normalized": 0.2125984251968504
+      },
+      {
+        "coord": -36,
+        "normalized": 0.2204724409448819
+      },
+      {
+        "coord": -35,
+        "normalized": 0.2283464566929134
+      },
+      {
+        "coord": -34,
+        "normalized": 0.23622047244094488
+      },
+      {
+        "coord": -33,
+        "normalized": 0.2440944881889764
+      },
+      {
+        "coord": -32,
+        "normalized": 0.25196850393700787
+      },
+      {
+        "coord": -31,
+        "normalized": 0.25984251968503935
+      },
+      {
+        "coord": -30,
+        "normalized": 0.2677165354330709
+      },
+      {
+        "coord": -29,
+        "normalized": 0.2755905511811024
+      },
+      {
+        "coord": -28,
+        "normalized": 0.28346456692913385
+      },
+      {
+        "coord": -27,
+        "normalized": 0.29133858267716534
+      },
+      {
+        "coord": -26,
+        "normalized": 0.2992125984251969
+      },
+      {
+        "coord": -25,
+        "normalized": 0.30708661417322836
+      },
+      {
+        "coord": -24,
+        "normalized": 0.31496062992125984
+      },
+      {
+        "coord": -23,
+        "normalized": 0.3228346456692913
+      },
+      {
+        "coord": -22,
+        "normalized": 0.33070866141732286
+      },
+      {
+        "coord": -21,
+        "normalized": 0.33858267716535434
+      },
+      {
+        "coord": -20,
+        "normalized": 0.3464566929133858
+      },
+      {
+        "coord": -19,
+        "normalized": 0.3543307086614173
+      },
+      {
+        "coord": -18,
+        "normalized": 0.36220472440944884
+      },
+      {
+        "coord": -17,
+        "normalized": 0.3700787401574803
+      },
+      {
+        "coord": -16,
+        "normalized": 0.3779527559055118
+      },
+      {
+        "coord": -15,
+        "normalized": 0.3858267716535433
+      },
+      {
+        "coord": -14,
+        "normalized": 0.3937007874015748
+      },
+      {
+        "coord": -13,
+        "normalized": 0.4015748031496063
+      },
+      {
+        "coord": -12,
+        "normalized": 0.4094488188976378
+      },
+      {
+        "coord": -11,
+        "normalized": 0.41732283464566927
+      },
+      {
+        "coord": -10,
+        "normalized": 0.4251968503937008
+      },
+      {
+        "coord": -9,
+        "normalized": 0.4330708661417323
+      },
+      {
+        "coord": -8,
+        "normalized": 0.4409448818897638
+      },
+      {
+        "coord": -7,
+        "normalized": 0.44881889763779526
+      },
+      {
+        "coord": -6,
+        "normalized": 0.4566929133858268
+      },
+      {
+        "coord": -5,
+        "normalized": 0.4645669291338583
+      },
+      {
+        "coord": -4,
+        "normalized": 0.47244094488188976
+      },
+      {
+        "coord": -3,
+        "normalized": 0.48031496062992124
+      },
+      {
+        "coord": -2,
+        "normalized": 0.4881889763779528
+      },
+      {
+        "coord": -1,
+        "normalized": 0.49606299212598426
+      },
+      {
+        "coord": 0,
+        "normalized": 0.5039370078740157
+      },
+      {
+        "coord": 1,
+        "normalized": 0.5118110236220472
+      },
+      {
+        "coord": 2,
+        "normalized": 0.5196850393700787
+      },
+      {
+        "coord": 3,
+        "normalized": 0.5275590551181102
+      },
+      {
+        "coord": 4,
+        "normalized": 0.5354330708661418
+      },
+      {
+        "coord": 5,
+        "normalized": 0.5433070866141733
+      },
+      {
+        "coord": 6,
+        "normalized": 0.5511811023622047
+      },
+      {
+        "coord": 7,
+        "normalized": 0.5590551181102362
+      },
+      {
+        "coord": 8,
+        "normalized": 0.5669291338582677
+      },
+      {
+        "coord": 9,
+        "normalized": 0.5748031496062992
+      },
+      {
+        "coord": 10,
+        "normalized": 0.5826771653543307
+      },
+      {
+        "coord": 11,
+        "normalized": 0.5905511811023622
+      },
+      {
+        "coord": 12,
+        "normalized": 0.5984251968503937
+      },
+      {
+        "coord": 13,
+        "normalized": 0.6062992125984252
+      },
+      {
+        "coord": 14,
+        "normalized": 0.6141732283464567
+      },
+      {
+        "coord": 15,
+        "normalized": 0.6220472440944882
+      },
+      {
+        "coord": 16,
+        "normalized": 0.6299212598425197
+      },
+      {
+        "coord": 17,
+        "normalized": 0.6377952755905512
+      },
+      {
+        "coord": 18,
+        "normalized": 0.6456692913385826
+      },
+      {
+        "coord": 19,
+        "normalized": 0.6535433070866141
+      },
+      {
+        "coord": 20,
+        "normalized": 0.6614173228346457
+      },
+      {
+        "coord": 21,
+        "normalized": 0.6692913385826772
+      },
+      {
+        "coord": 22,
+        "normalized": 0.6771653543307087
+      },
+      {
+        "coord": 23,
+        "normalized": 0.6850393700787402
+      },
+      {
+        "coord": 24,
+        "normalized": 0.6929133858267716
+      },
+      {
+        "coord": 25,
+        "normalized": 0.7007874015748031
+      },
+      {
+        "coord": 26,
+        "normalized": 0.7086614173228346
+      },
+      {
+        "coord": 27,
+        "normalized": 0.7165354330708661
+      },
+      {
+        "coord": 28,
+        "normalized": 0.7244094488188977
+      },
+      {
+        "coord": 29,
+        "normalized": 0.7322834645669292
+      },
+      {
+        "coord": 30,
+        "normalized": 0.7401574803149606
+      },
+      {
+        "coord": 31,
+        "normalized": 0.7480314960629921
+      },
+      {
+        "coord": 32,
+        "normalized": 0.7559055118110236
+      },
+      {
+        "coord": 33,
+        "normalized": 0.7637795275590551
+      },
+      {
+        "coord": 34,
+        "normalized": 0.7716535433070866
+      },
+      {
+        "coord": 35,
+        "normalized": 0.7795275590551181
+      },
+      {
+        "coord": 36,
+        "normalized": 0.7874015748031497
+      },
+      {
+        "coord": 37,
+        "normalized": 0.7952755905511811
+      },
+      {
+        "coord": 38,
+        "normalized": 0.8031496062992126
+      },
+      {
+        "coord": 39,
+        "normalized": 0.8110236220472441
+      },
+      {
+        "coord": 40,
+        "normalized": 0.8188976377952756
+      },
+      {
+        "coord": 41,
+        "normalized": 0.8267716535433071
+      },
+      {
+        "coord": 42,
+        "normalized": 0.8346456692913385
+      },
+      {
+        "coord": 43,
+        "normalized": 0.84251968503937
+      },
+      {
+        "coord": 44,
+        "normalized": 0.8503937007874016
+      },
+      {
+        "coord": 45,
+        "normalized": 0.8582677165354331
+      },
+      {
+        "coord": 46,
+        "normalized": 0.8661417322834646
+      },
+      {
+        "coord": 47,
+        "normalized": 0.8740157480314961
+      },
+      {
+        "coord": 48,
+        "normalized": 0.8818897637795275
+      },
+      {
+        "coord": 49,
+        "normalized": 0.889763779527559
+      },
+      {
+        "coord": 50,
+        "normalized": 0.8976377952755905
+      },
+      {
+        "coord": 51,
+        "normalized": 0.905511811023622
+      },
+      {
+        "coord": 52,
+        "normalized": 0.9133858267716536
+      },
+      {
+        "coord": 53,
+        "normalized": 0.9212598425196851
+      },
+      {
+        "coord": 54,
+        "normalized": 0.9291338582677166
+      },
+      {
+        "coord": 55,
+        "normalized": 0.937007874015748
+      },
+      {
+        "coord": 56,
+        "normalized": 0.9448818897637795
+      },
+      {
+        "coord": 57,
+        "normalized": 0.952755905511811
+      },
+      {
+        "coord": 58,
+        "normalized": 0.9606299212598425
+      },
+      {
+        "coord": 59,
+        "normalized": 0.968503937007874
+      },
+      {
+        "coord": 60,
+        "normalized": 0.9763779527559056
+      },
+      {
+        "coord": 61,
+        "normalized": 0.984251968503937
+      },
+      {
+        "coord": 62,
+        "normalized": 0.9921259842519685
+      },
+      {
+        "coord": 63,
+        "normalized": 1.0
+      }
+    ],
+    "step_count": 127,
+    "type_id": 100000,
+    "type_id_hex": "0x000186A0"
+  },
+  "reject": {
+    "non_finite": true,
+    "outside_unit_interval": true,
+    "partial_pair": "a note receiving only one of the two types carries no lattice identity",
+    "step_tolerance": 1e-6
+  },
+  "schema": "melo.lattice-note-expression.v1"
+}

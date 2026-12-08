@@ -1,0 +1,5 @@
+/target/
+/build/
+/assets/generated-bank.json
+!/assets/sources/
+!/assets/sources/*

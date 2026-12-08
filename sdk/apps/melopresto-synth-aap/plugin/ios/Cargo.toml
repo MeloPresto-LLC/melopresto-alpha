@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "melopresto-instruments-ios"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+melopresto-synth-aap = { path = ".." }
+
+[dev-dependencies]
+melo-synth-bridge = { path = "../../../../../Libraries/melo/crates/melo-synth-bridge" }

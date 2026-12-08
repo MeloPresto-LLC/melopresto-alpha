@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MeloPresto analysis controlled vocabulary v1 - SOURCE.
+  This is the declared taxonomy every MeloPresto MEI instance embeds in its
+  encodingDesc/classDecls (tools/melomei/meiwrite.py emits it; the Schematron
+  requires adjudication classes to resolve into it). Category identifiers are
+  stable; extend by adding categories, never by renaming.
+-->
+<taxonomy xmlns="http://www.music-encoding.org/ns/mei" xml:id="melo.taxonomy">
+  <bibl>MeloPresto analysis controlled vocabulary v1</bibl>
+  <category xml:id="melo.outcome">
+    <label>Modulation-versus-tonicization adjudication outcome</label>
+    <category xml:id="melo.outcome.modulation"><label>modulation</label></category>
+    <category xml:id="melo.outcome.tonicization"><label>tonicization</label></category>
+    <category xml:id="melo.outcome.ambiguous"><label>ambiguous</label></category>
+    <category xml:id="melo.outcome.insufficient-evidence"><label>insufficient-evidence</label></category>
+  </category>
+  <category xml:id="melo.ambit">
+    <label>Work-level tonic ambit (a melody characteristic, not a staff range)</label>
+    <category xml:id="melo.ambit.tonic-bounded"><label>tonic-bounded</label></category>
+    <category xml:id="melo.ambit.tonic-centered"><label>tonic-centered</label></category>
+  </category>
+  <category xml:id="melo.melody">
+    <label>SATB melody-part designation</label>
+    <category xml:id="melo.melody.soprano"><label>soprano</label></category>
+    <category xml:id="melo.melody.alto"><label>alto</label></category>
+    <category xml:id="melo.melody.tenor"><label>tenor</label></category>
+    <category xml:id="melo.melody.bass"><label>bass</label></category>
+  </category>
+  <category xml:id="melo.ambiguity">
+    <label>Ambiguity classification for uncertain adjudications</label>
+    <category xml:id="melo.ambiguity.short-tonicization-vs-brief-modulation"><label>short-tonicization-vs-brief-modulation</label></category>
+    <category xml:id="melo.ambiguity.pivot-region"><label>pivot-region</label></category>
+    <category xml:id="melo.ambiguity.conflicting-cadence-evidence"><label>conflicting-cadence-evidence</label></category>
+    <category xml:id="melo.ambiguity.insufficient-context"><label>insufficient-context</label></category>
+  </category>
+</taxonomy>

@@ -1,0 +1,25 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "dexed-1",
+  "display_name": "Dexed 1",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "Dexed", "firmware_prefix": "1.", "route_prefix": "vst3"},
+  "facts": [
+    {"domain": "protocols", "key": "vst3_note_events", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed.measured.json#t0_key69_plain"},
+    {"domain": "microtuning", "key": "vst3_note_on_tuning", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed.measured.json#t1_key69_noteon_tuning_plus50"},
+    {"domain": "microtuning", "key": "vst3_tuning_expression", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed.measured.json#t3_key69_expr_plus50_at_start"},
+    {"domain": "microtuning", "key": "mpe", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mpe_enable", "value": "already_on", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed_delay_no_mcm.measured.json#d1_bend_1_samples_after_note_on"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 24, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_settable", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed_mpe.measured.json#m3_mpe_range_set_to_1200"},
+    {"domain": "ordering", "key": "mpe_pitch_bend_follows_note_on", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed_mpe.measured.json#m1_mpe_bend_before_note; sdk/conformance/realtime-export/results/stage1-probe/dexed_delay_no_mcm.measured.json#d0_bend_0_samples_after_note_on; sdk/conformance/realtime-export/results/stage1-probe/dexed_delay_no_mcm.measured.json#d1_bend_1_samples_after_note_on"},
+    {"domain": "ordering", "key": "note_identity", "value": "channel_and_key", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/dexed_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mts_esp_client", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/dexed-mts.measured.json#s1_mts_all_keys_plus50; sdk/conformance/realtime-export/results/stage4-probe/dexed-mts.measured.json#s3_mts_one_key_minus31; sdk/conformance/realtime-export/results/stage4-e2e.json#dexed-1/natural_note"},
+    {"domain": "microtuning", "key": "mts_esp_held_note_follows", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/dexed-mts.measured.json#s2_mts_held_note_retuned; sdk/conformance/realtime-export/results/stage4-e2e.json#dexed-1/held_note_after_change"},
+    {"domain": "microtuning", "key": "mts_esp_per_channel", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/dexed-mts.measured.json#s4_mts_two_channels_two_tunings; sdk/conformance/realtime-export/results/stage4-probe/dexed-mts.measured.json#s7_mts_one_channel_table; sdk/conformance/realtime-export/results/stage4-e2e.json#dexed-1/sharp_and_flat_on_one_key"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage1-facts.json#dexed-1", "sdk/conformance/realtime-export/results/stage1-e2e.json#dexed-1", "sdk/conformance/realtime-export/results/stage4-facts.json#dexed-1"]
+}

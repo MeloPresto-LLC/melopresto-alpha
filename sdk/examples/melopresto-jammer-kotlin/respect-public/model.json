@@ -1,0 +1,10 @@
+{
+  "application_id": "com.melopresto.jammer",
+  "descriptor_identifier": "https://melopresto.com/canapps/melopresto-jammer",
+  "title": "MeloPresto™ Jammer",
+  "lesson_identifier_root": "https://melopresto.com/lessons/melopresto-jammer",
+  "lesson_source_root": "../../../../Songs",
+  "lesson_filename_pattern": "*.melosong",
+  "lesson_media_type": "application/vnd.jims.jimsong+json",
+  "launch_path_prefix": "/melopresto-jammer/launch/"
+}

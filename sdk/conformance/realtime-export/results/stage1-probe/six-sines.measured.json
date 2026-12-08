@@ -1,0 +1,239 @@
+{
+ "name": "Six Sines",
+ "vendor": "BaconPaul",
+ "sdk_version": "VST 3.8.0",
+ "has_note_expression_controller": true,
+ "note_expressions": [
+  {
+   "type_id": 1,
+   "title": "Panorama",
+   "min": 0.0,
+   "max": 1.0,
+   "steps": 0
+  },
+  {
+   "type_id": 2,
+   "title": "Tuning",
+   "min": 0.0,
+   "max": 1.0,
+   "steps": 0
+  }
+ ],
+ "has_midi_mapping": true,
+ "sample_rate": 48000,
+ "plugin_file": "Six Sines.vst3",
+ "measured": [
+  {
+   "name": "t0_key69_plain",
+   "what": "note-on key 69, tuning field 0",
+   "peak": 0.166768,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.999,
+     "cents_from_key": -0.01
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.999,
+     "cents_from_key": -0.01
+    }
+   ]
+  },
+  {
+   "name": "t1_key69_noteon_tuning_plus50",
+   "what": "note-on key 69, tuning field +50 cents",
+   "peak": 0.166808,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.893,
+     "cents_from_key": 50.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.893,
+     "cents_from_key": 50.0
+    }
+   ]
+  },
+  {
+   "name": "t2_key69_noteon_tuning_minus31",
+   "what": "note-on key 69, tuning field -31.2 cents",
+   "peak": 0.166681,
+   "early_0.3_0.9s": [
+    {
+     "hz": 432.141,
+     "cents_from_key": -31.2
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 432.141,
+     "cents_from_key": -31.2
+    }
+   ]
+  },
+  {
+   "name": "t3_key69_expr_plus50_at_start",
+   "what": "note-on key 69, tuning 0, tuning note expression +50 cents at the note-on offset",
+   "peak": 0.166808,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.893,
+     "cents_from_key": 50.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.893,
+     "cents_from_key": 50.0
+    }
+   ]
+  },
+  {
+   "name": "t4_key69_expr_plus50_at_1s",
+   "what": "note-on key 69, tuning 0, tuning note expression +50 cents at 1.0 s (held-note retune)",
+   "peak": 0.166768,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.999,
+     "cents_from_key": -0.01
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.893,
+     "cents_from_key": 50.0
+    }
+   ]
+  },
+  {
+   "name": "t5_key69_both_plus50_plus20",
+   "what": "note-on key 69, tuning field +50, plus tuning note expression +20 at the note-on offset",
+   "peak": 0.166787,
+   "early_0.3_0.9s": [
+    {
+     "hz": 445.113,
+     "cents_from_key": 20.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 445.113,
+     "cents_from_key": 20.0
+    }
+   ]
+  },
+  {
+   "name": "t6_key60_plain",
+   "what": "note-on key 60, tuning field 0",
+   "peak": 0.164984,
+   "early_0.3_0.9s": [
+    {
+     "hz": 261.624,
+     "cents_from_key": -0.01
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 261.624,
+     "cents_from_key": -0.01
+    }
+   ]
+  },
+  {
+   "name": "t7_two_notes_same_key",
+   "what": "two note-ons on key 69 with different note ids: tuning 0 and +50 cents (same key, two pitches)",
+   "peak": 0.33282,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.0,
+     "cents_from_key": 0.0
+    },
+    {
+     "hz": 452.891,
+     "cents_from_key": 49.99
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.998,
+     "cents_from_key": -0.01
+    },
+    {
+     "hz": 452.894,
+     "cents_from_key": 50.0
+    }
+   ]
+  },
+  {
+   "name": "t8_key69_pitchbend_0p75",
+   "what": "note-on key 69 channel 0, MIDI pitch bend at three quarters (via the plug-in's MIDI mapping) from 0.02 s",
+   "peak": 0.166802,
+   "early_0.3_0.9s": [
+    {
+     "hz": 466.157,
+     "cents_from_key": 99.98
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 466.157,
+     "cents_from_key": 99.98
+    }
+   ]
+  },
+  {
+   "name": "t9_two_channels_two_bends",
+   "what": "key 69 on channel 1 with bend 0.5 (none) and key 69 on channel 2 with bend 0.75, both held (per-channel pitch test)",
+   "peak": 0.333603,
+   "early_0.3_0.9s": [
+    {
+     "hz": 466.157,
+     "cents_from_key": 99.98
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 466.157,
+     "cents_from_key": 99.98
+    }
+   ]
+  },
+  {
+   "name": "m1_mpe_bend_before_note",
+   "what": "MPE switched on by message; key 69 on member channel 1 bent +50 cents and key 69 on member channel 2 bent -31.2 cents, bends sent BEFORE the note-ons",
+   "peak": 0.333525,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.664,
+     "cents_from_key": -1.32
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.664,
+     "cents_from_key": -1.32
+    }
+   ]
+  },
+  {
+   "name": "m2_mpe_bend_after_note",
+   "what": "MPE still on; same two notes, bends reset first, then sent 20 ms AFTER the note-ons",
+   "peak": 0.333535,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.664,
+     "cents_from_key": -1.32
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.664,
+     "cents_from_key": -1.32
+    }
+   ]
+  }
+ ]
+}

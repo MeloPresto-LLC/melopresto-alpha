@@ -1,0 +1,995 @@
+{
+  "verifier": "sdk/conformance/realtime-export/probe/run_score_e2e.py",
+  "generator_cents": 696.5784284662086,
+  "mscore_sha256": "cacbae4a5006fe2d2c83dba9c528db8d106b9f62e961863a0d81bbb9ce41b474",
+  "runs": 3,
+  "passed": 4,
+  "failed": 0,
+  "absent": 0,
+  "plugins": [
+    {
+      "profile_id": "six-sines-1-clap",
+      "resource_id": "org.baconpaul.six-sines",
+      "plugin_file": "Six Sines.clap",
+      "tolerance_cents": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "export_exit": 0,
+          "selection": {
+            "mode": "2",
+            "transport": "1",
+            "profile": "six-sines-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.69
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -0.01
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.26
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -23.95,
+                17.1
+              ],
+              "ok": true,
+              "partial": 3
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.8
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 2,
+          "export_exit": 0,
+          "selection": {
+            "mode": "2",
+            "transport": "1",
+            "profile": "six-sines-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.69
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -0.01
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.26
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -23.95,
+                17.1
+              ],
+              "ok": true,
+              "partial": 3
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.8
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 3,
+          "export_exit": 0,
+          "selection": {
+            "mode": "2",
+            "transport": "1",
+            "profile": "six-sines-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.69
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -0.01
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.26
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -23.95,
+                17.1
+              ],
+              "ok": true,
+              "partial": 3
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.8
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        }
+      ],
+      "plugin_sha256": "8d1d88cf9919ceb49f848d1a9d97bca74eda7dcafacc791577a68798c0f01f30",
+      "resource_meta": {
+        "attributes": {
+          "categories": "Instrument",
+          "clapName": "Six Sines",
+          "clapVersion": "1.2.0.18ecb36"
+        },
+        "hasNativeEditorSupport": true,
+        "id": "org.baconpaul.six-sines",
+        "type": "clap_plugin",
+        "vendor": "BaconPaul"
+      },
+      "status": "passed"
+    },
+    {
+      "profile_id": "surge-xt-1-clap",
+      "resource_id": "org.surge-synth-team.surge-xt",
+      "plugin_file": "Surge XT.clap",
+      "tolerance_cents": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "export_exit": 0,
+          "selection": {
+            "mode": "2",
+            "transport": "1",
+            "profile": "surge-xt-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.69
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                0.0
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.27
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -23.95,
+                17.11
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.79
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 2,
+          "export_exit": 0,
+          "selection": {
+            "mode": "2",
+            "transport": "1",
+            "profile": "surge-xt-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.69
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                0.0
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.27
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -23.95,
+                17.11
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.79
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 3,
+          "export_exit": 0,
+          "selection": {
+            "mode": "2",
+            "transport": "1",
+            "profile": "surge-xt-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.69
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                0.0
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.27
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -23.95,
+                17.11
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.79
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        }
+      ],
+      "plugin_sha256": "c5f212ee6d40f4541e9620899397808aad34c8cb782b6048e3d62858385d9aa5",
+      "resource_meta": {
+        "attributes": {
+          "categories": "Instrument",
+          "clapName": "Surge XT",
+          "clapVersion": "1.3.4"
+        },
+        "hasNativeEditorSupport": true,
+        "id": "org.surge-synth-team.surge-xt",
+        "type": "clap_plugin",
+        "vendor": "Surge Synth Team"
+      },
+      "status": "passed"
+    },
+    {
+      "profile_id": "dexed-1-clap",
+      "resource_id": "com.digital-suburban.dexed",
+      "plugin_file": "Dexed.clap",
+      "tolerance_cents": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "export_exit": 0,
+          "selection": {
+            "mode": "3",
+            "transport": "2",
+            "profile": "dexed-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.78
+              ],
+              "ok": true,
+              "partial": 2
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -0.01
+              ],
+              "ok": true,
+              "partial": 2
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.25
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -24.1,
+                17.01
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.79
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 2,
+          "export_exit": 0,
+          "selection": {
+            "mode": "3",
+            "transport": "2",
+            "profile": "dexed-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.78
+              ],
+              "ok": true,
+              "partial": 2
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -0.01
+              ],
+              "ok": true,
+              "partial": 2
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.25
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -24.1,
+                17.01
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.79
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 3,
+          "export_exit": 0,
+          "selection": {
+            "mode": "3",
+            "transport": "2",
+            "profile": "dexed-1-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -13.78
+              ],
+              "ok": true,
+              "partial": 2
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -0.01
+              ],
+              "ok": true,
+              "partial": 2
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                10.25
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -24.1,
+                17.01
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -30.79
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        }
+      ],
+      "plugin_sha256": "754cd6f983e03a5ed5f37a1002e3ffe39fbcebee29b4260402e5572544d23967",
+      "resource_meta": {
+        "attributes": {
+          "categories": "Instrument",
+          "clapName": "Dexed",
+          "clapVersion": "1.1.0"
+        },
+        "hasNativeEditorSupport": true,
+        "id": "com.digital-suburban.dexed",
+        "type": "clap_plugin",
+        "vendor": "Digital Suburban"
+      },
+      "status": "passed"
+    },
+    {
+      "profile_id": "ob-xf-nightly-clap",
+      "resource_id": "org.surge-synth-team.OB-Xf",
+      "plugin_file": "OB-Xf.clap",
+      "tolerance_cents": 5.0,
+      "runs": [
+        {
+          "run": 1,
+          "export_exit": 0,
+          "selection": {
+            "mode": "3",
+            "transport": "2",
+            "profile": "ob-xf-nightly-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -16.15
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -2.19
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                8.55
+              ],
+              "ok": true,
+              "partial": 3
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -24.89,
+                17.99
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -33.67
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 2,
+          "export_exit": 0,
+          "selection": {
+            "mode": "3",
+            "transport": "2",
+            "profile": "ob-xf-nightly-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -16.15
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -2.19
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                8.55
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -24.89,
+                17.99
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -33.67
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        },
+        {
+          "run": 3,
+          "export_exit": 0,
+          "selection": {
+            "mode": "3",
+            "transport": "2",
+            "profile": "ob-xf-nightly-clap"
+          },
+          "sample_rate": 44100,
+          "checks": [
+            {
+              "name": "first_note_four_generators",
+              "key_number": 66,
+              "expected_cents": [
+                -13.69
+              ],
+              "observed_cents": [
+                -16.15
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "reference_re0",
+              "key_number": 62,
+              "expected_cents": [
+                0.0
+              ],
+              "observed_cents": [
+                -2.19
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "three_generators_down",
+              "key_number": 65,
+              "expected_cents": [
+                10.26
+              ],
+              "observed_cents": [
+                8.55
+              ],
+              "ok": true,
+              "partial": 3
+            },
+            {
+              "name": "two_notes_one_key",
+              "key_number": 63,
+              "expected_cents": [
+                -23.95,
+                17.11
+              ],
+              "observed_cents": [
+                -24.89,
+                17.99
+              ],
+              "ok": true,
+              "partial": 1
+            },
+            {
+              "name": "nine_generators",
+              "key_number": 65,
+              "expected_cents": [
+                -30.79
+              ],
+              "observed_cents": [
+                -33.67
+              ],
+              "ok": true,
+              "partial": 1
+            }
+          ],
+          "profile_ok": true
+        }
+      ],
+      "plugin_sha256": "96c0659a33d7099bdccfe5ca72462fac73d2d7f42fd6793ac90235c63c911dff",
+      "resource_meta": {
+        "attributes": {
+          "categories": "Instrument",
+          "clapName": "OB-Xf",
+          "clapVersion": "1.1.0.692"
+        },
+        "hasNativeEditorSupport": true,
+        "id": "org.surge-synth-team.OB-Xf",
+        "type": "clap_plugin",
+        "vendor": "Surge Synth Team"
+      },
+      "status": "passed"
+    }
+  ]
+}

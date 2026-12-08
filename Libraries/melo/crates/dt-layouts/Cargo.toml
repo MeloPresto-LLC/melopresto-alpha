@@ -1,0 +1,13 @@
+[package]
+name = "dt-layouts"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-lattice = { path = "../dt-lattice" }
+dt-geometry = { path = "../dt-geometry" }
+
+[lib]
+path = "src/lib.rs"

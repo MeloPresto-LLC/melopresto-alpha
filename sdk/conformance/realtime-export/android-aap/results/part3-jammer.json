@@ -1,0 +1,2513 @@
+{
+ "what": "MeloPresto Jammer, worked through its screen on the Android emulator, playing installed AAP synthesizers",
+ "recorded_by": "sdk/conformance/realtime-export/android-aap/run_part3_jammer.py",
+ "method": "the plug-in's output buffer inside MeloPresto Jammer (a debug build's recorder); no audio device; see the driver's heading",
+ "tuning": {
+  "period_cents": 1200.0,
+  "generator_cents": 696.578,
+  "reference_hz": 293.6647679174076
+ },
+ "tolerance_cents": 5.0,
+ "pitch": {
+  "surge_xt": {
+   "package": "org.androidaudioplugin.ports.juce.surge_xt",
+   "plugin_id": "aap-juce-surge-xt",
+   "version": "1.0.0 (60)",
+   "status_on_screen": "Surge-XT AAP plays. Each note is sent its own pitch, as this build was measured to follow (profile surge-xt-aap-0-9).",
+   "preset_on_screen": "Preset: the one it loads",
+   "key_numbers_alone": false,
+   "gated": true,
+   "runs": [
+    {
+     "run": 1,
+     "pass": true,
+     "worst_error_cents": 0.281,
+     "words_by_kind": {
+      "control_change": 96,
+      "pitch_bend": 5,
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.665,
+       "error_cents": 0.001,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.108,
+       "error_cents": -0.093,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.884,
+       "error_cents": -0.28,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.362,
+       "error_cents": 0.281,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.381,
+       "error_cents": 0.187,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "pass": true,
+     "worst_error_cents": 0.281,
+     "words_by_kind": {
+      "control_change": 96,
+      "pitch_bend": 5,
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.665,
+       "error_cents": 0.001,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.108,
+       "error_cents": -0.093,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.884,
+       "error_cents": -0.28,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.362,
+       "error_cents": 0.281,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.381,
+       "error_cents": 0.187,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "pass": true,
+     "worst_error_cents": 0.281,
+     "words_by_kind": {
+      "control_change": 96,
+      "pitch_bend": 5,
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.665,
+       "error_cents": 0.001,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.108,
+       "error_cents": -0.093,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.884,
+       "error_cents": -0.28,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.362,
+       "error_cents": 0.281,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.381,
+       "error_cents": 0.187,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    }
+   ],
+   "worst_error_cents": 0.281,
+   "within_tolerance": true
+  },
+  "dexed": {
+   "package": "org.androidaudioplugin.ports.juce.dexed",
+   "plugin_id": "juceaap:44657864",
+   "version": "1.0.0 (130)",
+   "status_on_screen": "Dexed AAP plays. Each note is sent its own pitch, as this build was measured to follow (profile dexed-aap-0-9).",
+   "preset_on_screen": "Preset 17 of 32: ARP 2600  ",
+   "key_numbers_alone": false,
+   "gated": true,
+   "runs": [
+    {
+     "run": 1,
+     "pass": true,
+     "worst_error_cents": 0.107,
+     "words_by_kind": {
+      "note_on": 5,
+      "jr_timestamp": 5,
+      "pitch_bend": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.668,
+       "error_cents": 0.017,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.108,
+       "error_cents": -0.09,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.968,
+       "error_cents": 0.015,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.305,
+       "error_cents": -0.001,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.291,
+       "error_cents": -0.107,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "pass": true,
+     "worst_error_cents": 0.107,
+     "words_by_kind": {
+      "note_on": 5,
+      "jr_timestamp": 5,
+      "pitch_bend": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.668,
+       "error_cents": 0.017,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.108,
+       "error_cents": -0.09,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.968,
+       "error_cents": 0.015,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.305,
+       "error_cents": -0.001,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.291,
+       "error_cents": -0.107,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "pass": true,
+     "worst_error_cents": 0.107,
+     "words_by_kind": {
+      "note_on": 5,
+      "jr_timestamp": 5,
+      "pitch_bend": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.668,
+       "error_cents": 0.017,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.108,
+       "error_cents": -0.09,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.968,
+       "error_cents": 0.015,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.305,
+       "error_cents": -0.001,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.291,
+       "error_cents": -0.107,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    }
+   ],
+   "worst_error_cents": 0.107,
+   "within_tolerance": true
+  },
+  "odin2": {
+   "package": "org.androidaudioplugin.ports.juce.odin2",
+   "plugin_id": "juceaap:4f44494e",
+   "version": "1.0.0 (90)",
+   "status_on_screen": "Odin2 AAP plays. It is sent key numbers alone, because this build was measured to have no way to be sent each note's pitch (profile odin2-aap-0-9). Every note sounds at the nearest key of 12-TET (12-tone equal temperament).",
+   "preset_on_screen": "Preset: the one it loads",
+   "key_numbers_alone": true,
+   "gated": true,
+   "runs": [
+    {
+     "run": 1,
+     "pass": true,
+     "worst_error_cents": 0.003,
+     "words_by_kind": {
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 0,
+       "sounding_hz": 293.665,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 0,
+       "sounding_hz": 440.001,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 0,
+       "sounding_hz": 493.884,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 0,
+       "sounding_hz": 349.229,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 0,
+       "sounding_hz": 523.252,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "pass": true,
+     "worst_error_cents": 0.003,
+     "words_by_kind": {
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 0,
+       "sounding_hz": 293.665,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 0,
+       "sounding_hz": 440.001,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 0,
+       "sounding_hz": 493.884,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 0,
+       "sounding_hz": 349.229,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 0,
+       "sounding_hz": 523.252,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "pass": true,
+     "worst_error_cents": 0.003,
+     "words_by_kind": {
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 0,
+       "sounding_hz": 293.665,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 0,
+       "sounding_hz": 440.001,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 0,
+       "sounding_hz": 493.884,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 0,
+       "sounding_hz": 349.229,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 0,
+       "sounding_hz": 523.252,
+       "error_cents": 0.003,
+       "error_is_against": "the nearest key in 12-TET"
+      }
+     ]
+    }
+   ],
+   "worst_error_cents": 0.003,
+   "within_tolerance": true
+  },
+  "ob_xf": {
+   "package": "org.androidaudioplugin.ports.juce.ob_xf",
+   "plugin_id": "juceaap:ob-xf",
+   "version": "1.0.0 (34)",
+   "status_on_screen": "OB-Xf AAP plays. It is sent key numbers alone, because this build was measured to have no way to be sent each note's pitch (profile ob-xf-aap-0-9). Every note sounds at the nearest key of 12-TET (12-tone equal temperament).",
+   "preset_on_screen": "Preset: the one it loads",
+   "key_numbers_alone": true,
+   "gated": false,
+   "runs": [
+    {
+     "run": 1,
+     "pass": true,
+     "worst_error_cents": 1.848,
+     "words_by_kind": {
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 0,
+       "sounding_hz": 293.465,
+       "error_cents": -1.18,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 0,
+       "sounding_hz": 440.212,
+       "error_cents": 0.835,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 0,
+       "sounding_hz": 493.589,
+       "error_cents": -1.032,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 0,
+       "sounding_hz": 349.334,
+       "error_cents": 0.526,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 0,
+       "sounding_hz": 522.693,
+       "error_cents": -1.848,
+       "error_is_against": "the nearest key in 12-TET"
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "pass": true,
+     "worst_error_cents": 2.096,
+     "words_by_kind": {
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 0,
+       "sounding_hz": 293.923,
+       "error_cents": 1.523,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 0,
+       "sounding_hz": 440.445,
+       "error_cents": 1.751,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 0,
+       "sounding_hz": 493.35,
+       "error_cents": -1.871,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 0,
+       "sounding_hz": 348.806,
+       "error_cents": -2.096,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 0,
+       "sounding_hz": 523.868,
+       "error_cents": 2.04,
+       "error_is_against": "the nearest key in 12-TET"
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "pass": true,
+     "worst_error_cents": 2.545,
+     "words_by_kind": {
+      "note_on": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 0,
+       "sounding_hz": 293.453,
+       "error_cents": -1.248,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 0,
+       "sounding_hz": 439.773,
+       "error_cents": -0.895,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 0,
+       "sounding_hz": 493.488,
+       "error_cents": -1.387,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 0,
+       "sounding_hz": 348.715,
+       "error_cents": -2.545,
+       "error_is_against": "the nearest key in 12-TET"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 0,
+       "sounding_hz": 523.298,
+       "error_cents": 0.154,
+       "error_is_against": "the nearest key in 12-TET"
+      }
+     ]
+    }
+   ],
+   "worst_error_cents": 2.545,
+   "within_tolerance": true
+  },
+  "dexed_as_loaded": {
+   "package": "org.androidaudioplugin.ports.juce.dexed",
+   "plugin_id": "juceaap:44657864",
+   "version": "1.0.0 (130)",
+   "status_on_screen": "Dexed AAP plays. Each note is sent its own pitch, as this build was measured to follow (profile dexed-aap-0-9).",
+   "preset_on_screen": "Preset: the one it loads",
+   "key_numbers_alone": false,
+   "gated": false,
+   "runs": [
+    {
+     "run": 1,
+     "pass": true,
+     "worst_error_cents": 0.111,
+     "words_by_kind": {
+      "note_on": 5,
+      "jr_timestamp": 5,
+      "pitch_bend": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.671,
+       "error_cents": 0.034,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.104,
+       "error_cents": -0.108,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.961,
+       "error_cents": -0.009,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.307,
+       "error_cents": 0.008,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.29,
+       "error_cents": -0.111,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "pass": true,
+     "worst_error_cents": 0.111,
+     "words_by_kind": {
+      "note_on": 5,
+      "jr_timestamp": 5,
+      "pitch_bend": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.671,
+       "error_cents": 0.035,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.104,
+       "error_cents": -0.108,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.961,
+       "error_cents": -0.009,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.307,
+       "error_cents": 0.008,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.29,
+       "error_cents": -0.111,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "pass": true,
+     "worst_error_cents": 0.111,
+     "words_by_kind": {
+      "note_on": 5,
+      "jr_timestamp": 5,
+      "pitch_bend": 5,
+      "note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "key_sent": 62,
+       "channel_sent": 1,
+       "sounding_hz": 293.671,
+       "error_cents": 0.035,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "key_sent": 69,
+       "channel_sent": 2,
+       "sounding_hz": 439.104,
+       "error_cents": -0.108,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "key_sent": 71,
+       "channel_sent": 3,
+       "sounding_hz": 490.961,
+       "error_cents": -0.007,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "key_sent": 65,
+       "channel_sent": 4,
+       "sounding_hz": 351.307,
+       "error_cents": 0.007,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "key_sent": 72,
+       "channel_sent": 5,
+       "sounding_hz": 525.29,
+       "error_cents": -0.111,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    }
+   ],
+   "worst_error_cents": 0.111,
+   "within_tolerance": true
+  },
+  "melopresto_synth": {
+   "package": "org.melopresto.synth.aap",
+   "plugin_id": "urn:org.melopresto/synth",
+   "version": "0.1.0 (1)",
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "preset_on_screen": "Preset: the one it loads",
+   "key_numbers_alone": false,
+   "gated": true,
+   "tolerance_cents": 1.0,
+   "runs": [
+    {
+     "run": 1,
+     "pass": true,
+     "worst_error_cents": 0.109,
+     "words_by_kind": {
+      "sysex8_packet": 102,
+      "midi2_note_on": 5,
+      "midi2_channel_voice_6": 5,
+      "midi2_note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "lattice_sent": [
+        0,
+        0
+       ],
+       "pitch_sent_hz": 293.665,
+       "sounding_hz": 293.671,
+       "error_cents": 0.034,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "lattice_sent": [
+        0,
+        1
+       ],
+       "pitch_sent_hz": 439.131,
+       "sounding_hz": 439.125,
+       "error_cents": -0.025,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "lattice_sent": [
+        -1,
+        3
+       ],
+       "pitch_sent_hz": 490.963,
+       "sounding_hz": 490.932,
+       "error_cents": -0.109,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "lattice_sent": [
+        2,
+        -3
+       ],
+       "pitch_sent_hz": 351.305,
+       "sounding_hz": 351.311,
+       "error_cents": 0.026,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "lattice_sent": [
+        2,
+        -2
+       ],
+       "pitch_sent_hz": 525.324,
+       "sounding_hz": 525.318,
+       "error_cents": -0.02,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "pass": true,
+     "worst_error_cents": 0.111,
+     "words_by_kind": {
+      "sysex8_packet": 102,
+      "midi2_note_on": 5,
+      "midi2_channel_voice_6": 5,
+      "midi2_note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "lattice_sent": [
+        0,
+        0
+       ],
+       "pitch_sent_hz": 293.665,
+       "sounding_hz": 293.671,
+       "error_cents": 0.034,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "lattice_sent": [
+        0,
+        1
+       ],
+       "pitch_sent_hz": 439.131,
+       "sounding_hz": 439.125,
+       "error_cents": -0.025,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "lattice_sent": [
+        -1,
+        3
+       ],
+       "pitch_sent_hz": 490.963,
+       "sounding_hz": 490.932,
+       "error_cents": -0.111,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "lattice_sent": [
+        2,
+        -3
+       ],
+       "pitch_sent_hz": 351.305,
+       "sounding_hz": 351.311,
+       "error_cents": 0.027,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "lattice_sent": [
+        2,
+        -2
+       ],
+       "pitch_sent_hz": 525.324,
+       "sounding_hz": 525.318,
+       "error_cents": -0.02,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "pass": true,
+     "worst_error_cents": 0.109,
+     "words_by_kind": {
+      "sysex8_packet": 102,
+      "midi2_note_on": 5,
+      "midi2_channel_voice_6": 5,
+      "midi2_note_off": 5
+     },
+     "notes": [
+      {
+       "note_button": "Re0",
+       "n_per": 0,
+       "n_gen": 0,
+       "lattice_hz": 293.665,
+       "lattice_cents_from_12tet_key": 0.0,
+       "nearest_key": 62,
+       "lattice_sent": [
+        0,
+        0
+       ],
+       "pitch_sent_hz": 293.665,
+       "sounding_hz": 293.671,
+       "error_cents": 0.034,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "La0",
+       "n_per": 0,
+       "n_gen": 1,
+       "lattice_hz": 439.131,
+       "lattice_cents_from_12tet_key": -3.422,
+       "nearest_key": 69,
+       "lattice_sent": [
+        0,
+        1
+       ],
+       "pitch_sent_hz": 439.131,
+       "sounding_hz": 439.125,
+       "error_cents": -0.025,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Ti0",
+       "n_per": -1,
+       "n_gen": 3,
+       "lattice_hz": 490.963,
+       "lattice_cents_from_12tet_key": -10.266,
+       "nearest_key": 71,
+       "lattice_sent": [
+        -1,
+        3
+       ],
+       "pitch_sent_hz": 490.963,
+       "sounding_hz": 490.932,
+       "error_cents": -0.109,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Fa0",
+       "n_per": 2,
+       "n_gen": -3,
+       "lattice_hz": 351.305,
+       "lattice_cents_from_12tet_key": 10.266,
+       "nearest_key": 65,
+       "lattice_sent": [
+        2,
+        -3
+       ],
+       "pitch_sent_hz": 351.305,
+       "sounding_hz": 351.311,
+       "error_cents": 0.027,
+       "error_is_against": "the lattice pitch"
+      },
+      {
+       "note_button": "Do1",
+       "n_per": 2,
+       "n_gen": -2,
+       "lattice_hz": 525.324,
+       "lattice_cents_from_12tet_key": 6.844,
+       "nearest_key": 72,
+       "lattice_sent": [
+        2,
+        -2
+       ],
+       "pitch_sent_hz": 525.324,
+       "sounding_hz": 525.318,
+       "error_cents": -0.02,
+       "error_is_against": "the lattice pitch"
+      }
+     ]
+    }
+   ],
+   "worst_error_cents": 0.111,
+   "within_tolerance": true
+  }
+ },
+ "lifecycle": [
+  {
+   "case": "the plug-in app is force-stopped while a note-button is held",
+   "jammer_alive": true,
+   "crash_lines": [],
+   "note_sounded_before_the_stop": true,
+   "connection_end_noticed_at_block": 1780,
+   "blocks_recorded_in_all": 1780,
+   "the_block_at_the_end_is_silence": true,
+   "sounding_blocks_that_repeat_the_block_before": [],
+   "notice_on_screen": "Dexed AAP stopped. MeloPresto Jammer went back to Built-in.",
+   "built_in_is_the_choice": true,
+   "pass": true
+  },
+  {
+   "case": "the plug-in app is removed while a note-button is held",
+   "status_before": "OB-Xf AAP plays. It is sent key numbers alone, because this build was measured to have no way to be sent each note's pitch (profile ob-xf-aap-0-9). Every note sounds at the nearest key of 12-TET (12-tone equal temperament).",
+   "jammer_alive": true,
+   "crash_lines": [],
+   "note_sounded_before_the_removal": true,
+   "the_block_at_the_end_is_silence": true,
+   "notice_on_screen": "OB-Xf AAP stopped. MeloPresto Jammer went back to Built-in.",
+   "built_in_is_the_choice": true,
+   "listed_after_the_removal": false,
+   "listed_after_installing_again": true,
+   "choice_after_installing_again": "Built-in plays.",
+   "pass": true
+  },
+  {
+   "case": "to the background with a note-button held, and back",
+   "jammer_alive": true,
+   "crash_lines": [],
+   "instances_recorded": 2,
+   "held_note_was_released_at_the_plug_in": true,
+   "first_instance_blocks": 1653,
+   "level_of_the_first_instances_last_two_blocks": 0.00015723466640338302,
+   "status_after_coming_back": "Dexed AAP plays. Each note is sent its own pitch, as this build was measured to follow (profile dexed-aap-0-9).",
+   "a_note_played_after_coming_back_sounded": true,
+   "notes_handed_to_the_new_instance": [
+    {
+     "key": 69,
+     "on_block": 910
+    }
+   ],
+   "pass": true
+  },
+  {
+   "case": "a hosted synthesizer takes over while a note-button is held",
+   "jammer_alive": true,
+   "crash_lines": [],
+   "instances_recorded": 2,
+   "touch_began_ms_on_the_device_clock": 1795451549485,
+   "new_instance_began_ms_on_the_device_clock": 1795451550753,
+   "the_touch_was_down_before_the_new_instance_began": true,
+   "notes_handed_to_the_new_instance": [
+    {
+     "key": 69,
+     "on_block": 1285,
+     "off_block": 1510
+    }
+   ],
+   "the_held_touch_reached_the_new_instance": false,
+   "new_instance_silent_until_the_next_note": true,
+   "the_next_note_sounded": true,
+   "status_on_screen": "Surge-XT AAP plays. Each note is sent its own pitch, as this build was measured to follow (profile surge-xt-aap-0-9).",
+   "reading": "The touch lasted seven seconds, past the moment the new instance began, and a later touch was handed over and sounded. Had the first touch gone down after the new instance took over, its Note On would be among the words.",
+   "pass": true
+  },
+  {
+   "case": "a MIDI destination chosen beside a synthesizer, a refused port, and the stored choices taken up again",
+   "midi_status_on_screen": "Odin2, port 0 (input), MIDI 1.0 is sent key numbers alone. There every note sounds at the nearest key of 12-TET (12-tone equal temperament).",
+   "synthesizer_still_plays_beside_it": true,
+   "notes_handed_to_the_synthesizer_meanwhile": [
+    62
+   ],
+   "refusal_on_screen": "Odin2, port 0 (port1), MIDI 2.0 (UMP, Universal MIDI Packets) could not be opened (no MIDI 1.0 route for this port: it cannot be sent MIDI 1.0 messages, and MeloPresto Jammer has no other way yet to send a MIDI port notes). No MIDI destination is chosen.",
+   "synthesizer_untouched_by_the_refusal": true,
+   "midi_status_after_a_new_start": "Odin2, port 0 (input), MIDI 1.0 is sent key numbers alone. There every note sounds at the nearest key of 12-TET (12-tone equal temperament).",
+   "after_choosing_none": "No MIDI destination is chosen.",
+   "jammer_alive": true,
+   "crash_lines": [],
+   "not_measured": "what the MIDI destination sounded: it is another app's own sound, which this driver cannot record",
+   "pass": true
+  },
+  {
+   "case": "a plug-in app's service is bound only while its synthesizer plays",
+   "read_from": "adb shell dumpsys activity services <plug-in package>, looking for a connection from org.melopresto.jammer",
+   "dexed_bound_before_it_is_chosen": false,
+   "dexed_bound_while_it_plays": true,
+   "dexed_bound_after_a_new_instance_for_another_preset": true,
+   "dexed_bound_after_odin2_is_chosen": false,
+   "odin2_bound_while_it_plays": true,
+   "odin2_bound_after_built_in_is_chosen": false,
+   "dexed_bound_while_jammer_is_in_the_background": false,
+   "dexed_bound_when_jammer_is_back_in_front": true,
+   "crash_lines": [],
+   "pass": true
+  },
+  {
+   "case": "blocks played again between the plug-in app dying and the host knowing",
+   "runs": [
+    {
+     "run": 1,
+     "blocks_recorded": 1583,
+     "connection_end_noticed_at_block": 1583,
+     "note_sounded_before_the_stop": true,
+     "sounding_blocks_that_repeat_the_block_before": [],
+     "milliseconds": 0.0
+    },
+    {
+     "run": 2,
+     "blocks_recorded": 1543,
+     "connection_end_noticed_at_block": 1543,
+     "note_sounded_before_the_stop": true,
+     "sounding_blocks_that_repeat_the_block_before": [],
+     "milliseconds": 0.0
+    },
+    {
+     "run": 3,
+     "blocks_recorded": 1540,
+     "connection_end_noticed_at_block": 1540,
+     "note_sounded_before_the_stop": true,
+     "sounding_blocks_that_repeat_the_block_before": [],
+     "milliseconds": 0.0
+    },
+    {
+     "run": 4,
+     "blocks_recorded": 1549,
+     "connection_end_noticed_at_block": 1549,
+     "note_sounded_before_the_stop": true,
+     "sounding_blocks_that_repeat_the_block_before": [],
+     "milliseconds": 0.0
+    },
+    {
+     "run": 5,
+     "blocks_recorded": 1540,
+     "connection_end_noticed_at_block": 1540,
+     "note_sounded_before_the_stop": true,
+     "sounding_blocks_that_repeat_the_block_before": [],
+     "milliseconds": 0.0
+    },
+    {
+     "run": 6,
+     "blocks_recorded": 1547,
+     "connection_end_noticed_at_block": 1547,
+     "note_sounded_before_the_stop": true,
+     "sounding_blocks_that_repeat_the_block_before": [],
+     "milliseconds": 0.0
+    }
+   ],
+   "worst_blocks": 0,
+   "worst_milliseconds": 0.0,
+   "pass": true
+  }
+ ],
+ "held_notes_through_melopresto_support": [
+  {
+   "run": 1,
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "crash_lines": [],
+   "refused_states": [],
+   "cases": {
+    "blue_axis": {
+     "note_button": "Me0",
+     "n_per": 3,
+     "n_gen": -5,
+     "expected_early_hz": 314.21712874557437,
+     "expected_late_hz": 334.408572360171,
+     "expected_move_cents": 107.82000346154977,
+     "blue_axis_sent_late": 1.0,
+     "bend_cents_in_app": 107.82000346154967,
+     "tuning_late": {
+      "generator_cents": 696.5780029296875,
+      "period_cents": 1200.0,
+      "reference_tone_hz": 293.6647644042969,
+      "tone_diamond_x": 0.0,
+      "tone_diamond_y": 0.0
+     },
+     "late_span_steady": true,
+     "error_early_cents": 0.048,
+     "error_late_cents": -0.002,
+     "worst_error_cents": 0.048,
+     "pass": true
+    },
+    "key_change": {
+     "note_button": "Re0",
+     "n_per": 0,
+     "n_gen": 0,
+     "expected_early_hz": 293.6647644042969,
+     "expected_late_hz": 439.1311340332031,
+     "expected_move_cents": 696.5779809778217,
+     "blue_axis_sent_late": 0.0,
+     "bend_cents_in_app": 0.0,
+     "tuning_late": {
+      "generator_cents": 696.5780029296875,
+      "period_cents": 1200.0,
+      "reference_tone_hz": 439.1311340332031,
+      "tone_diamond_x": 0.0,
+      "tone_diamond_y": 0.0
+     },
+     "late_span_steady": true,
+     "error_early_cents": 0.047,
+     "error_late_cents": 0.0,
+     "worst_error_cents": 0.047,
+     "pass": true
+    }
+   },
+   "tolerance_cents": 1.0,
+   "pass": true
+  },
+  {
+   "run": 2,
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "crash_lines": [],
+   "refused_states": [],
+   "cases": {
+    "blue_axis": {
+     "note_button": "Me0",
+     "n_per": 3,
+     "n_gen": -5,
+     "expected_early_hz": 314.21712874557437,
+     "expected_late_hz": 334.408572360171,
+     "expected_move_cents": 107.82000346154977,
+     "blue_axis_sent_late": 1.0,
+     "bend_cents_in_app": 107.82000346154967,
+     "tuning_late": {
+      "generator_cents": 696.5780029296875,
+      "period_cents": 1200.0,
+      "reference_tone_hz": 293.6647644042969,
+      "tone_diamond_x": 0.0,
+      "tone_diamond_y": 0.0
+     },
+     "late_span_steady": true,
+     "error_early_cents": 0.048,
+     "error_late_cents": -0.002,
+     "worst_error_cents": 0.048,
+     "pass": true
+    },
+    "key_change": {
+     "note_button": "Re0",
+     "n_per": 0,
+     "n_gen": 0,
+     "expected_early_hz": 293.6647644042969,
+     "expected_late_hz": 439.1311340332031,
+     "expected_move_cents": 696.5779809778217,
+     "blue_axis_sent_late": 0.0,
+     "bend_cents_in_app": 0.0,
+     "tuning_late": {
+      "generator_cents": 696.5780029296875,
+      "period_cents": 1200.0,
+      "reference_tone_hz": 439.1311340332031,
+      "tone_diamond_x": 0.0,
+      "tone_diamond_y": 0.0
+     },
+     "late_span_steady": true,
+     "error_early_cents": 0.047,
+     "error_late_cents": -0.0,
+     "worst_error_cents": 0.047,
+     "pass": true
+    }
+   },
+   "tolerance_cents": 1.0,
+   "pass": true
+  },
+  {
+   "run": 3,
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "crash_lines": [],
+   "refused_states": [],
+   "cases": {
+    "blue_axis": {
+     "note_button": "Me0",
+     "n_per": 3,
+     "n_gen": -5,
+     "expected_early_hz": 314.21712874557437,
+     "expected_late_hz": 334.408572360171,
+     "expected_move_cents": 107.82000346154977,
+     "blue_axis_sent_late": 1.0,
+     "bend_cents_in_app": 107.82000346154967,
+     "tuning_late": {
+      "generator_cents": 696.5780029296875,
+      "period_cents": 1200.0,
+      "reference_tone_hz": 293.6647644042969,
+      "tone_diamond_x": 0.0,
+      "tone_diamond_y": 0.0
+     },
+     "late_span_steady": true,
+     "error_early_cents": 0.048,
+     "error_late_cents": -0.001,
+     "worst_error_cents": 0.048,
+     "pass": true
+    },
+    "key_change": {
+     "note_button": "Re0",
+     "n_per": 0,
+     "n_gen": 0,
+     "expected_early_hz": 293.6647644042969,
+     "expected_late_hz": 439.1311340332031,
+     "expected_move_cents": 696.5779809778217,
+     "blue_axis_sent_late": 0.0,
+     "bend_cents_in_app": 0.0,
+     "tuning_late": {
+      "generator_cents": 696.5780029296875,
+      "period_cents": 1200.0,
+      "reference_tone_hz": 439.1311340332031,
+      "tone_diamond_x": 0.0,
+      "tone_diamond_y": 0.0
+     },
+     "late_span_steady": true,
+     "error_early_cents": 0.047,
+     "error_late_cents": 0.0,
+     "worst_error_cents": 0.047,
+     "pass": true
+    }
+   },
+   "tolerance_cents": 1.0,
+   "pass": true
+  }
+ ],
+ "notes_at_once_after_a_stated_state": [
+  {
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "second_state": {
+    "definition": {
+     "canonical_mapping": "[[1,1,0,-3,11];[0,1,4,10,-13]]",
+     "comma_monzos": [
+      [
+       -4,
+       4,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "generator_monzo": [
+      -1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "informative_name": "Syntonic",
+     "period_monzo": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prime_basis": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "prime_limit": 7,
+     "subgroup_basis_monzos": [
+      [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "effective_sequence": 1,
+    "fingerprint": {
+     "algorithm_version": 1,
+     "canonical_identity": "melo-dt-definition/v1|basis=2,3,5,7,11|period=1,0,0,0,0|generator=-1,1,0,0,0|commas=-4,4,-1,0,0|subgroup=1,0,0,0,0;0,1,0,0,0;0,0,1,0,0;0,0,0,1,0;0,0,0,0,1|mapping=[[1,1,0,-3,11];[0,1,4,10,-13]]|prime_limit=7",
+     "sha256": [
+      246,
+      1,
+      78,
+      196,
+      29,
+      159,
+      225,
+      248,
+      161,
+      235,
+      90,
+      171,
+      65,
+      218,
+      105,
+      207,
+      44,
+      173,
+      196,
+      61,
+      219,
+      7,
+      152,
+      141,
+      157,
+      57,
+      91,
+      20,
+      42,
+      69,
+      50,
+      148
+     ]
+    },
+    "revision": 1,
+    "schema_version": 1,
+    "tuning": {
+     "generator_cents": 697.0,
+     "period_cents": 1200.0,
+     "reference_tone_hz": 293.6647644042969,
+     "tone_diamond_x": 0.0,
+     "tone_diamond_y": 0.0
+    }
+   },
+   "crash_lines": [],
+   "refused_states": [],
+   "refused_reads": 0,
+   "preparation_held_the_instance_us": [
+    21,
+    26
+   ],
+   "cases": {
+    "chosen": {
+     "state": 1,
+     "state_block": 9,
+     "first_note_block": 24,
+     "stream_ms_after_the_state": 40.0,
+     "first_note_ended": true,
+     "first_note_rms": 0.004758841498136413,
+     "notes_after": 251,
+     "notes_after_unended": 0,
+     "notes_held_at_the_state_and_ended_there": 0,
+     "notes_before_still_held_at_the_state": 0,
+     "pass": true,
+     "wall_time": {
+      "limit_ms": 25.0,
+      "notes": [
+       {
+        "sent_ms": 20.9,
+        "handed_ms": 38.4,
+        "ended": true,
+        "pass": true,
+        "on_block": 24,
+        "first_sound_ms": 38.7
+       },
+       {
+        "sent_ms": 60.9,
+        "handed_ms": 82.1,
+        "ended": true,
+        "pass": true,
+        "on_block": 39,
+        "first_sound_ms": 82.5
+       },
+       {
+        "sent_ms": 101.1,
+        "handed_ms": 102.2,
+        "ended": true,
+        "pass": true,
+        "on_block": 46,
+        "first_sound_ms": 102.5
+       }
+      ],
+      "pass": true
+     }
+    },
+    "restated": {
+     "state": 2,
+     "state_block": 2064,
+     "first_note_block": 2065,
+     "stream_ms_after_the_state": 2.7,
+     "first_note_ended": true,
+     "first_note_rms": 0.005028396908117463,
+     "notes_after": 115,
+     "notes_after_unended": 0,
+     "notes_held_at_the_state_and_ended_there": 0,
+     "notes_before_still_held_at_the_state": 0,
+     "pass": true,
+     "wall_time": {
+      "limit_ms": 25.0,
+      "notes": [
+       {
+        "sent_ms": 11.0,
+        "handed_ms": 31.8,
+        "ended": true,
+        "pass": true,
+        "on_block": 2080,
+        "first_sound_ms": 32.1
+       },
+       {
+        "sent_ms": 50.9,
+        "handed_ms": 69.2,
+        "ended": true,
+        "pass": true,
+        "on_block": 2103,
+        "first_sound_ms": 69.5
+       },
+       {
+        "sent_ms": 91.1,
+        "handed_ms": 104.4,
+        "ended": true,
+        "pass": true,
+        "on_block": 2118,
+        "first_sound_ms": 104.7
+       }
+      ],
+      "pass": true
+     }
+    }
+   },
+   "pass": true
+  },
+  {
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "second_state": {
+    "definition": {
+     "canonical_mapping": "[[1,1,0,-3,11];[0,1,4,10,-13]]",
+     "comma_monzos": [
+      [
+       -4,
+       4,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "generator_monzo": [
+      -1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "informative_name": "Syntonic",
+     "period_monzo": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prime_basis": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "prime_limit": 7,
+     "subgroup_basis_monzos": [
+      [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "effective_sequence": 1,
+    "fingerprint": {
+     "algorithm_version": 1,
+     "canonical_identity": "melo-dt-definition/v1|basis=2,3,5,7,11|period=1,0,0,0,0|generator=-1,1,0,0,0|commas=-4,4,-1,0,0|subgroup=1,0,0,0,0;0,1,0,0,0;0,0,1,0,0;0,0,0,1,0;0,0,0,0,1|mapping=[[1,1,0,-3,11];[0,1,4,10,-13]]|prime_limit=7",
+     "sha256": [
+      246,
+      1,
+      78,
+      196,
+      29,
+      159,
+      225,
+      248,
+      161,
+      235,
+      90,
+      171,
+      65,
+      218,
+      105,
+      207,
+      44,
+      173,
+      196,
+      61,
+      219,
+      7,
+      152,
+      141,
+      157,
+      57,
+      91,
+      20,
+      42,
+      69,
+      50,
+      148
+     ]
+    },
+    "revision": 1,
+    "schema_version": 1,
+    "tuning": {
+     "generator_cents": 697.0,
+     "period_cents": 1200.0,
+     "reference_tone_hz": 293.6647644042969,
+     "tone_diamond_x": 0.0,
+     "tone_diamond_y": 0.0
+    }
+   },
+   "crash_lines": [],
+   "refused_states": [],
+   "refused_reads": 0,
+   "preparation_held_the_instance_us": [
+    48,
+    19
+   ],
+   "cases": {
+    "chosen": {
+     "state": 1,
+     "state_block": 0,
+     "first_note_block": 0,
+     "stream_ms_after_the_state": 0.0,
+     "first_note_ended": true,
+     "first_note_rms": 0.007537318607864911,
+     "notes_after": 248,
+     "notes_after_unended": 0,
+     "notes_held_at_the_state_and_ended_there": 0,
+     "notes_before_still_held_at_the_state": 0,
+     "pass": true,
+     "wall_time": {
+      "limit_ms": 25.0,
+      "notes": [
+       {
+        "sent_ms": 22.6,
+        "handed_ms": 29.6,
+        "ended": true,
+        "pass": true,
+        "on_block": 16,
+        "first_sound_ms": 30.4
+       },
+       {
+        "sent_ms": 66.2,
+        "handed_ms": 83.1,
+        "ended": true,
+        "pass": true,
+        "on_block": 31,
+        "first_sound_ms": 83.9
+       },
+       {
+        "sent_ms": 104.7,
+        "handed_ms": 115.1,
+        "ended": true,
+        "pass": true,
+        "on_block": 46,
+        "first_sound_ms": 115.5
+       }
+      ],
+      "pass": true
+     }
+    },
+    "restated": {
+     "state": 2,
+     "state_block": 2184,
+     "first_note_block": 2193,
+     "stream_ms_after_the_state": 24.0,
+     "first_note_ended": true,
+     "first_note_rms": 0.003858391418529321,
+     "notes_after": 102,
+     "notes_after_unended": 0,
+     "notes_held_at_the_state_and_ended_there": 1,
+     "notes_before_still_held_at_the_state": 0,
+     "pass": true,
+     "wall_time": {
+      "limit_ms": 25.0,
+      "notes": [
+       {
+        "sent_ms": 1.0,
+        "handed_ms": 9.7,
+        "ended": true,
+        "pass": true,
+        "on_block": 2193,
+        "first_sound_ms": 10.0
+       },
+       {
+        "sent_ms": 1.0,
+        "handed_ms": 9.7,
+        "ended": true,
+        "pass": true,
+        "on_block": 2193,
+        "first_sound_ms": 10.0
+       },
+       {
+        "sent_ms": 35.8,
+        "handed_ms": 48.6,
+        "ended": true,
+        "pass": true,
+        "on_block": 2208,
+        "first_sound_ms": 49.7
+       }
+      ],
+      "pass": true
+     }
+    }
+   },
+   "pass": true
+  },
+  {
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "second_state": {
+    "definition": {
+     "canonical_mapping": "[[1,1,0,-3,11];[0,1,4,10,-13]]",
+     "comma_monzos": [
+      [
+       -4,
+       4,
+       -1,
+       0,
+       0
+      ]
+     ],
+     "generator_monzo": [
+      -1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "informative_name": "Syntonic",
+     "period_monzo": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prime_basis": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "prime_limit": 7,
+     "subgroup_basis_monzos": [
+      [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "effective_sequence": 1,
+    "fingerprint": {
+     "algorithm_version": 1,
+     "canonical_identity": "melo-dt-definition/v1|basis=2,3,5,7,11|period=1,0,0,0,0|generator=-1,1,0,0,0|commas=-4,4,-1,0,0|subgroup=1,0,0,0,0;0,1,0,0,0;0,0,1,0,0;0,0,0,1,0;0,0,0,0,1|mapping=[[1,1,0,-3,11];[0,1,4,10,-13]]|prime_limit=7",
+     "sha256": [
+      246,
+      1,
+      78,
+      196,
+      29,
+      159,
+      225,
+      248,
+      161,
+      235,
+      90,
+      171,
+      65,
+      218,
+      105,
+      207,
+      44,
+      173,
+      196,
+      61,
+      219,
+      7,
+      152,
+      141,
+      157,
+      57,
+      91,
+      20,
+      42,
+      69,
+      50,
+      148
+     ]
+    },
+    "revision": 1,
+    "schema_version": 1,
+    "tuning": {
+     "generator_cents": 697.0,
+     "period_cents": 1200.0,
+     "reference_tone_hz": 293.6647644042969,
+     "tone_diamond_x": 0.0,
+     "tone_diamond_y": 0.0
+    }
+   },
+   "crash_lines": [],
+   "refused_states": [],
+   "refused_reads": 0,
+   "preparation_held_the_instance_us": [
+    18,
+    36
+   ],
+   "cases": {
+    "chosen": {
+     "state": 1,
+     "state_block": 9,
+     "first_note_block": 24,
+     "stream_ms_after_the_state": 40.0,
+     "first_note_ended": true,
+     "first_note_rms": 0.0025762780606049577,
+     "notes_after": 251,
+     "notes_after_unended": 0,
+     "notes_held_at_the_state_and_ended_there": 0,
+     "notes_before_still_held_at_the_state": 0,
+     "pass": true,
+     "wall_time": {
+      "limit_ms": 25.0,
+      "notes": [
+       {
+        "sent_ms": 19.3,
+        "handed_ms": 31.7,
+        "ended": true,
+        "pass": true,
+        "on_block": 24,
+        "first_sound_ms": 32.1
+       },
+       {
+        "sent_ms": 59.1,
+        "handed_ms": 80.7,
+        "ended": true,
+        "pass": true,
+        "on_block": 39,
+        "first_sound_ms": 81.1
+       },
+       {
+        "sent_ms": 99.1,
+        "handed_ms": 117.4,
+        "ended": true,
+        "pass": true,
+        "on_block": 54,
+        "first_sound_ms": 117.6
+       }
+      ],
+      "pass": true
+     }
+    },
+    "restated": {
+     "state": 2,
+     "state_block": 2129,
+     "first_note_block": 2138,
+     "stream_ms_after_the_state": 24.0,
+     "first_note_ended": true,
+     "first_note_rms": 0.006527116459073737,
+     "notes_after": 110,
+     "notes_after_unended": 0,
+     "notes_held_at_the_state_and_ended_there": 0,
+     "notes_before_still_held_at_the_state": 0,
+     "pass": true,
+     "wall_time": {
+      "limit_ms": 25.0,
+      "notes": [
+       {
+        "sent_ms": 0.7,
+        "handed_ms": 10.1,
+        "ended": true,
+        "pass": true,
+        "on_block": 2138,
+        "first_sound_ms": 10.7
+       },
+       {
+        "sent_ms": 7.7,
+        "handed_ms": 10.1,
+        "ended": true,
+        "pass": true,
+        "on_block": 2138,
+        "first_sound_ms": 10.7
+       },
+       {
+        "sent_ms": 47.8,
+        "handed_ms": 69.1,
+        "ended": true,
+        "pass": true,
+        "on_block": 2168,
+        "first_sound_ms": 69.4
+       }
+      ],
+      "pass": true
+     }
+    }
+   },
+   "pass": true
+  }
+ ]
+}

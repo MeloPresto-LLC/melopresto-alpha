@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!--
+  MeloPresto Output / Master  —  a MeloPresto-restyled reproduction of 2032's per-preset
+  master volume control.
+
+  WHAT THIS IS
+  ------------
+  A standalone, double-clickable MeloPresto-canonical control component (Unit 07).
+  It owns exactly one value: output.volume (normalized 0..1), 2032 varname
+  "Volume". Each 2032 factory preset carries its own Volume, so this is an
+  instrument-definition control, not a system/host volume.
+
+  WHAT THIS IS NOT
+  ----------------
+  - NOT live input gain. Live input gain lives in exciter.mic_gain (Unit 02).
+  - NOT a limiter. 2032 has no limiter and can clip; this control adds no
+    clipping protection and makes no such claim.
+  - The meter below the slider is a STATIC affordance only. It does not open
+    an audio device, use WebAudio, request permissions, or run timers.
+
+  CANONICAL STATE  (the slice this component owns and emits)
+  ----------------------------------------------------------
+      { "volume": <0..1> }
+  Subscribe via  out.onChange(state => ...)  to drive an engine later. The
+  component stores the raw 2032 scalar; any engine-side gain mapping lives at
+  the engine boundary, not here.
+
+  SOURCES
+  -------
+  - 2032 varname/range: verified against the private 2032 source trace.
+      "Volume" is a multislider with setminmax [0.0, 1.0], panel label "Level:".
+  - Per-preset values: verified against the private 2032 preset data.
+      e.g. Harpsichord (slot 4) Volume = [0.679487]  (leading scalar taken).
+  - Style/architecture reference: the retired JiMS_TuningPanel.html prototype (no longer in the tree).
+
+  This file intentionally touches none of the engine/build files. No network,
+  no localStorage, no external CSS/JS/fonts — it opens by double-click.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeloPresto Output</title>
+
+<!-- ============================ JUI KIT (verbatim) ============================ -->
+<style>
+:root{
+  --card:#fff; --ink:#1d2330; --muted:#6b7486; --line:#e3e7ef;
+  --accent:#3b6fe0; --accent-soft:#eaf0fd; --track:#eef1f7;
+  --major:#6f9bff; --minor:#ff8fb4; --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);
+  line-height:1.45;display:flex;justify-content:center;padding:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+  width:100%;max-width:560px}
+.panel h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.ctl{margin-bottom:13px}
+.ctl>label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.ctl .hint{color:var(--muted);font-weight:400;font-size:11px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;color:var(--ink);
+  padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.inline{display:flex;gap:10px}.inline .ctl{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:7px 4px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.readout{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+pre.state{margin:8px 0 0;background:#0f1422;color:#cfe0ff;border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:12px;overflow:auto}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;vertical-align:middle}
+</style>
+<script>
+const JUI = {
+  svg(tag, attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]); return e; },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  clone(v){ return typeof structuredClone==="function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)); },
+  scalar(v){ while(Array.isArray(v)) v = v.length ? v[0] : null; return v; }
+};
+</script>
+<!-- ========================== END JUI KIT (verbatim) ========================= -->
+
+<!-- Component-local styling. Reuses JUI variables; adds only the big volume
+     slider and the static meter affordance. No new colors are invented. -->
+<style>
+.vol-big{margin:6px 0 2px}
+.vol-big input[type=range]{height:30px}
+.vol-row{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.vol-row .pct{font-family:var(--mono);font-size:26px;font-weight:600;line-height:1;
+  font-variant-numeric:tabular-nums}
+.vol-row .pctsub{color:var(--muted);font-size:11.5px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);
+  font-family:var(--mono);font-size:10.5px;margin-top:4px;user-select:none}
+/* Static meter affordance — a decorative gain scale, NOT a live level meter. */
+.meter{margin-top:12px}
+.meter .mlab{font-size:11px;color:var(--muted);margin-bottom:5px;display:flex;
+  justify-content:space-between;align-items:center}
+.meter .mlab .tag{font-size:10px;color:var(--muted)}
+.meter-bar{position:relative;height:12px;border:1px solid var(--line);
+  border-radius:7px;background:var(--track);overflow:hidden}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;width:0%;
+  background:linear-gradient(90deg,var(--major),var(--accent));opacity:.85}
+.meter-ticks{position:absolute;inset:0;pointer-events:none}
+.meter-ticks i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+.foot{color:var(--muted);font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ===================== MELO_COMPONENT_CLASS + DEMO BELOW ==================== -->
+<!-- The standalone demo harness builds its own DOM; the component class mounts
+     into whatever element it is given, so the aggregator can reuse the class. -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<div class="panel" id="panel">
+  <h1>MeloPresto Output <span class="pill">2032 "Volume" · restyled</span></h1>
+  <p class="sub">Per-<b>preset</b> master output level (this is the instrument's own level, not your computer's system volume). Live input gain lives with the exciter.</p>
+  <div id="mount"></div>
+  <div class="readout">
+    <pre class="state" id="state"></pre>
+  </div>
+</div>
+<!-- END MELO_COMPONENT_DEMO -->
+
+<!-- BEGIN MELO_COMPONENT_CLASS: MeloOutput -->
+<script>
+"use strict";
+/* ----------------------------------------------------------------------------
+   MeloOutput — 2032 per-preset master "Volume" as a MeloPresto-canonical control.
+
+   Owns one value: output.volume, normalized 0..1 (2032 multislider, range
+   [0,1], panel label "Level:"). Component state holds the raw 2032 scalar;
+   no gain curve / no limiter is applied here — 2032 has no limiter and can
+   clip, and any engine-side gain mapping belongs at the engine boundary.
+
+   API (per _Common_Conventions.md):
+     static KEY / OWNS / DEFAULTS / DESCRIPTOR / SOURCE_MAP
+     constructor(mountEl, opts)
+     getState()                         -> inner slice (NOT { output: slice })
+     setState(partial, { emit=false })  -> deep-merge known keys, clamp, emit on request
+     onChange(fn) -> this
+     reset({ emit=true })
+---------------------------------------------------------------------------- */
+class MeloOutput {
+  static KEY = "output";
+  static OWNS = ["output.volume"];
+  static DEFAULTS = { volume: 0.8 };
+  static DESCRIPTOR = {
+    "output.volume": {
+      label: "Output volume",
+      min: 0, max: 1, step: 0.001, default: 0.8, unit: "",
+      source: "2032 multislider \"Volume\" (setminmax [0,1]; panel label \"Level:\")",
+      help: "Per-preset master level, 0..1. Not system volume; not a limiter (2032 can clip)."
+    }
+  };
+  // Secondary path: raw 2032Presets.json PascalCase field -> canonical path.
+  static SOURCE_MAP = { Volume: "output.volume" };
+
+  constructor(mountEl, opts = {}) {
+    this.mount = (typeof mountEl === "string") ? document.querySelector(mountEl) : mountEl;
+    this.listeners = [];
+    this.state = JUI.clone(MeloOutput.DEFAULTS);
+    this._build();
+    // Optional initial value via opts.state.volume (clamped, no emit).
+    if (opts && opts.state) this.setState(opts.state, { emit: false });
+    else this._render();
+  }
+
+  _d() { return MeloOutput.DESCRIPTOR["output.volume"]; }
+  _clampVol(v) {
+    const d = this._d();
+    v = Number(v);
+    if (!Number.isFinite(v)) v = d.default;
+    return JUI.clamp(v, d.min, d.max);
+  }
+
+  _build() {
+    const m = this.mount;
+    m.innerHTML = "";
+
+    // Big readout row.
+    const row = document.createElement("div");
+    row.className = "vol-row";
+    this.pctEl = document.createElement("span");
+    this.pctEl.className = "pct";
+    const sub = document.createElement("span");
+    sub.className = "pctsub";
+    sub.textContent = "of preset full scale";
+    row.appendChild(this.pctEl);
+    row.appendChild(sub);
+    m.appendChild(row);
+
+    // The slider itself.
+    const big = document.createElement("div");
+    big.className = "ctl vol-big";
+    const lab = document.createElement("label");
+    lab.setAttribute("for", "melo-output-volume");
+    lab.innerHTML = 'Volume <span class="hint">preset master level · 0..1</span>';
+    this.range = document.createElement("input");
+    this.range.type = "range";
+    this.range.id = "melo-output-volume";
+    const d = this._d();
+    this.range.min = d.min;
+    this.range.max = d.max;
+    this.range.step = d.step;
+    big.appendChild(lab);
+    big.appendChild(this.range);
+
+    const scale = document.createElement("div");
+    scale.className = "scale";
+    const s0 = document.createElement("span"); s0.textContent = "0.0";
+    const s5 = document.createElement("span"); s5.textContent = "0.5";
+    const s1 = document.createElement("span"); s1.textContent = "1.0";
+    scale.appendChild(s0); scale.appendChild(s5); scale.appendChild(s1);
+    big.appendChild(scale);
+    m.appendChild(big);
+
+    // Static meter affordance (decorative — mirrors the set level, no audio).
+    const meter = document.createElement("div");
+    meter.className = "meter";
+    const mlab = document.createElement("div");
+    mlab.className = "mlab";
+    const mleft = document.createElement("span");
+    mleft.textContent = "Level";
+    const mtag = document.createElement("span");
+    mtag.className = "tag";
+    mtag.textContent = "static — reflects setting, not live audio";
+    mlab.appendChild(mleft); mlab.appendChild(mtag);
+    const bar = document.createElement("div");
+    bar.className = "meter-bar";
+    this.meterFill = document.createElement("div");
+    this.meterFill.className = "meter-fill";
+    const ticks = document.createElement("div");
+    ticks.className = "meter-ticks";
+    [25, 50, 75].forEach((p) => {
+      const t = document.createElement("i");
+      t.style.left = p + "%";
+      ticks.appendChild(t);
+    });
+    bar.appendChild(this.meterFill);
+    bar.appendChild(ticks);
+    meter.appendChild(mlab);
+    meter.appendChild(bar);
+    m.appendChild(meter);
+
+    const foot = document.createElement("div");
+    foot.className = "foot";
+    foot.textContent = "Preset volume saved with the instrument. 2032 applies no limiter, so high settings can clip.";
+    m.appendChild(foot);
+
+    // User edits go through the shared update path and emit once.
+    this.range.addEventListener("input", () => {
+      this._set(this._clampVol(this.range.value), { emit: true });
+    });
+  }
+
+  // Internal single update path: set value, render, optionally emit.
+  _set(v, { emit = false } = {}) {
+    this.state.volume = this._clampVol(v);
+    this._render();
+    if (emit) this._emit();
+  }
+
+  _render() {
+    const v = this.state.volume;
+    if (this.range && Number(this.range.value) !== v) this.range.value = v;
+    if (this.pctEl) this.pctEl.textContent = Math.round(v * 100) + "%";
+    if (this.meterFill) this.meterFill.style.width = (v * 100) + "%";
+    const stateEl = document.getElementById("state");
+    if (stateEl) stateEl.textContent = JSON.stringify({ [MeloOutput.KEY]: this.getState() }, null, 2);
+  }
+
+  _emit() {
+    const snap = this.getState();
+    this.listeners.forEach((fn) => fn(snap));
+  }
+
+  getState() { return JUI.clone(this.state); }
+
+  setState(partial, { emit = false } = {}) {
+    if (partial && typeof partial === "object") {
+      // Accept either the raw slice { volume } or a wrapped { output: { volume } }.
+      const slice = (partial[MeloOutput.KEY] && typeof partial[MeloOutput.KEY] === "object")
+        ? partial[MeloOutput.KEY] : partial;
+      if (Object.prototype.hasOwnProperty.call(slice, "volume")) {
+        // Use JUI.scalar so a [value, ramp] array collapses to its leading scalar.
+        this.state.volume = this._clampVol(JUI.scalar(slice.volume));
+      }
+    }
+    this._render();
+    if (emit) this._emit();
+    return this;
+  }
+
+  onChange(fn) { if (typeof fn === "function") this.listeners.push(fn); return this; }
+
+  reset({ emit = true } = {}) {
+    this.state = JUI.clone(MeloOutput.DEFAULTS);
+    this._render();
+    if (emit) this._emit();
+    return this;
+  }
+}
+</script>
+<!-- END MELO_COMPONENT_CLASS: MeloOutput -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<script>
+"use strict";
+// One demo instance. Mounts the component and shows the emitted slice.
+window.meloOutput = new MeloOutput(document.getElementById("mount"))
+  .onChange(function (s) {
+    // Wire here later, e.g. engine.setOutput(s). For now the JSON readout shows it.
+  });
+// Seed the demo with the canonical Harpsichord preset value (0.679487) so the
+// readout shows a realistic 2032 preset on open; emit:false keeps it quiet.
+window.meloOutput.setState({ volume: 0.679487 }, { emit: false });
+</script>
+<!-- END MELO_COMPONENT_DEMO -->
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "melo-midi"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Pure MIDI 1.0, MIDI 2.0, and MIDI-CI codecs for MeloPresto real-time export."
+
+[dependencies]
+melo-realtime-export = { path = "../melo-realtime-export" }
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,21 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "js80p-4",
+  "display_name": "JS80P 4",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "js80p", "firmware_prefix": "4.", "route_prefix": null},
+  "facts": [
+    {"domain": "protocols", "key": "midi1", "value": true},
+    {"domain": "microtuning", "key": "mpe", "value": true},
+    {"domain": "resolution", "key": "midi1_pitch_bend_bits", "value": 14},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 12}
+  ],
+  "control_maps": [
+    {"map_version": 1, "source_semantic": "motion_vibrato_intensity", "scope": "per_note", "destination": {"kind": "midi_control", "controller": 1}, "source_range": {"minimum": 0.0, "maximum": 1.0}, "target_range": {"minimum": 0.0, "maximum": 127.0}, "invert": false, "dead_zone": 0.001, "curve": "linear", "smoothing": {"time_ms": 10.0}, "preferred_rate": 60.0, "maximum_rate": 120.0, "unchanged_threshold": 0.001, "neutral_value": 0.0, "required_capability": {"domain": "protocols", "key": "midi1", "expected": true}},
+    {"map_version": 1, "source_semantic": "tremolo_intensity", "scope": "per_note", "destination": {"kind": "midi_control", "controller": 11}, "source_range": {"minimum": 0.0, "maximum": 1.0}, "target_range": {"minimum": 0.0, "maximum": 127.0}, "invert": false, "dead_zone": 0.001, "curve": "linear", "smoothing": {"time_ms": 10.0}, "preferred_rate": 60.0, "maximum_rate": 120.0, "unchanged_threshold": 0.001, "neutral_value": 0.0, "required_capability": {"domain": "protocols", "key": "midi1", "expected": true}}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/evidence/phase-0-preflight.md#js80p", "evidence/phase-8-interoperability.md#js80p"]
+}

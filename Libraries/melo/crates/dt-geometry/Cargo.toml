@@ -1,0 +1,15 @@
+[package]
+name = "dt-geometry"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-lattice = { path = "../dt-lattice" }
+
+[dev-dependencies]
+proptest = "1"
+
+[lib]
+path = "src/lib.rs"

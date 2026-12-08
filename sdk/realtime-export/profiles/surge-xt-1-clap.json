@@ -1,0 +1,20 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "surge-xt-1-clap",
+  "display_name": "Surge XT 1 (CLAP)",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "Surge XT", "firmware_prefix": "1.", "route_prefix": "clap"},
+  "facts": [
+    {"domain": "microtuning", "key": "clap_tuning_expression", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#c1_key69_expr_plus50_at_start; sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#c3_key69_expr_plus50_at_1s"},
+    {"domain": "microtuning", "key": "mpe", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#k2_midi_mpe_bend_after"},
+    {"domain": "microtuning", "key": "mpe_enable", "value": "configuration_message", "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#k0_midi_mpe_as_loaded_2400"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 12, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#k3_midi_mpe_range_1200"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_settable", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#k3_midi_mpe_range_1200"},
+    {"domain": "ordering", "key": "mpe_pitch_bend_follows_note_on", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#k1_midi_mpe_bend_before"},
+    {"domain": "ordering", "key": "note_identity", "value": "note_id", "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-surge-xt.measured.json#c4_two_notes_same_key"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage2-facts.json#surge-xt-1-clap", "sdk/conformance/realtime-export/results/stage2-e2e.json#surge-xt-1-clap"]
+}

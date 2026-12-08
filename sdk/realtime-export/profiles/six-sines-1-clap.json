@@ -1,0 +1,16 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "six-sines-1-clap",
+  "display_name": "Six Sines 1 (CLAP)",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "Six Sines", "firmware_prefix": "1.", "route_prefix": "clap"},
+  "facts": [
+    {"domain": "microtuning", "key": "clap_tuning_expression", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-six-sines.measured.json#c1_key69_expr_plus50_at_start; sdk/conformance/realtime-export/results/stage2-probe/clap-six-sines.measured.json#c3_key69_expr_plus50_at_1s"},
+    {"domain": "microtuning", "key": "mpe", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-six-sines.measured.json#k2_midi_mpe_bend_after"},
+    {"domain": "ordering", "key": "note_identity", "value": "note_id", "evidence": "sdk/conformance/realtime-export/results/stage2-probe/clap-six-sines.measured.json#c4_two_notes_same_key"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage2-facts.json#six-sines-1-clap", "sdk/conformance/realtime-export/results/stage2-e2e.json#six-sines-1-clap"]
+}

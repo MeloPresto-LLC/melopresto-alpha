@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://melopresto.com/schemas/realtime-export/receiver-profile-v2.json",
+  "title": "MeloPresto real-time receiver profile",
+  "$defs": {
+    "domain": {"enum": ["protocols", "profiles", "microtuning", "controls", "resolution", "pacing", "ordering"]},
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum", "maximum"],
+      "properties": {"minimum": {"type": "number"}, "maximum": {"type": "number"}}
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "key", "expected"],
+      "properties": {"domain": {"$ref": "#/$defs/domain"}, "key": {"type": "string", "minLength": 1}, "expected": {"type": "boolean"}}
+    },
+    "destination": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "controller"],
+          "properties": {"kind": {"const": "midi_control"}, "controller": {"type": "integer", "minimum": 0, "maximum": 65535}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "address", "argument_index", "parameter"],
+          "properties": {"kind": {"const": "osc_parameter"}, "address": {"type": "string", "pattern": "^/"}, "argument_index": {"type": "integer", "minimum": 0, "maximum": 255}, "parameter": {"type": "string", "minLength": 1}}
+        }
+      ]
+    },
+    "control_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["map_version", "source_semantic", "scope", "destination", "source_range", "target_range", "invert", "dead_zone", "curve", "smoothing", "preferred_rate", "maximum_rate", "unchanged_threshold", "neutral_value", "required_capability"],
+      "properties": {
+        "map_version": {"type": "integer", "minimum": 1},
+        "source_semantic": {"enum": ["arousal", "blue_axis", "motion_vibrato_intensity", "tremolo_intensity"]},
+        "scope": {"enum": ["per_note", "global"]},
+        "destination": {"$ref": "#/$defs/destination"},
+        "source_range": {"$ref": "#/$defs/range"},
+        "target_range": {"$ref": "#/$defs/range"},
+        "invert": {"type": "boolean"},
+        "dead_zone": {"type": "number", "minimum": 0},
+        "curve": {"enum": ["linear", "smooth_step"]},
+        "smoothing": {"type": "object", "additionalProperties": false, "required": ["time_ms"], "properties": {"time_ms": {"type": "number", "minimum": 0}}},
+        "preferred_rate": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_rate": {"type": "number", "exclusiveMinimum": 0},
+        "unchanged_threshold": {"type": "number", "minimum": 0},
+        "neutral_value": {"type": "number"},
+        "required_capability": {"$ref": "#/$defs/predicate"}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "display_name", "profile_kind", "category", "voice_allocation_policy", "basic_midi_policy", "endpoint_match", "facts", "source_evidence"],
+  "properties": {
+    "schema_version": {"const": "melo-receiver-profile/v2"},
+    "profile_id": {"type": "string", "minLength": 1},
+    "display_name": {"type": "string", "minLength": 1},
+    "profile_kind": {"enum": ["built_in", "user"]},
+    "category": {"enum": ["melo_compatible", "legacy"]},
+    "voice_allocation_policy": {"enum": ["omit_new_note", "explicit_steal_oldest"]},
+    "voice_count": {"type": "integer", "minimum": 1, "maximum": 64},
+    "basic_midi_policy": {"enum": ["polyphonic_quantized", "monophonic_residual_bend"]},
+    "endpoint_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stable_id_prefix", "firmware_prefix", "route_prefix"],
+      "properties": {
+        "stable_id_prefix": {"type": ["string", "null"]},
+        "firmware_prefix": {"type": ["string", "null"]},
+        "route_prefix": {"type": ["string", "null"]}
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["domain", "key", "value"],
+        "properties": {
+          "domain": {"$ref": "#/$defs/domain"},
+          "key": {"type": "string", "minLength": 1},
+          "value": {"type": ["boolean", "integer", "string"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "allOf": [
+          {"if": {"properties": {"key": {"enum": ["vst3_note_events", "vst3_midi_mapping", "vst3_note_on_tuning", "vst3_tuning_expression", "clap_note_events", "clap_midi_events", "clap_tuning_expression", "mpe_pitch_bend_range_settable", "mpe_pitch_bend_follows_note_on", "mts_esp_client", "mts_esp_per_channel", "mts_esp_held_note_follows", "aap_midi_ump", "mpe_as_midi2_channel_voice", "midi2_note_on_pitch", "midi2_per_note_pitch_bend", "midi2_registered_per_note_pitch"]}}}, "then": {"properties": {"value": {"type": "boolean"}}}},
+          {"if": {"properties": {"key": {"const": "mpe_enable"}}}, "then": {"properties": {"value": {"enum": ["already_on", "configuration_message", "receiver_setting"]}}}},
+          {"if": {"properties": {"key": {"enum": ["note_identity", "mts_esp_note_identity"]}}}, "then": {"properties": {"value": {"enum": ["note_id", "channel_and_key", "key"]}}}}
+        ]
+      }
+    },
+    "control_maps": {"type": "array", "items": {"$ref": "#/$defs/control_map"}},
+    "source_evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  }
+}

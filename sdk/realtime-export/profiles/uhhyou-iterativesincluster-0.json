@@ -1,0 +1,15 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "uhhyou-iterativesincluster-0",
+  "display_name": "Uhhyou IterativeSinCluster 0",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "IterativeSinCluster", "firmware_prefix": "0.1.", "route_prefix": "vst3"},
+  "facts": [
+    {"domain": "protocols", "key": "vst3_note_events", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-e2e.json#uhhyou-iterativesincluster-0/reference"},
+    {"domain": "microtuning", "key": "vst3_note_on_tuning", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-e2e.json#uhhyou-iterativesincluster-0/plus_50; sdk/conformance/realtime-export/results/stage1-e2e.json#uhhyou-iterativesincluster-0/minus_31_2"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage1-facts.json#uhhyou-iterativesincluster-0", "sdk/conformance/realtime-export/results/stage1-e2e.json#uhhyou-iterativesincluster-0"]
+}

@@ -1,0 +1,359 @@
+{
+ "profiles": [
+  {
+   "profile_id": "surge-xt-1",
+   "adds_to_existing_profile": true,
+   "display_name": "Surge XT 1",
+   "plugin": {
+    "name": "Surge XT",
+    "version_prefix": "1.",
+    "measured_version": "1.3.4"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_client",
+     "value": true,
+     "evidence": [
+      {
+       "run": "surge-xt-mts",
+       "test": "s1_mts_all_keys_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "run": "surge-xt-mts",
+       "test": "s3_mts_one_key_minus31",
+       "window": "early",
+       "would_show": [
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_held_note_follows",
+     "value": true,
+     "evidence": [
+      {
+       "run": "surge-xt-mts",
+       "test": "s2_mts_held_note_retuned",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_per_channel",
+     "value": false,
+     "evidence": [
+      {
+       "run": "surge-xt-mts",
+       "test": "s4_mts_two_channels_two_tunings",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      },
+      {
+       "run": "surge-xt-mts",
+       "test": "s7_mts_one_channel_table",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "six-sines-1",
+   "adds_to_existing_profile": true,
+   "display_name": "Six Sines 1",
+   "plugin": {
+    "name": "Six Sines",
+    "version_prefix": "1.",
+    "measured_version": "1.2.0.18ecb36"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_client",
+     "value": true,
+     "evidence": [
+      {
+       "run": "six-sines-mts",
+       "test": "s1_mts_all_keys_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "run": "six-sines-mts",
+       "test": "s3_mts_one_key_minus31",
+       "window": "early",
+       "would_show": [
+        -31.2
+       ],
+       "shows": true
+      },
+      {
+       "e2e_check": "natural_note"
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_held_note_follows",
+     "value": true,
+     "evidence": [
+      {
+       "run": "six-sines-mts",
+       "test": "s2_mts_held_note_retuned",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "e2e_check": "held_note_after_change"
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_per_channel",
+     "value": true,
+     "evidence": [
+      {
+       "run": "six-sines-mts",
+       "test": "s4_mts_two_channels_two_tunings",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      },
+      {
+       "run": "six-sines-mts",
+       "test": "s7_mts_one_channel_table",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "e2e_check": "sharp_and_flat_on_one_key"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "dexed-1",
+   "adds_to_existing_profile": true,
+   "display_name": "Dexed 1",
+   "plugin": {
+    "name": "Dexed",
+    "version_prefix": "1.",
+    "measured_version": "1.1.0"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_client",
+     "value": true,
+     "evidence": [
+      {
+       "run": "dexed-mts",
+       "test": "s1_mts_all_keys_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "run": "dexed-mts",
+       "test": "s3_mts_one_key_minus31",
+       "window": "early",
+       "would_show": [
+        -31.2
+       ],
+       "shows": true
+      },
+      {
+       "e2e_check": "natural_note"
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_held_note_follows",
+     "value": true,
+     "evidence": [
+      {
+       "run": "dexed-mts",
+       "test": "s2_mts_held_note_retuned",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "e2e_check": "held_note_after_change"
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_per_channel",
+     "value": true,
+     "evidence": [
+      {
+       "run": "dexed-mts",
+       "test": "s4_mts_two_channels_two_tunings",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": true
+      },
+      {
+       "run": "dexed-mts",
+       "test": "s7_mts_one_channel_table",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "e2e_check": "sharp_and_flat_on_one_key"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profile_id": "ob-xf-nightly",
+   "adds_to_existing_profile": true,
+   "display_name": "OB-Xf nightly (1.1)",
+   "tolerance_cents": 5.0,
+   "plugin": {
+    "name": "OB-Xf",
+    "version_prefix": "1.1.",
+    "measured_version": "1.1.0.692 (nightly 2026-11-22, d5719be)"
+   },
+   "measured_on": "2026-11-23",
+   "facts": [
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_client",
+     "value": true,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly-mts",
+       "test": "s1_mts_all_keys_plus50",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      },
+      {
+       "run": "ob-xf-nightly-mts",
+       "test": "s3_mts_one_key_minus31",
+       "window": "early",
+       "would_show": [
+        -31.2
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_held_note_follows",
+     "value": false,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly-mts",
+       "test": "s2_mts_held_note_retuned",
+       "window": "late",
+       "would_show": [
+        50.0
+       ],
+       "shows": false
+      }
+     ]
+    },
+    {
+     "domain": "microtuning",
+     "key": "mts_esp_per_channel",
+     "value": true,
+     "evidence": [
+      {
+       "run": "ob-xf-nightly-mts",
+       "test": "s7_mts_one_channel_table",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    },
+    {
+     "domain": "ordering",
+     "key": "mts_esp_note_identity",
+     "value": "key",
+     "evidence": [
+      {
+       "run": "ob-xf-nightly-mts",
+       "test": "s4_mts_two_channels_two_tunings",
+       "window": "early",
+       "would_show": [
+        50.0,
+        -31.2
+       ],
+       "shows": false
+      },
+      {
+       "run": "ob-xf-nightly-mts",
+       "test": "s7_mts_one_channel_table",
+       "window": "early",
+       "would_show": [
+        50.0
+       ],
+       "shows": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

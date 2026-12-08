@@ -1,0 +1,63 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "chinese-gongche-provisional",
+  "display_name": "Chinese gongche provisional",
+  "tradition": "Chinese gongche MeloPresto extension",
+  "description": "Provisional relative display using gongche characters with high/low prefixes.",
+  "language": "zh",
+  "script": "Hani",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "低低凡",
+    "Du": "低低上",
+    "Su": "低低六",
+    "Ru": "低低尺",
+    "Lu": "低低五",
+    "Mu": "低低工",
+    "Tu": "低低乙",
+    "Fe": "低凡",
+    "De": "低上",
+    "Se": "低六",
+    "Ra": "低尺",
+    "Le": "低五",
+    "Me": "低工",
+    "Te": "低乙",
+    "Fa": "凡",
+    "Do": "上",
+    "So": "六",
+    "Re": "尺",
+    "La": "五",
+    "Mi": "工",
+    "Ti": "乙",
+    "Fi": "高凡",
+    "Di": "高上",
+    "Si": "高六",
+    "Ri": "高尺",
+    "Li": "高五",
+    "My": "高工",
+    "Ty": "高乙",
+    "Fy": "高高凡",
+    "Dy": "高高上",
+    "Sy": "高高六",
+    "Ry": "高高尺",
+    "Ly": "高高五",
+    "Mw": "高高工",
+    "Tw": "高高乙"
+  },
+  "source_notes": [
+    "Derived from Results_NoteNameResearch.md section 5.1.",
+    "The report calls the accidental layer reconstructed and not fully standardized.",
+    "Research table used the old m5=+10 Di canonical reference; this pack keys that note class as Ty."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "review_status": "provisional",
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 5.1"
+  ]
+}

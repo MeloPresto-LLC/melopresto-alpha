@@ -1,0 +1,14 @@
+[package]
+name = "melo-note"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-lattice = { path = "../dt-lattice" }
+melo-octave = { path = "../melo-octave" }
+melo-note-class = { path = "../melo-note-class" }
+
+[lib]
+path = "src/lib.rs"

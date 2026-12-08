@@ -1,0 +1,534 @@
+{
+ "verifier": "sdk/conformance/realtime-export/probe/run_e2e.py",
+ "route_check": "ROUTE CHECK, NOT A SHIPPED SELECTION. No shipped profile selects MtsEspMaster. This run handed the renderer a copy of the profiles in which this plug-in's tuning facts are stated false and its MPE facts are left out, so that MtsEspMaster is selected.",
+ "results": [
+  {
+   "profile_id": "six-sines-1",
+   "plugin_file": "Six Sines.vst3",
+   "route_check": "ROUTE CHECK, NOT A SHIPPED SELECTION. No shipped profile selects MtsEspMaster. This run handed the renderer a copy of the profiles in which this plug-in's tuning facts are stated false and its MPE facts are left out, so that MtsEspMaster is selected.",
+   "withheld_facts": [
+    "vst3_note_on_tuning stated false (shipped: true)",
+    "vst3_tuning_expression stated false (shipped: true)",
+    "mpe left out (shipped: false)"
+   ],
+   "plugin_name": "Six Sines",
+   "plugin_version": "1.2.0.18ecb36",
+   "plugin_sha256": "52b0704f5a1366d35570dfe9d78c298701f70bea9d448b940d3e874b1e7b3477",
+   "selected_profile": "six-sines-1",
+   "shipped_profile_sha256": "76bab0efe6f3a2cf3c86dc0d3d065d2189a281b90aa7177e8c2718068713b3e2",
+   "output_mode": "MtsEspMaster",
+   "note_identity": "NoteId",
+   "omitted_notes": 1,
+   "refused_pitch_changes": 0,
+   "sample_rate": 48000,
+   "tolerance_cents": 1.0,
+   "method": "peak",
+   "checks": [
+    {
+     "name": "reference",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "natural_note",
+     "expected_cents": [
+      12.5
+     ],
+     "observed_cents": [
+      12.49
+     ],
+     "pass": true
+    },
+    {
+     "name": "sharp_and_flat_on_one_key",
+     "expected_cents": [
+      -20.5,
+      20.5
+     ],
+     "observed_cents": [
+      -20.48,
+      20.47
+     ],
+     "pass": true
+    },
+    {
+     "name": "two_sharps_need_one_key",
+     "expected_cents": [
+      -20.5
+     ],
+     "observed_cents": [
+      -20.5
+     ],
+     "pass": true
+    },
+    {
+     "name": "one_note_left_out_and_counted",
+     "expected_cents": null,
+     "observed_cents": null,
+     "expected_count": 1,
+     "observed_count": 1,
+     "pass": true
+    },
+    {
+     "name": "held_note_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      40.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "double_flat_and_natural_on_one_key",
+     "expected_cents": [
+      3.4,
+      44.5
+     ],
+     "observed_cents": [
+      3.38,
+      44.51
+     ],
+     "pass": true
+    },
+    {
+     "name": "double_sharp_and_natural_on_one_key",
+     "expected_cents": [
+      -44.5,
+      -3.4
+     ],
+     "observed_cents": [
+      -44.5,
+      -3.41
+     ],
+     "pass": true
+    },
+    {
+     "name": "unison_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "unison_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      40.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "no_held_note_change_refused",
+     "expected_cents": null,
+     "observed_cents": null,
+     "expected_count": 0,
+     "observed_count": 0,
+     "pass": true
+    }
+   ],
+   "status": "pass",
+   "runs": 3,
+   "runs_passed": 3,
+   "observed_by_run": [
+    {
+     "reference": [
+      -0.01
+     ],
+     "natural_note": [
+      12.49
+     ],
+     "sharp_and_flat_on_one_key": [
+      -20.48,
+      20.47
+     ],
+     "two_sharps_need_one_key": [
+      -20.5
+     ],
+     "one_note_left_out_and_counted": 1,
+     "held_note_before_change": [
+      -0.01
+     ],
+     "held_note_after_change": [
+      40.0
+     ],
+     "double_flat_and_natural_on_one_key": [
+      3.38,
+      44.51
+     ],
+     "double_sharp_and_natural_on_one_key": [
+      -44.5,
+      -3.41
+     ],
+     "unison_before_change": [
+      -0.01
+     ],
+     "unison_after_change": [
+      40.0
+     ],
+     "no_held_note_change_refused": 0
+    },
+    {
+     "reference": [
+      -0.01
+     ],
+     "natural_note": [
+      12.49
+     ],
+     "sharp_and_flat_on_one_key": [
+      -20.48,
+      20.47
+     ],
+     "two_sharps_need_one_key": [
+      -20.5
+     ],
+     "one_note_left_out_and_counted": 1,
+     "held_note_before_change": [
+      -0.01
+     ],
+     "held_note_after_change": [
+      40.0
+     ],
+     "double_flat_and_natural_on_one_key": [
+      3.38,
+      44.51
+     ],
+     "double_sharp_and_natural_on_one_key": [
+      -44.5,
+      -3.41
+     ],
+     "unison_before_change": [
+      -0.01
+     ],
+     "unison_after_change": [
+      40.0
+     ],
+     "no_held_note_change_refused": 0
+    },
+    {
+     "reference": [
+      -0.01
+     ],
+     "natural_note": [
+      12.49
+     ],
+     "sharp_and_flat_on_one_key": [
+      -20.48,
+      20.47
+     ],
+     "two_sharps_need_one_key": [
+      -20.5
+     ],
+     "one_note_left_out_and_counted": 1,
+     "held_note_before_change": [
+      -0.01
+     ],
+     "held_note_after_change": [
+      40.0
+     ],
+     "double_flat_and_natural_on_one_key": [
+      3.38,
+      44.51
+     ],
+     "double_sharp_and_natural_on_one_key": [
+      -44.5,
+      -3.41
+     ],
+     "unison_before_change": [
+      -0.01
+     ],
+     "unison_after_change": [
+      40.0
+     ],
+     "no_held_note_change_refused": 0
+    }
+   ]
+  },
+  {
+   "profile_id": "dexed-1",
+   "plugin_file": "Dexed.vst3",
+   "route_check": "ROUTE CHECK, NOT A SHIPPED SELECTION. No shipped profile selects MtsEspMaster. This run handed the renderer a copy of the profiles in which this plug-in's tuning facts are stated false and its MPE facts are left out, so that MtsEspMaster is selected.",
+   "withheld_facts": [
+    "vst3_note_on_tuning stated false (shipped: false)",
+    "vst3_tuning_expression stated false (shipped: false)",
+    "mpe left out (shipped: true)",
+    "mpe_enable left out (shipped: \"already_on\")",
+    "mpe_pitch_bend_range_semitones left out (shipped: 24)",
+    "mpe_pitch_bend_range_settable left out (shipped: false)",
+    "mpe_pitch_bend_follows_note_on left out (shipped: true)"
+   ],
+   "plugin_name": "Dexed",
+   "plugin_version": "1.1.0",
+   "plugin_sha256": "b7317279bdd323d6cc1df902e02006e2b3b0f78cb24b0193dd067f306e37aafa",
+   "selected_profile": "dexed-1",
+   "shipped_profile_sha256": "b2c43c9df6c116a7acc6760429e41c5ef4bb585bec421b11c698e6b355d7d52f",
+   "output_mode": "MtsEspMaster",
+   "note_identity": "ChannelAndKey",
+   "omitted_notes": 1,
+   "refused_pitch_changes": 0,
+   "sample_rate": 48000,
+   "tolerance_cents": 1.0,
+   "method": "peak",
+   "checks": [
+    {
+     "name": "reference",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "natural_note",
+     "expected_cents": [
+      12.5
+     ],
+     "observed_cents": [
+      12.5
+     ],
+     "pass": true
+    },
+    {
+     "name": "sharp_and_flat_on_one_key",
+     "expected_cents": [
+      -20.5,
+      20.5
+     ],
+     "observed_cents": [
+      -20.46,
+      20.46
+     ],
+     "pass": true
+    },
+    {
+     "name": "two_sharps_need_one_key",
+     "expected_cents": [
+      -20.5
+     ],
+     "observed_cents": [
+      -20.51
+     ],
+     "pass": true
+    },
+    {
+     "name": "one_note_left_out_and_counted",
+     "expected_cents": null,
+     "observed_cents": null,
+     "expected_count": 1,
+     "observed_count": 1,
+     "pass": true
+    },
+    {
+     "name": "held_note_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      39.84
+     ],
+     "pass": true
+    },
+    {
+     "name": "double_flat_and_natural_on_one_key",
+     "expected_cents": [
+      3.4,
+      44.5
+     ],
+     "observed_cents": [
+      3.39,
+      44.5
+     ],
+     "pass": true
+    },
+    {
+     "name": "double_sharp_and_natural_on_one_key",
+     "expected_cents": [
+      -44.5,
+      -3.4
+     ],
+     "observed_cents": [
+      -44.45,
+      -3.45
+     ],
+     "pass": true
+    },
+    {
+     "name": "unison_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "unison_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      39.84
+     ],
+     "pass": true
+    },
+    {
+     "name": "no_held_note_change_refused",
+     "expected_cents": null,
+     "observed_cents": null,
+     "expected_count": 0,
+     "observed_count": 0,
+     "pass": true
+    }
+   ],
+   "status": "pass",
+   "runs": 3,
+   "runs_passed": 3,
+   "observed_by_run": [
+    {
+     "reference": [
+      -0.0
+     ],
+     "natural_note": [
+      12.5
+     ],
+     "sharp_and_flat_on_one_key": [
+      -20.46,
+      20.46
+     ],
+     "two_sharps_need_one_key": [
+      -20.51
+     ],
+     "one_note_left_out_and_counted": 1,
+     "held_note_before_change": [
+      -0.0
+     ],
+     "held_note_after_change": [
+      39.84
+     ],
+     "double_flat_and_natural_on_one_key": [
+      3.39,
+      44.5
+     ],
+     "double_sharp_and_natural_on_one_key": [
+      -44.45,
+      -3.45
+     ],
+     "unison_before_change": [
+      -0.0
+     ],
+     "unison_after_change": [
+      39.84
+     ],
+     "no_held_note_change_refused": 0
+    },
+    {
+     "reference": [
+      -0.0
+     ],
+     "natural_note": [
+      12.5
+     ],
+     "sharp_and_flat_on_one_key": [
+      -20.46,
+      20.46
+     ],
+     "two_sharps_need_one_key": [
+      -20.51
+     ],
+     "one_note_left_out_and_counted": 1,
+     "held_note_before_change": [
+      -0.0
+     ],
+     "held_note_after_change": [
+      39.84
+     ],
+     "double_flat_and_natural_on_one_key": [
+      3.39,
+      44.5
+     ],
+     "double_sharp_and_natural_on_one_key": [
+      -44.45,
+      -3.45
+     ],
+     "unison_before_change": [
+      -0.0
+     ],
+     "unison_after_change": [
+      39.84
+     ],
+     "no_held_note_change_refused": 0
+    },
+    {
+     "reference": [
+      -0.0
+     ],
+     "natural_note": [
+      12.5
+     ],
+     "sharp_and_flat_on_one_key": [
+      -20.46,
+      20.46
+     ],
+     "two_sharps_need_one_key": [
+      -20.51
+     ],
+     "one_note_left_out_and_counted": 1,
+     "held_note_before_change": [
+      -0.0
+     ],
+     "held_note_after_change": [
+      39.84
+     ],
+     "double_flat_and_natural_on_one_key": [
+      3.39,
+      44.5
+     ],
+     "double_sharp_and_natural_on_one_key": [
+      -44.45,
+      -3.45
+     ],
+     "unison_before_change": [
+      -0.0
+     ],
+     "unison_after_change": [
+      39.84
+     ],
+     "no_held_note_change_refused": 0
+    }
+   ]
+  }
+ ]
+}

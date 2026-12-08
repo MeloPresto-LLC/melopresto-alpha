@@ -1,0 +1,63 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "sargam-current",
+  "display_name": "Sargam current",
+  "tradition": "Current MeloPresto sargam display table",
+  "description": "Current MeloPresto sargam display using native komal/tivra direction markers (↓ komal, ↑ tivra), replacing the earlier Western sharp/flat placeholder.",
+  "language": "hi",
+  "script": "Latn",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "Ma↓↓",
+    "Du": "Sa↓↓",
+    "Su": "Pa↓↓",
+    "Ru": "Re↓↓",
+    "Lu": "Dha↓↓",
+    "Mu": "Ga↓↓",
+    "Tu": "Ni↓↓",
+    "Fe": "Ma↓",
+    "De": "Sa↓",
+    "Se": "Pa↓",
+    "Ra": "Re↓",
+    "Le": "Dha↓",
+    "Me": "Ga↓",
+    "Te": "Ni↓",
+    "Fa": "Ma",
+    "Do": "Sa",
+    "So": "Pa",
+    "Re": "Re",
+    "La": "Dha",
+    "Mi": "Ga",
+    "Ti": "Ni",
+    "Fi": "Ma↑",
+    "Di": "Sa↑",
+    "Si": "Pa↑",
+    "Ri": "Re↑",
+    "Li": "Dha↑",
+    "My": "Ga↑",
+    "Ty": "Ni↑",
+    "Fy": "Ma↑↑",
+    "Dy": "Sa↑↑",
+    "Sy": "Pa↑↑",
+    "Ry": "Re↑↑",
+    "Ly": "Dha↑↑",
+    "Mw": "Ga↑↑",
+    "Tw": "Ni↑↑"
+  },
+  "source_notes": [
+    "Conformant komal/tivra scheme from Plans/Results_NoteNameResearch.md section 3.1, replacing the earlier Western sharp/flat glyphs.",
+    "↓ = komal (lowered), ↑ = tivra (raised); native Hindustani Bhatkhande notation uses an underline (komal) and an overbar (tivra), here rendered as direction arrows for plain-text display.",
+    "Symmetrizing komal/tivra across all seven sargam roots is a MeloPresto design extension beyond standard usage (Sa and Pa are normally achala; only Re/Ga/Dha/Ni take komal; only Ma takes tivra)."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "review_status": "provisional",
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 3.1"
+  ]
+}

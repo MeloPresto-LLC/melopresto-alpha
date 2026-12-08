@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- tonic-indicator: canonical MeloPresto Staff glyph source (generated file).
+     Rule: Hollow vertex-up square: black outline (10-cent pen), transparent fill, 130 cents tall at staff scale against 100-cent scale dots, so the underlying dot shows through; over a triangle dot the ring alone shifts one twelfth of the dot height toward the triangle's centroid.
+     Provenance: Constructed programmatically for the JiMS Foundation, 2026-08-13, from the documented geometric rules in melo-staff/src/glyphs.rs (tool: this Rust source; author of record: Jim Plamondon, JiMS Foundation; construction executed by Claude under owner direction). No third-party outline was traced or copied.
+     Regenerate: cargo run -p staff-glyph-export (writes crates/melo-staff/assets/glyphs/) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<rect width="1000" height="1000" fill="white"/>
+<path fill="none" stroke="black" stroke-width="40.0" d="M 500.0 240.0 L 760.0 500.0 L 500.0 760.0 L 240.0 500.0 Z"/>
+</svg>

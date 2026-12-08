@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "piece": "melo-enrichment-v5-12-tet",
+      "source": "source-v5/tie-and-mode.musicxml",
+      "timeline": "source-v5/12-tet.json"
+    },
+    {
+      "piece": "melo-enrichment-v5-7-tet",
+      "source": "source-v5/tie-and-mode.musicxml",
+      "timeline": "source-v5/7-tet.json"
+    },
+    {
+      "piece": "melo-enrichment-v5-5-tet",
+      "source": "source-v5/tie-and-mode.musicxml",
+      "timeline": "source-v5/5-tet.json"
+    }
+  ]
+}

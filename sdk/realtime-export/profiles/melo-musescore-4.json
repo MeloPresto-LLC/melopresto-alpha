@@ -1,0 +1,15 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "melo-musescore-4",
+  "display_name": "MeloPresto Score 4",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "melo-musescore", "firmware_prefix": "4.", "route_prefix": null},
+  "facts": [
+    {"domain": "protocols", "key": "midi1", "value": true}
+  ],
+  "control_maps": [],
+  "source_evidence": ["https://github.com/JimPlamondon/MuseScore/tree/c80253ec97f7fb59a340c002ad62a0daff01b323", "sdk/conformance/realtime-export/evidence/phase-0-preflight.md#melo-enabled-musescore"]
+}

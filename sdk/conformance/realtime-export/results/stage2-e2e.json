@@ -1,0 +1,369 @@
+{
+ "verifier": "sdk/conformance/realtime-export/probe/run_e2e.py",
+ "results": [
+  {
+   "profile_id": "six-sines-1-clap",
+   "plugin_file": "Six Sines.clap",
+   "plugin_name": "Six Sines",
+   "plugin_version": "1.2.0.18ecb36",
+   "plugin_sha256": "1f30c882f12c0ecf5752a28b9820cec9c0591b8d0dce37082394716ee95393f0",
+   "selected_profile": "six-sines-1-clap",
+   "profile_sha256": "38cee643ff0cb4016f9cd376b6811d5782baa2413b81c9bfa07b82ad3ec632a7",
+   "output_mode": "ClapTuningExpression",
+   "note_identity": "NoteId",
+   "omitted_notes": 0,
+   "sample_rate": 48000,
+   "block_size": 256,
+   "tolerance_cents": 1.0,
+   "method": "peak",
+   "checks": [
+    {
+     "name": "reference",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "plus_50",
+     "expected_cents": [
+      50.0
+     ],
+     "observed_cents": [
+      50.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "minus_31_2",
+     "expected_cents": [
+      -31.2
+     ],
+     "observed_cents": [
+      -31.2
+     ],
+     "pass": true
+    },
+    {
+     "name": "key_60",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "two_notes_one_key",
+     "expected_cents": [
+      -31.2,
+      50.0
+     ],
+     "observed_cents": [
+      -31.2,
+      50.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      40.0
+     ],
+     "pass": true
+    }
+   ],
+   "status": "pass"
+  },
+  {
+   "profile_id": "surge-xt-1-clap",
+   "plugin_file": "Surge XT.clap",
+   "plugin_name": "Surge XT",
+   "plugin_version": "1.3.4",
+   "plugin_sha256": "95bde486416d56671456ca3a7ff408bde4be7eb2c9b5027b51877c02ee8d8038",
+   "selected_profile": "surge-xt-1-clap",
+   "profile_sha256": "872f145b475ee8e258ca44d1fb7f7421ee25929b495cd01d4312b8b6539f9e18",
+   "output_mode": "ClapTuningExpression",
+   "note_identity": "NoteId",
+   "omitted_notes": 0,
+   "sample_rate": 48000,
+   "block_size": 256,
+   "tolerance_cents": 1.0,
+   "method": "peak",
+   "checks": [
+    {
+     "name": "reference",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "plus_50",
+     "expected_cents": [
+      50.0
+     ],
+     "observed_cents": [
+      50.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "minus_31_2",
+     "expected_cents": [
+      -31.2
+     ],
+     "observed_cents": [
+      -31.2
+     ],
+     "pass": true
+    },
+    {
+     "name": "key_60",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "two_notes_one_key",
+     "expected_cents": [
+      -31.2,
+      50.0
+     ],
+     "observed_cents": [
+      -31.2,
+      50.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      40.0
+     ],
+     "pass": true
+    }
+   ],
+   "status": "pass"
+  },
+  {
+   "profile_id": "dexed-1-clap",
+   "plugin_file": "Dexed.clap",
+   "plugin_name": "Dexed",
+   "plugin_version": "1.1.0",
+   "plugin_sha256": "aa37f2ed622f50ce91faa177e068bbde17a7c7139e38a2a32a8132b54789323f",
+   "selected_profile": "dexed-1-clap",
+   "profile_sha256": "6bdd2bb0936844f2290b42e5fd53b7d19436cc89ab41ef071987acc6a621019b",
+   "output_mode": "LegacyMidi1Mpe",
+   "note_identity": "ChannelAndKey",
+   "omitted_notes": 0,
+   "sample_rate": 48000,
+   "block_size": 256,
+   "tolerance_cents": 1.0,
+   "method": "peak",
+   "checks": [
+    {
+     "name": "reference",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "plus_50",
+     "expected_cents": [
+      50.0
+     ],
+     "observed_cents": [
+      50.1
+     ],
+     "pass": true
+    },
+    {
+     "name": "minus_31_2",
+     "expected_cents": [
+      -31.2
+     ],
+     "observed_cents": [
+      -31.07
+     ],
+     "pass": true
+    },
+    {
+     "name": "key_60",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.02
+     ],
+     "pass": true
+    },
+    {
+     "name": "two_notes_one_key",
+     "expected_cents": [
+      -31.2,
+      50.0
+     ],
+     "observed_cents": [
+      -31.07,
+      50.09
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -0.0
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      39.93
+     ],
+     "pass": true
+    }
+   ],
+   "status": "pass"
+  },
+  {
+   "profile_id": "ob-xf-nightly-clap",
+   "plugin_file": "OB-Xf.clap",
+   "plugin_name": "OB-Xf",
+   "plugin_version": "1.1.0.692",
+   "plugin_sha256": "eca78bc9fae03488c086d787030f5a971133061e2eb78528584e5bd872347b63",
+   "selected_profile": "ob-xf-nightly-clap",
+   "profile_sha256": "48700b8d11d219bdfe93bf8ea1d7545940a646dbd6f2028216a780268be12681",
+   "output_mode": "LegacyMidi1Mpe",
+   "note_identity": "ChannelAndKey",
+   "omitted_notes": 0,
+   "sample_rate": 48000,
+   "block_size": 256,
+   "tolerance_cents": 5.0,
+   "method": "peak",
+   "checks": [
+    {
+     "name": "reference",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -2.64
+     ],
+     "pass": true
+    },
+    {
+     "name": "plus_50",
+     "expected_cents": [
+      50.0
+     ],
+     "observed_cents": [
+      47.01
+     ],
+     "pass": true
+    },
+    {
+     "name": "minus_31_2",
+     "expected_cents": [
+      -31.2
+     ],
+     "observed_cents": [
+      -31.55
+     ],
+     "pass": true
+    },
+    {
+     "name": "key_60",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      -3.07
+     ],
+     "pass": true
+    },
+    {
+     "name": "two_notes_one_key",
+     "expected_cents": [
+      -31.2,
+      50.0
+     ],
+     "observed_cents": [
+      -28.27,
+      51.72
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_before_change",
+     "expected_cents": [
+      0.0
+     ],
+     "observed_cents": [
+      1.96
+     ],
+     "pass": true
+    },
+    {
+     "name": "held_note_after_change",
+     "expected_cents": [
+      40.0
+     ],
+     "observed_cents": [
+      41.96
+     ],
+     "pass": true
+    }
+   ],
+   "status": "pass"
+  }
+ ]
+}

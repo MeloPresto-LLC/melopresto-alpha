@@ -1,0 +1,50 @@
+[package]
+name = "melo-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Stable maker-facing DTO and wrapper surface over the MeloPresto kernel crates."
+
+[dependencies]
+schemars = { version = "=1.2.2", optional = true }
+melo-sound = { path = "../melo-sound" }
+dt-synth = { path = "../dt-synth" }
+melo-realtime-export = { path = "../melo-realtime-export" }
+melo-midi = { path = "../melo-midi" }
+melo-osc = { path = "../melo-osc" }
+melo-vst3 = { path = "../melo-vst3" }
+dt-tuning = { path = "../dt-tuning" }
+dt-lattice = { path = "../dt-lattice" }
+melo-octave = { path = "../melo-octave" }
+melo-notation-labels = { path = "../melo-notation-labels" }
+melo-note-class = { path = "../melo-note-class" }
+melo-intervals = { path = "../melo-intervals" }
+melo-note = { path = "../melo-note" }
+melo-scale = { path = "../melo-scale" }
+melo-staff = { path = "../melo-staff" }
+melo-chord = { path = "../melo-chord" }
+melo-song = { path = "../melo-song" }
+dt-geometry = { path = "../dt-geometry" }
+melo-wicki = { path = "../melo-wicki" }
+melo-defaults = { path = "../melo-defaults" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10.9"
+roxmltree = "0.21.1"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+song-schema = ["dep:schemars", "melo-song/json-schema", "melo-staff/json-schema"]
+
+[[bin]]
+name = "melo-song-schema"
+path = "src/bin/melo-song-schema.rs"
+required-features = ["song-schema"]
+
+[dev-dependencies]
+
+[build-dependencies]
+sha2 = "0.10.9"

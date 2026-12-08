@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://melopresto.com/schemas/sdk/notation/note-label-pack.schema.json",
+  "title": "MeloPresto note-label pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "display_name",
+    "tradition",
+    "description",
+    "language",
+    "script",
+    "direction",
+    "canonical_basis",
+    "pitch_model",
+    "labels",
+    "source_notes",
+    "rights"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "note-label-pack/31NoteClassNames" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "display_name": { "type": "string" },
+    "tradition": { "type": "string" },
+    "description": { "type": "string" },
+    "language": { "type": "string" },
+    "script": { "type": "string" },
+    "direction": { "enum": ["ltr", "rtl"] },
+    "canonical_basis": { "const": "31NoteClassNames" },
+    "pitch_model": { "const": "relative-movable" },
+    "labels": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "minProperties": 35,
+      "maxProperties": 35
+    },
+    "source_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "rights": {
+      "type": "object",
+      "required": ["copyright", "license"],
+      "additionalProperties": true,
+      "properties": {
+        "copyright": { "type": "string" },
+        "license": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "review_status": { "type": "string" },
+    "provenance": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

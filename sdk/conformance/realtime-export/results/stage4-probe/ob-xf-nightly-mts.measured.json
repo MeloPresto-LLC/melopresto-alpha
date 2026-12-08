@@ -1,0 +1,185 @@
+{
+ "name": "OB-Xf",
+ "vendor": "Surge Synth Team",
+ "sdk_version": "VST 3.8.0",
+ "has_note_expression_controller": false,
+ "note_expressions": [],
+ "has_midi_mapping": true,
+ "sample_rate": 48000,
+ "plugin_file": "OB-Xf.vst3",
+ "mts_library_present": true,
+ "mts_master_registered": true,
+ "mts_clients": 1,
+ "measured": [
+  {
+   "name": "s0_mts_equal_table",
+   "what": "MTS-ESP master registered, table at 12-TET; note-on key 69 (the reference)",
+   "peak": 0.11616,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.584,
+     "cents_from_key": -1.64
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.586,
+     "cents_from_key": -1.63
+    }
+   ]
+  },
+  {
+   "name": "s1_mts_all_keys_plus50",
+   "what": "table set to every key 50 cents sharp before the note; note-on key 69 (+50 if the plug-in reads the table when a note starts)",
+   "peak": 0.118081,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 453.049,
+     "cents_from_key": 50.6
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 453.043,
+     "cents_from_key": 50.57
+    }
+   ]
+  },
+  {
+   "name": "s2_mts_held_note_retuned",
+   "what": "table at 12-TET; note-on key 69; at 1.0 s key 69 alone is set 50 cents sharp while the note is held (late window +50 if a held note follows the table)",
+   "peak": 0.116273,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.234,
+     "cents_from_key": -3.02
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.245,
+     "cents_from_key": -2.98
+    }
+   ]
+  },
+  {
+   "name": "s3_mts_one_key_minus31",
+   "what": "table at 12-TET but key 69 alone 31.2 cents flat; note-on key 69",
+   "peak": 0.117337,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 432.246,
+     "cents_from_key": -30.78
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 432.241,
+     "cents_from_key": -30.8
+    }
+   ]
+  },
+  {
+   "name": "s4_mts_two_channels_two_tunings",
+   "what": "per-channel tables: key 69 is 50 cents sharp on channel 1 and 31.2 cents flat on channel 2; key 69 held on both channels (two pitches if the plug-in reads per-channel tables)",
+   "peak": 0.126424,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 432.13,
+     "cents_from_key": -31.25
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 432.133,
+     "cents_from_key": -31.24
+    }
+   ]
+  },
+  {
+   "name": "s6_mts_neighbour_key_carries_second_pitch",
+   "what": "table at 12-TET but key 70 alone set to the pitch of key 69 less 31.2 cents; keys 69 and 70 held together (0 and -31.2 if a neighbouring key can carry a second pitch close to the first)",
+   "peak": 0.24773,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.704,
+     "cents_from_key": 2.77
+    },
+    {
+     "hz": 432.389,
+     "cents_from_key": -30.21
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 440.67,
+     "cents_from_key": 2.63
+    },
+    {
+     "hz": 432.402,
+     "cents_from_key": -30.16
+    }
+   ]
+  },
+  {
+   "name": "s8_mts_neighbour_key_alone",
+   "what": "table at 12-TET but key 70 alone set to the pitch of key 69; note-on key 70 only (0, and a spectrum to compare with s0: what else the plug-in ties to the key number)",
+   "peak": 0.12581,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.457,
+     "cents_from_key": 1.8
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 440.468,
+     "cents_from_key": 1.84
+    }
+   ]
+  },
+  {
+   "name": "s7_mts_one_channel_table",
+   "what": "per-channel table: key 69 is 50 cents sharp on channel 1 only, the main table at 12-TET; one note, key 69 on channel 1 (+50 if the plug-in reads per-channel tables)",
+   "peak": 0.116099,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 453.495,
+     "cents_from_key": 52.3
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 453.491,
+     "cents_from_key": 52.29
+    }
+   ]
+  },
+  {
+   "name": "s5_mts_equal_again",
+   "what": "table back at 12-TET; note-on key 69 (0 if the plug-in follows the table back)",
+   "peak": 0.118174,
+   "reference_hz": 440.0,
+   "early_0.3_0.9s": [
+    {
+     "hz": 439.32,
+     "cents_from_key": -2.68
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.322,
+     "cents_from_key": -2.67
+    }
+   ]
+  }
+ ]
+}

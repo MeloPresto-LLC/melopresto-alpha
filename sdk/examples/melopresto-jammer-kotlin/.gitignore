@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 MeloPresto project contributors
+# SPDX-License-Identifier: CC0-1.0
+
+app/src/debug/res/raw/respect_testkit_ca.crt
+iosApp/*.xcodeproj/
+iosApp/DerivedData/

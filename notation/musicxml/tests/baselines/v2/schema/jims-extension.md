@@ -1,0 +1,25 @@
+# The JiMS MusicXML extension (`urn:jims:musicxml:2`)
+
+This fork layers the JiMS (JiMS iGetIt! Music System) namespace over standard MusicXML. The JiMS Kernel (repository `jims`, crate `jims-staff`, contract `jimstaff-v1`, pinned at merge commit `b6c4f9dcc4`) is the single authority for every musical fact; these elements transport Kernel state and Kernel-derived values without redefining them. Standard MusicXML content keeps its upstream meaning unchanged.
+
+## Validation profiles
+
+- **Extended profile**: a JiMS document validates against this fork's `schema/musicxml.xsd` (which imports `schema/jims.xsd`) plus the Schematron rules in `tests/validations/jims.sch`. Commands, from `tests/`: `xmllint --schema ../schema/musicxml.xsd <file> --noout` with `XML_CATALOG_FILES=../schema/catalog.xml`, and `./schematron.py validations/jims.xsl <file>`. Regenerate `jims.xsl` with `./transpile.py validations/jims.sch > validations/jims.xsl`.
+- **Standard fallback**: `schema/jims-to-standard.xsl` deterministically projects an extended document to unchanged upstream MusicXML (validated against the pristine upstream schema at the fork point). The projection is explicitly lossy, records that fact in `identification/miscellaneous`, preserves all non-JiMS content and unknown foreign namespaces, is idempotent on its own output, and fails closed when a strict-fallback document lacks a Kernel-produced standard pitch. An unmodified upstream validator does not accept the extended document itself.
+
+## Elements
+
+- `jims:staff-state` (in `attributes`, repeatable, optional `number` staff target): the complete JiMStaff V2 state (`JiMStaffStateV2`) — `scale` (ordered `jims-intervals` labels; the defining cycle starts on Re), `collection-rotation` (integer; 0 = Re-anchored placement), `mode-rotation` (non-negative; selects the tonic member in staff order, 0 = Do-mode), `generator-cents` and `period-cents` (decimals; version 1 requires exactly 1200 within the Kernel tolerance), `embedding` (`large-steps`, `small-steps` for `IsotoneLaneDefinition::mos_embedding`), `extent` (`lower-do-register`, positive `period-count`), optional `tonic-extent` (`tonic-bounded` | `tonic-centered` — the per-span token derived at authoring and saved, first-class in V2; V2 evidence vectors declare it explicitly), and optional `reference` (exactly one of `reference-pitch@key-number`, `pitch-class` 0-11, or positive finite `frequency-hz`; absent means none).
+- `jims:pitch` (in `note`, directly after the standard pitch): the authoritative note identity, attributes `n-per` (integer) and `n-gen` (-17..17). The standard `pitch` beside it is the Kernel's derived compatibility projection and is never authoritative over the JiMS identity — identities survive even when distinct identities share one staff ordinate.
+- `jims:tuning-trajectory` (a `direction-type` branch): printed continuous tuning. Standard `direction` placement, `offset`, staff targeting, and document `divisions` establish score time; each `segment` carries positive `duration-divisions`, `start-cents`, `end-cents`, `interpolation` (`linear` or `cubic-bezier`), and for cubic exactly two `control` points with normalized `time` and `value-cents`. Joined segments agree at shared endpoints. Temperament identity is deliberately not representable.
+- `jims:provenance` (in `identification`, before `miscellaneous`): one or more `resource` entries with `role` (`source`, `master`, `arrangement`), `uri`, `media-type`, optional 64-hex `sha-256`, and optional text; optional `fallback-profile="strict"` requiring every JiMS-identified note to carry its standard projection.
+
+## Semantics and oracles
+
+The V2 revision (2026-08-14, owner-accepted Milestone 2) adds first-class `tonic-extent` and documents the mid-score mode-change convention: a later `attributes` position may carry a second `jims:staff-state` changing `mode-rotation` (each span carrying its own `tonic-extent`) while every unrelated field is preserved — the repeated-staff-state container itself is unchanged from v1. The `jims:tuning-trajectory` representation is distinct, already settled, and untouched by V2.
+
+Units are cents (period fixed at 1200 for v2), MusicXML divisions for score time, and normalized [0,1] for control times. Ordering rules (collision front order ascending |nGen|, staff-order tonic indexing) live in the Kernel. Semantic consistency of transported values is checked against the pinned Kernel conformance vectors in `tests/vectors/musicxml_conformance_v1.json` (`tests/jims_semantics.py`) — never by re-implementing tuning arithmetic here. The unreferenced-Re0 fallback anchor is the JiMS conventional Re0-to-D4 compatibility anchor, produced by the Kernel, marked `inferred-re0-d4` in fallback metadata, and never written back as an authoritative reference.
+
+## Test entrypoints
+
+`tests/jims-test.sh --all` (or `--case <id>`; `--list` enumerates the contract-bound case ids) plus the standard `tests/test.sh` suite, which validates every `jims-*.musicxml` fixture under both profiles per `tests/assertions.json`.

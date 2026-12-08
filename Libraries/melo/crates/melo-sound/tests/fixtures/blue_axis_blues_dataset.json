@@ -1,0 +1,58 @@
+{
+  "schema": "melo.blue_axis.blues_dataset/1",
+  "source": "melo-papers/Research/blue_axis/The_Blue_Axis.md (owner-corrected 2026-07-24); positions and ratios binding as printed",
+  "axis_units": "dimensionless t in [-1.0, +1.0]; NOT cents; each class converts t to its own tuning deviation",
+  "delta_semantics": "deviation in cents from the class's current tempered pitch; ratio targets anchored to the shipping tempered centers below (D-BA5)",
+  "position_names": {
+    "-1.0": "Far Left",
+    "-0.474": "Left (Kubik, septimal)",
+    "0.0": "Center (tempered rest)",
+    "0.153": "Near Right (Cutting)",
+    "0.445": "Mid Right (Pfleiderer / van der Merwe, neutral)",
+    "1.0": "Far Right"
+  },
+  "classes": [
+    {
+      "n_gen": -5,
+      "name": "Me",
+      "role": "blue third",
+      "center_cents": 300.0,
+      "alignments": [
+        { "position": -1.0, "ratio": [8, 7] },
+        { "position": -0.474, "ratio": [7, 6] },
+        { "position": 0.0, "tempered_center": true },
+        { "position": 0.153, "ratio": [6, 5] },
+        { "position": 0.445, "ratio": [11, 9] },
+        { "position": 1.0, "ratio": [81, 64] }
+      ]
+    },
+    {
+      "n_gen": -4,
+      "name": "Te",
+      "role": "blue seventh",
+      "center_cents": 1000.0,
+      "alignments": [
+        { "position": -1.0, "ratio": [12, 7] },
+        { "position": -0.474, "ratio": [7, 4] },
+        { "position": 0.0, "tempered_center": true },
+        { "position": 0.153, "ratio": [9, 5] },
+        { "position": 0.445, "ratio": [11, 6] },
+        { "position": 1.0, "ratio": [243, 128] }
+      ]
+    },
+    {
+      "n_gen": 4,
+      "name": "Fi",
+      "role": "blue fifth",
+      "center_cents": 600.0,
+      "alignments": [
+        { "position": -1.0, "ratio": [10, 7] },
+        { "position": -0.474, "ratio": [7, 5] },
+        { "position": 0.0, "tempered_center": true },
+        { "position": 0.153, "ratio": [7, 5] },
+        { "position": 0.445, "ratio": [11, 8] },
+        { "position": 1.0, "ratio": [15, 11] }
+      ]
+    }
+  ]
+}

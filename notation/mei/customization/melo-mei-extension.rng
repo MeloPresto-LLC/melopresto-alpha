@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+  MeloPresto MEI extension schema (namespace urn:melopresto:mei:1) - SOURCE, hand-authored.
+
+  Validates the single jm:record payload carried inside MEI extMeta by a MeloPresto
+  MEI file. Verbatim-embedded elements of the MeloPresto MusicXML extension
+  (urn:melopresto:musicxml:5) are constrained here structurally, mirroring the
+  owning schema in musicxml-melo (schema/melo-v5.xsd); that repository remains
+  the authority for the jx contract and this mirror must be re-synced if it
+  changes. `make schemas` composes this file into schema/mei-melo.rng.
+-->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0" ns="urn:melopresto:mei:1" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+
+  <start>
+    <ref name="jm.record"/>
+  </start>
+
+  <define name="frac">
+    <data type="token">
+      <param name="pattern">-?[0-9]+/[0-9]+</param>
+    </data>
+  </define>
+
+  <define name="idref">
+    <data type="token">
+      <param name="pattern">#.+</param>
+    </data>
+  </define>
+
+  <define name="jm.record">
+    <element name="record">
+      <attribute name="version"><value>1</value></attribute>
+      <ref name="jm.musicxml"/>
+      <optional><ref name="jm.review"/></optional>
+    </element>
+  </define>
+
+  <define name="jm.musicxml">
+    <element name="musicxml">
+      <optional><attribute name="work-id"/></optional>
+      <ref name="jx.reference-timeline"/><zeroOrMore><ref name="jm.part"/></zeroOrMore>
+      <ref name="jm.measures"/>
+      <ref name="jm.harmony"/>
+      <optional><ref name="jm.tempo"/></optional>
+      <optional><ref name="jm.source-supplement"/></optional>
+      <optional><ref name="jm.encoding"/></optional>
+      <zeroOrMore><ref name="jm.misc"/></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.part">
+    <element name="part">
+      <attribute name="ref"><ref name="idref"/></attribute>
+      <optional><attribute name="part-id"/></optional>
+      <optional><attribute name="name"/></optional>
+      <optional><attribute name="abbrev"/></optional>
+      <optional>
+        <attribute name="min-pitch-a"><data type="integer"><param name="minInclusive">0</param><param name="maxInclusive">127</param></data></attribute>
+        <attribute name="max-pitch-a"><data type="integer"><param name="minInclusive">0</param><param name="maxInclusive">127</param></data></attribute>
+      </optional>
+      <zeroOrMore><ref name="jm.state"/></zeroOrMore>
+      <ref name="jm.notes"/>
+      <zeroOrMore><ref name="jm.trajectory"/></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.state">
+    <element name="state">
+      <attribute name="xml:id" ns="http://www.w3.org/XML/1998/namespace"/>
+      <attribute name="measure"><data type="positiveInteger"/></attribute>
+      <attribute name="off"><ref name="frac"/></attribute>
+      <attribute name="annot"><ref name="idref"/></attribute>
+      <ref name="jx.staff-state"/>
+      </element>
+  </define>
+
+  <define name="jm.notes">
+    <element name="notes">
+      <zeroOrMore>
+        <element name="note">
+          <attribute name="ref"><ref name="idref"/></attribute>
+          <ref name="jx.pitch"/>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.trajectory">
+    <element name="trajectory">
+      <attribute name="measure"><data type="positiveInteger"/></attribute>
+      <attribute name="off"><ref name="frac"/></attribute>
+      <optional><attribute name="staff"><data type="positiveInteger"/></attribute></optional>
+      <ref name="jx.tuning-trajectory"/>
+    </element>
+  </define>
+
+  <define name="jm.measures">
+    <element name="measures">
+      <zeroOrMore>
+        <element name="measure">
+          <attribute name="ref"><ref name="idref"/></attribute>
+          <attribute name="len"><ref name="frac"/></attribute>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.harmony">
+    <element name="harmony">
+      <zeroOrMore>
+        <element name="event">
+          <attribute name="harm"><ref name="idref"/></attribute>
+          <attribute name="measure"><data type="positiveInteger"/></attribute>
+          <attribute name="off"><ref name="frac"/></attribute>
+          <optional><element name="chord-evidence">
+            <attribute name="origin"><choice><value>generated</value><value>manual</value></choice></attribute>
+            <text/>
+          </element></optional>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.tempo">
+    <element name="tempo">
+      <zeroOrMore>
+        <element name="event">
+          <attribute name="ref"><ref name="idref"/></attribute>
+          <attribute name="measure"><data type="positiveInteger"/></attribute>
+          <attribute name="off"><ref name="frac"/></attribute>
+          <optional><attribute name="beat-unit"/></optional>
+          <optional><attribute name="per-minute"/></optional>
+          <optional><attribute name="sound-tempo"/></optional>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.source-supplement">
+    <element name="source-supplement">
+      <attribute name="strict"><data type="boolean"/></attribute>
+      <zeroOrMore>
+        <element name="source">
+          <attribute name="ref"><ref name="idref"/></attribute>
+          <optional><attribute name="role">
+            <choice><value>source</value><value>master</value><value>arrangement</value></choice>
+          </attribute></optional>
+          <text/>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.encoding">
+    <element name="encoding">
+      <optional><attribute name="date"/></optional>
+      <zeroOrMore><element name="software"><text/></element></zeroOrMore>
+      <zeroOrMore>
+        <element name="supports">
+          <optional><attribute name="element"/></optional>
+          <optional><attribute name="type"/></optional>
+          <optional><attribute name="attribute"/></optional>
+          <optional><attribute name="value"/></optional>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="jm.misc">
+    <element name="misc">
+      <attribute name="name"/>
+      <text/>
+    </element>
+  </define>
+
+  <define name="jm.review">
+    <element name="review">
+      <attribute name="schema"/>
+      <element name="work"><ref name="jm.obj"/></element>
+      <zeroOrMore>
+        <element name="audit">
+          <attribute name="change"><ref name="idref"/></attribute>
+          <ref name="jm.obj"/>
+        </element>
+      </zeroOrMore>
+      <zeroOrMore>
+        <element name="adjudication">
+          <attribute name="annot"><ref name="idref"/></attribute>
+          <ref name="jm.obj"/>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <!-- Typed value tree: structured, schema-validated encoding of open
+       review-record content; every leaf is an addressable XML node. -->
+  <define name="jm.value">
+    <choice>
+      <ref name="jm.obj"/>
+      <element name="a"><optional><attribute name="n"/></optional>
+        <zeroOrMore><ref name="jm.value"/></zeroOrMore></element>
+      <element name="s"><optional><attribute name="n"/></optional><text/></element>
+      <element name="num"><optional><attribute name="n"/></optional>
+        <data type="token"><param name="pattern">-?[0-9]+(\.[0-9]+)?([eE]-?[0-9]+)?</param></data></element>
+      <element name="b"><optional><attribute name="n"/></optional>
+        <data type="boolean"/></element>
+      <element name="z"><optional><attribute name="n"/></optional><empty/></element>
+    </choice>
+  </define>
+
+  <define name="jm.obj">
+    <element name="o">
+      <optional><attribute name="n"/></optional>
+      <zeroOrMore><ref name="jm.value"/></zeroOrMore>
+    </element>
+  </define>
+
+  <!-- ======= verbatim jx (urn:melopresto:musicxml:5) mirrors ======= -->
+
+  <define name="jx.pitch">
+    <element name="pitch" ns="urn:melopresto:musicxml:5">
+      <attribute name="n-per"><data type="integer"/></attribute>
+      <attribute name="n-gen">
+        <data type="integer">
+          <param name="minInclusive">-17</param>
+          <param name="maxInclusive">17</param>
+        </data>
+      </attribute>
+    </element>
+  </define>
+
+  <define name="jx.staff-state">
+    <element name="staff-state" ns="urn:melopresto:musicxml:5">
+      <optional><attribute name="number"><data type="positiveInteger"/></attribute></optional>
+      <element name="scale" ns="urn:melopresto:musicxml:5">
+        <oneOrMore><element name="step" ns="urn:melopresto:musicxml:5"><text/></element></oneOrMore>
+      </element>
+      <element name="collection-rotation" ns="urn:melopresto:musicxml:5"><data type="integer"/></element>
+      <element name="mode-rotation" ns="urn:melopresto:musicxml:5"><data type="nonNegativeInteger"/></element>
+      <element name="generator-cents" ns="urn:melopresto:musicxml:5"><data type="decimal"/></element>
+      <element name="period-cents" ns="urn:melopresto:musicxml:5"><data type="decimal"/></element>
+      <optional>
+        <!-- The Tone Diamond point in effect from this state on: x from 0 to 100, y from -100 to 100, inside the diamond. Absent means no setting is stated, and notes sound at the regular temperament's pitches. -->
+        <element name="tone-diamond" ns="urn:melopresto:musicxml:5">
+          <attribute name="x"><data type="decimal"/></attribute>
+          <attribute name="y"><data type="decimal"/></attribute>
+        </element>
+      </optional>
+      <element name="embedding" ns="urn:melopresto:musicxml:5">
+        <attribute name="large-steps"><data type="nonNegativeInteger"/></attribute>
+        <attribute name="small-steps"><data type="nonNegativeInteger"/></attribute>
+      </element>
+      <element name="extent" ns="urn:melopresto:musicxml:5">
+        <attribute name="lower-n-per"><data type="integer"/></attribute>
+        <attribute name="lower-n-gen"><data type="integer"/></attribute>
+        <attribute name="upper-n-per"><data type="integer"/></attribute>
+        <attribute name="upper-n-gen"><data type="integer"/></attribute>
+      </element>
+      <optional>
+        <element name="tonic-ambit" ns="urn:melopresto:musicxml:5">
+          <choice><value>tonic-bounded</value><value>tonic-centered</value></choice>
+        </element>
+      </optional>
+      </element>
+  </define>
+
+  <define name="jx.tuning-trajectory">
+    <element name="tuning-trajectory" ns="urn:melopresto:musicxml:5">
+      <oneOrMore>
+        <element name="segment" ns="urn:melopresto:musicxml:5">
+          <attribute name="duration-divisions"><data type="decimal"/></attribute>
+          <attribute name="start-cents"><data type="decimal"/></attribute>
+          <attribute name="end-cents"><data type="decimal"/></attribute>
+          <attribute name="interpolation">
+            <choice><value>linear</value><value>cubic-bezier</value></choice>
+          </attribute>
+          <zeroOrMore>
+            <element name="control" ns="urn:melopresto:musicxml:5">
+              <attribute name="time"><data type="decimal"/></attribute>
+              <attribute name="value-cents"><data type="decimal"/></attribute>
+            </element>
+          </zeroOrMore>
+        </element>
+      </oneOrMore>
+    </element>
+  </define>
+<define name="jx.reference-timeline">
+<element name="reference-timeline" ns="urn:melopresto:musicxml:5">
+<element name="initial-pitch" ns="urn:melopresto:musicxml:5"><attribute name="step"><data type="token"><param name="pattern">[A-G]</param></data></attribute><attribute name="alter"><data type="integer"><param name="minInclusive">-2</param><param name="maxInclusive">2</param></data></attribute><attribute name="octave"><data type="integer"/></attribute></element>
+<zeroOrMore><element name="relative-key-change" ns="urn:melopresto:musicxml:5"><attribute name="numerator"><data type="positiveInteger"/></attribute><attribute name="denominator"><data type="positiveInteger"/></attribute><attribute name="n-per"><data type="integer"/></attribute><attribute name="n-gen"><data type="integer"/></attribute></element></zeroOrMore>
+</element></define></grammar>

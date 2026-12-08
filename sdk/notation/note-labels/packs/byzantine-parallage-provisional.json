@@ -1,0 +1,63 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "byzantine-parallage-provisional",
+  "display_name": "Byzantine parallage provisional",
+  "tradition": "Byzantine parallage MeloPresto extension",
+  "description": "Provisional relative display using parallage syllables with diesis/hyphesis-style sharp/flat glyphs.",
+  "language": "el",
+  "script": "Latn",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "Ga♭♭",
+    "Du": "Ni♭♭",
+    "Su": "Dhi♭♭",
+    "Ru": "Pa♭♭",
+    "Lu": "Ke♭♭",
+    "Mu": "Vou♭♭",
+    "Tu": "Zo♭♭",
+    "Fe": "Ga♭",
+    "De": "Ni♭",
+    "Se": "Dhi♭",
+    "Ra": "Pa♭",
+    "Le": "Ke♭",
+    "Me": "Vou♭",
+    "Te": "Zo♭",
+    "Fa": "Ga",
+    "Do": "Ni",
+    "So": "Dhi",
+    "Re": "Pa",
+    "La": "Ke",
+    "Mi": "Vou",
+    "Ti": "Zo",
+    "Fi": "Ga♯",
+    "Di": "Ni♯",
+    "Si": "Dhi♯",
+    "Ri": "Pa♯",
+    "Li": "Ke♯",
+    "My": "Vou♯",
+    "Ty": "Zo♯",
+    "Fy": "Ga♯♯",
+    "Dy": "Ni♯♯",
+    "Sy": "Dhi♯♯",
+    "Ry": "Pa♯♯",
+    "Ly": "Ke♯♯",
+    "Mw": "Vou♯♯",
+    "Tw": "Zo♯♯"
+  },
+  "source_notes": [
+    "Derived from Results_NoteNameResearch.md section 4.1.",
+    "The report notes that sharps/flats are sign-modified forms rather than distinct native syllable names.",
+    "Research table used the old m5=+10 Di canonical reference; this pack keys that note class as Ty."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "review_status": "provisional",
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 4.1"
+  ]
+}

@@ -1,0 +1,470 @@
+{
+ "what": "MeloPresto Jammer on a phone playing MeloPresto Synth's AAP plug-in app by MeloPresto Support, against the built-in synthesizer, with Surge XT (MPE) as a control",
+ "recorded_by": [
+  "sdk/conformance/realtime-export/android-aap/run_phone_latency.py",
+  "run_part3_jammer.py pitch and early",
+  "run_phone_key_change.py"
+ ],
+ "measured_on": "2026-11-24",
+ "device": "PHONE00000001 (Samsung Galaxy Z Fold 7, SM-F966B)",
+ "builds": "debug builds of MeloPresto Jammer and of org.melopresto.synth.aap from 05a4931b (the tree of main 0ae91659)",
+ "gate": "the plan's ruling 3 on the path measure: at most 10 ms added at the 95th percentile is go, 10 to 20 report, over 20 or any lost or stuck note no-go",
+ "onset_measure": "phone_latency.py takes every onset with its baseline in the 10 ms before the first frame of the block that sounds the note, for every kind of synthesizer: the callback that took the note for the built-in synthesizer, the plug-in's render block found in the stream through the ring for a hosted one. The figures below were recomputed so from the recordings of 2026-11-24. The earlier figure of 12.4 ms added at the 95th percentile (MeloPresto Synth's pooled onset measure 49.07 ms median, 60.61 ms 95th percentile) came from the hosted baseline taken before the callback that took the note, one callback and the ring's frames (about 7.3 ms) early; recomputed, MeloPresto Synth adds 3.30 ms. The built-in synthesizer's and Surge XT's figures are unchanged by the recomputation.",
+ "latency": {
+  "built_in": {
+   "path_measure_runs_of_200_pooled_ms": {
+    "count": 600.0,
+    "median": 15.48,
+    "p95": 17.11,
+    "p99": 17.25,
+    "worst": 17.57
+   },
+   "path_measure_isolated_ms": {
+    "count": 50.0,
+    "median": 16.14,
+    "p95": 16.44,
+    "p99": 16.46,
+    "worst": 16.47
+   },
+   "onset_measure_runs_of_200_pooled_ms": {
+    "count": 600.0,
+    "median": 38.88,
+    "p95": 48.18,
+    "p99": 58.92,
+    "worst": 59.27
+   },
+   "lost": 0,
+   "stuck": 0,
+   "onset_measure_isolated_ms": {
+    "count": 50.0,
+    "median": 27.05,
+    "p95": 28.22,
+    "p99": 28.35,
+    "worst": 28.37
+   }
+  },
+  "melopresto_synth": {
+   "path_measure_runs_of_200_pooled_ms": {
+    "count": 600.0,
+    "median": 22.77,
+    "p95": 24.85,
+    "p99": 25.32,
+    "worst": 25.72
+   },
+   "path_measure_isolated_ms": {
+    "count": 50.0,
+    "median": 23.3,
+    "p95": 23.78,
+    "p99": 23.82,
+    "worst": 23.83
+   },
+   "onset_measure_runs_of_200_pooled_ms": {
+    "count": 600.0,
+    "median": 46.91,
+    "p95": 51.47,
+    "p99": 52.75,
+    "worst": 53.0
+   },
+   "lost": 0,
+   "stuck": 0,
+   "added_95th_over_built_in_ms": {
+    "latency_ms": 3.3,
+    "block_start_latency_ms": 7.75
+   },
+   "verdict_path_measure": "go",
+   "status_on_screen": "MeloPresto Synth plays. It is sent each note's lattice position, the tuning and the motion values (MeloPresto Support) (profile melopresto-synth-aap-0-1).",
+   "onset_measure_isolated_ms": {
+    "count": 50.0,
+    "median": 34.41,
+    "p95": 35.66,
+    "p99": 35.68,
+    "worst": 35.68
+   }
+  },
+  "surge_xt": {
+   "path_measure_runs_of_200_pooled_ms": {
+    "count": 600.0,
+    "median": 22.73,
+    "p95": 24.67,
+    "p99": 25.16,
+    "worst": 25.28
+   },
+   "path_measure_isolated_ms": {
+    "count": 50.0,
+    "median": 23.06,
+    "p95": 23.53,
+    "p99": 23.54,
+    "worst": 23.54
+   },
+   "onset_measure_runs_of_200_pooled_ms": {
+    "count": 600.0,
+    "median": 23.52,
+    "p95": 25.65,
+    "p99": 26.22,
+    "worst": 26.66
+   },
+   "lost": 0,
+   "stuck": 0,
+   "added_95th_over_built_in_ms": {
+    "latency_ms": -22.52,
+    "block_start_latency_ms": 7.56
+   },
+   "verdict_path_measure": "go"
+  }
+ },
+ "ten_minute_run_melopresto_synth": {
+  "path_measure_ms": {
+   "count": 4800.0,
+   "median": 22.63,
+   "p95": 24.71,
+   "p99": 25.18,
+   "worst": 25.56
+  },
+  "added_95th_over_built_in_runs_of_200_ms": 7.6,
+  "lost": 0,
+  "stuck": 0,
+  "stream_underruns": 0,
+  "callbacks_short_of_hosted_frames": 0,
+  "stream": {
+   "performance_mode": "LowLatency",
+   "sharing_mode": "Shared",
+   "sample_rate": 48000,
+   "buffer_size_frames": 192,
+   "buffer_capacity_frames": 1536,
+   "burst_frames": 96,
+   "audio_api": "AAudio"
+  },
+  "onset_measure_ms": {
+   "count": 4800.0,
+   "median": 46.71,
+   "p95": 50.93,
+   "p99": 52.25,
+   "worst": 52.99
+  }
+ },
+ "menu_checks_melopresto_synth": {
+  "pitch_worst_error_cents": [
+   0.11000000000004315,
+   0.11000000000004315,
+   0.11000000000004315
+  ],
+  "pitch_tolerance_cents": 1.0,
+  "held_re0_through_a_key_change": [
+   {
+    "moved_cents": 696.578,
+    "error_early_cents": 0.047,
+    "error_late_cents": 0.001,
+    "pass": true
+   },
+   {
+    "moved_cents": 696.578,
+    "error_early_cents": 0.047,
+    "error_late_cents": 0.0,
+    "pass": true
+   },
+   {
+    "moved_cents": 696.578,
+    "error_early_cents": 0.047,
+    "error_late_cents": -0.0,
+    "pass": true
+   }
+  ],
+  "held_blue_note_with_the_blue_axis": "not measured on the phone: the Blue Axis follows the phone being leaned, which no script can do on a phone, and Me shows on the button-field only at a fingertip width the owner's setting does not have",
+  "early_notes_wall_time": {
+   "bound_ms": "one callback and one block, 192 + 128 frames, 6.7 ms",
+   "runs": [
+    {
+     "chosen": [
+      {
+       "sent_ms": 2386.0,
+       "handed_ms": 2387.3,
+       "first_sound_ms": 2388.7
+      },
+      {
+       "sent_ms": 2425.9,
+       "handed_ms": 2427.2,
+       "first_sound_ms": 2428.5
+      },
+      {
+       "sent_ms": 2466.0,
+       "handed_ms": 2467.7,
+       "first_sound_ms": 2469.1
+      }
+     ],
+     "opened_again_1": [
+      {
+       "sent_ms": 22.7,
+       "handed_ms": 23.9,
+       "first_sound_ms": 24.2
+      },
+      {
+       "sent_ms": 62.8,
+       "handed_ms": 63.8,
+       "first_sound_ms": 65.2
+      },
+      {
+       "sent_ms": 102.9,
+       "handed_ms": 103.8,
+       "first_sound_ms": 105.1
+      }
+     ],
+     "restated": [
+      {
+       "sent_ms": 20.5,
+       "handed_ms": 22.6,
+       "first_sound_ms": 24.0
+      },
+      {
+       "sent_ms": 60.2,
+       "handed_ms": 62.6,
+       "first_sound_ms": 63.9
+      },
+      {
+       "sent_ms": 100.2,
+       "handed_ms": 101.5,
+       "first_sound_ms": 103.2
+      }
+     ]
+    },
+    {
+     "chosen": [
+      {
+       "sent_ms": 2384.3,
+       "handed_ms": 2387.8,
+       "first_sound_ms": 2389.2
+      },
+      {
+       "sent_ms": 2424.4,
+       "handed_ms": 2427.8,
+       "first_sound_ms": 2429.2
+      },
+      {
+       "sent_ms": 2464.7,
+       "handed_ms": 2468.1,
+       "first_sound_ms": 2469.3
+      }
+     ],
+     "opened_again_1": [
+      {
+       "sent_ms": 36.6,
+       "handed_ms": 39.9,
+       "first_sound_ms": 41.1
+      },
+      {
+       "sent_ms": 76.6,
+       "handed_ms": 80.0,
+       "first_sound_ms": 81.5
+      },
+      {
+       "sent_ms": 116.6,
+       "handed_ms": 119.9,
+       "first_sound_ms": 121.6
+      }
+     ],
+     "restated": [
+      {
+       "sent_ms": 5.6,
+       "handed_ms": 9.6,
+       "first_sound_ms": 9.9
+      },
+      {
+       "sent_ms": 45.8,
+       "handed_ms": 50.6,
+       "first_sound_ms": 52.0
+      },
+      {
+       "sent_ms": 85.6,
+       "handed_ms": 89.1,
+       "first_sound_ms": 90.9
+      }
+     ]
+    },
+    {
+     "chosen": [
+      {
+       "sent_ms": 2398.0,
+       "handed_ms": 2399.9,
+       "first_sound_ms": 2401.7
+      },
+      {
+       "sent_ms": 2438.0,
+       "handed_ms": 2439.9,
+       "first_sound_ms": 2441.7
+      },
+      {
+       "sent_ms": 2478.2,
+       "handed_ms": 2480.4,
+       "first_sound_ms": 2482.3
+      }
+     ],
+     "opened_again_1": [
+      {
+       "sent_ms": 22.0,
+       "handed_ms": 23.5,
+       "first_sound_ms": 23.8
+      },
+      {
+       "sent_ms": 62.0,
+       "handed_ms": 63.6,
+       "first_sound_ms": 65.0
+      },
+      {
+       "sent_ms": 102.0,
+       "handed_ms": 103.6,
+       "first_sound_ms": 105.0
+      }
+     ],
+     "restated": [
+      {
+       "sent_ms": 26.9,
+       "handed_ms": 29.6,
+       "first_sound_ms": 30.4
+      },
+      {
+       "sent_ms": 66.9,
+       "handed_ms": 70.6,
+       "first_sound_ms": 72.5
+      },
+      {
+       "sent_ms": 106.9,
+       "handed_ms": 109.6,
+       "first_sound_ms": 111.3
+      }
+     ]
+    }
+   ],
+   "every_note_started_and_ended": true
+  }
+ },
+ "onset_measure_against_path_measure": {
+  "finding": "The onset measure of the earlier analysis searched a hosted synthesizer's onset with a baseline taken before the callback that took the note, about one callback and the ring's frames (7.3 ms) before the block that sounds it; the built-in synthesizer's baseline is taken just before the block that sounds it. In runs of 200 at 8 notes a second the previous note of the sound Pipes still rings, louder 7 ms earlier, so the hosted threshold was higher (0.020 against 0.018 of full scale) and the onset was found later. Measured from the block that sounds the note with the baseline at that block, MeloPresto Synth's onset equals the built-in synthesizer's; on isolated notes the attacks are the same to the 1 ms window (peak 0.1059 against 0.1060; 10, 50 and 90 percent of the peak at 18, 61 and 108 ms in both). MeloPresto Synth was sent the strength 0.90196 for every note and one set of motion values (all zero) before the first note, the values the built-in synthesizer sounded. The gate reads the path measure.",
+  "hosted_onset_from_its_block_ms_median_and_95th": {
+   "melopresto_synth": {
+    "isolated": {
+     "baseline_before_the_take": [
+      11.333,
+      11.917
+     ],
+     "baseline_at_the_block": [
+      11.292,
+      11.896
+     ]
+    },
+    "fast1": {
+     "baseline_before_the_take": [
+      26.667,
+      38.086
+     ],
+     "baseline_at_the_block": [
+      22.938,
+      27.167
+     ]
+    },
+    "fast2": {
+     "baseline_before_the_take": [
+      26.708,
+      38.083
+     ],
+     "baseline_at_the_block": [
+      24.948,
+      27.208
+     ]
+    },
+    "fast3": {
+     "baseline_before_the_take": [
+      26.667,
+      38.086
+     ],
+     "baseline_at_the_block": [
+      22.938,
+      27.167
+     ]
+    }
+   },
+   "surge_xt": {
+    "isolated": {
+     "baseline_before_the_take": [
+      0.854,
+      1.733
+     ],
+     "baseline_at_the_block": [
+      0.854,
+      1.733
+     ]
+    },
+    "fast1": {
+     "baseline_before_the_take": [
+      0.688,
+      1.605
+     ],
+     "baseline_at_the_block": [
+      0.688,
+      1.605
+     ]
+    },
+    "fast2": {
+     "baseline_before_the_take": [
+      0.729,
+      1.667
+     ],
+     "baseline_at_the_block": [
+      0.729,
+      1.667
+     ]
+    },
+    "fast3": {
+     "baseline_before_the_take": [
+      0.812,
+      1.587
+     ],
+     "baseline_at_the_block": [
+      0.812,
+      1.587
+     ]
+    }
+   }
+  },
+  "built_in_onset_from_its_block_ms_median_and_95th": {
+   "isolated": [
+    11.292,
+    11.896
+   ],
+   "fast1": [
+    23.792,
+    34.714
+   ],
+   "fast2": [
+    23.792,
+    34.335
+   ],
+   "fast3": [
+    23.792,
+    34.333
+   ]
+  },
+  "attack_isolated_notes_median": {
+   "built_in": {
+    "peak": 0.106,
+    "t10_ms": 18.0,
+    "t50_ms": 61.0,
+    "t90_ms": 108.0,
+    "baseline": 0.0015,
+    "threshold": 0.0031,
+    "onset_ms": 11.2917,
+    "first_above_floor_ms": 0.0,
+    "notes": 50
+   },
+   "melopresto_synth": {
+    "peak": 0.1059,
+    "t10_ms": 18.0,
+    "t50_ms": 61.0,
+    "t90_ms": 108.0,
+    "baseline": 0.0015,
+    "threshold": 0.003,
+    "onset_ms": 11.2917,
+    "first_above_floor_ms": 0.0,
+    "notes": 50
+   }
+  }
+ }
+}

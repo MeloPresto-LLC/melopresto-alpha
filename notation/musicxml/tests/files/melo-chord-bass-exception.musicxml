@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.1" xmlns:melo="urn:melopresto:musicxml:4">
+  <work><work-title>melo-chord-name-v4</work-title></work>
+  <part-list><score-part id="P1"><part-name>Mixed harmony</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>4</divisions></attributes>
+      <harmony placement="above" default-x="12" font-style="italic" color="#112233">
+        <melo:chord-name>Ti:m3³/d7</melo:chord-name>
+        <staff>1</staff>
+      </harmony>
+      <harmony print-object="no">
+        <melo:chord-name>Do5</melo:chord-name>
+      </harmony>
+      <note>
+        <pitch><step>D</step><octave>4</octave></pitch>
+        <duration>4</duration>
+        <type>whole</type>
+      </note>
+    </measure>
+  </part>
+</score-partwise>

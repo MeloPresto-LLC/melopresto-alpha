@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+# Isolated subprocess target; lark-parser and modern lark share a module name.
+harmalysis==0.9.1
+lark-parser==0.8.9

@@ -1,0 +1,23 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "surge-xt-aap-0-9",
+  "display_name": "Surge XT (AAP port 0.9)",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "org.androidaudioplugin.ports.juce.surge_xt/aap-juce-surge-xt", "firmware_prefix": "1.0.0 (60)", "route_prefix": "aap"},
+  "facts": [
+    {"domain": "protocols", "key": "aap_midi_ump", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.ready.cases.ready_note"},
+    {"domain": "microtuning", "key": "mpe", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.pair; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.held_change; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_rpn0_bend_before.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_rpn0_bend_before.pair; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_rpn0_bend_before.held_change"},
+    {"domain": "microtuning", "key": "mpe_enable", "value": "configuration_message", "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_nomcm_bend_after.offset"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 48, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.held_change"},
+    {"domain": "ordering", "key": "mpe_pitch_bend_follows_note_on", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_before.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_before.pair"},
+    {"domain": "ordering", "key": "note_identity", "value": "channel_and_key", "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.mpe_mcm_bend_after.pair"},
+    {"domain": "microtuning", "key": "mpe_as_midi2_channel_voice", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_mpe_mcm_bend_before.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_mpe_mcm_bend_before.pair; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_mpe_mcm_bend_before.held_change"},
+    {"domain": "microtuning", "key": "midi2_note_on_pitch", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_note_pitch_attribute.offset"},
+    {"domain": "microtuning", "key": "midi2_per_note_pitch_bend", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_bend_before.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_bend_after.held_change"},
+    {"domain": "microtuning", "key": "midi2_registered_per_note_pitch", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.surge_xt.pitch.verdicts.midi2_per_note_pitch_7_25.offset"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/android-aap/results/part1-facts.json#surge-xt-aap-0-9", "sdk/conformance/realtime-export/android-aap/results/part2-e2e.json#surge-xt-aap-0-9"]
+}

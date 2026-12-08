@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+#
+# cargo-deny policy for the MeloPresto Rust workspace.
+#
+# Scope:
+# - third-party license policy
+# - duplicate/version-sprawl warnings
+# - registry/source restrictions
+# - advisory/yank checks when explicitly requested
+#
+# First-party crate direction is intentionally out of scope for cargo-deny.
+# Use the architecture checker for DEP-001/002/003/005/006 so platform crates
+# such as cpal, wasm-bindgen, web-sys, jni, ndk, and oboe can be legitimate in
+# platform/binding crates without being allowed inside kernel crates.
+
+[graph]
+# Include the current optional desktop/Android host feature in the checked
+# graph. This keeps cpal and its platform backends visible to license/source
+# checks without pretending they are kernel dependencies.
+features = ["melo-synth-bridge/cpal"]
+
+# Check the target families MeloPresto actually expects to support from this
+# workspace: macOS host/prototype, Android host, and web/WASM bindings.
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "aarch64-linux-android",
+    "armv7-linux-androideabi",
+    "wasm32-unknown-unknown",
+]
+
+[advisories]
+ignore = []
+
+[licenses]
+confidence-threshold = 0.9
+
+# CONTRIB-003: GPL-family licenses are absent from this allow list, so they fail
+# unless a future exception is deliberate, documented, and reviewed.
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+]
+
+# Owner-authorized FOSS MIDI parser for the SDK interchange boundary. Unlicense
+# permits use, modification and redistribution; preserve its notice in releases.
+exceptions = [
+    { name = "midly", allow = ["Unlicense"] },
+    # Unmodified DEFLATE engine behind zip; preserve its Zlib license notice.
+    { name = "zlib-rs", allow = ["Zlib"] },
+]
+
+[licenses.private]
+ignore = false
+
+[bans]
+# Version sprawl is useful signal but not always immediately actionable for
+# cross-platform host stacks such as cpal, so keep it as a warning until the
+# graph checker and CI gate mature.
+multiple-versions = "warn"
+# Local first-party path dependencies have no version requirement yet, and
+# cargo-deny reports them through this same switch. Warn for now; tighten later
+# after the public repo shape decides whether internal path deps should also
+# carry explicit version requirements.
+wildcards = "warn"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow-workspace = true
+
+allow = []
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []

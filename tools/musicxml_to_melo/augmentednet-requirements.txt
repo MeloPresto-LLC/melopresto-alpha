@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+# Isolated inference runtime; pandas 2 preserves the unchanged upstream parser.
+tensorflow==2.20.0
+tf-keras==2.20.1
+pandas==2.2.3
+numpy==2.2.6
+music21==9.9.1
+mlflow-skinny==3.16.1
+protobuf==6.33.6

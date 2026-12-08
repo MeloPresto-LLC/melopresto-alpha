@@ -1,0 +1,64 @@
+name: Report an Alpha bug
+description: Tell us what did not work in a MeloPresto Alpha build.
+body:
+  - type: markdown
+    attributes:
+      value: Search open issues before reporting a duplicate. Do not include credentials, personal information, private files, or security vulnerability details.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component?
+      options:
+        - MeloPresto Jammer
+        - MeloPresto Score
+        - MeloSinger
+        - MeloPresto Synth
+        - Notation extension or sample file
+        - Download, build or documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Which release or source revision?
+      description: Copy the build name or exact source revision from the release notes.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, operating system version and plug-in host (if relevant)
+      placeholder: Pixel 8, Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Give the shortest sequence that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Add a redacted screenshot or log only if it helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often did it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Once so far
+    validations:
+      required: true

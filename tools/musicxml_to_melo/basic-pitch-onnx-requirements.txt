@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+# Install these into an isolated --target directory. Install the unchanged
+# basic-pitch==0.4.0 wheel separately with --no-deps: upstream platform markers
+# otherwise request the older TensorFlow macOS runtime instead of selected ONNX.
+onnxruntime==1.23.2
+librosa==0.11.0
+mir_eval==0.8.2
+pretty_midi==0.2.11
+resampy==0.4.2

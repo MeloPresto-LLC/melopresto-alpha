@@ -1,0 +1,95 @@
+{
+  "schema": "melo.musicxml-enrichment.v5",
+  "reference_timeline": {
+    "schema": "melostaff-reference-v1",
+    "initial": {
+      "step": "D",
+      "alter": 0,
+      "octave": 4
+    },
+    "events": [
+      {
+        "at": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "interval": {
+          "nPer": -1,
+          "nGen": 3
+        }
+      }
+    ]
+  },
+  "states": [
+    {
+      "measure_index": 1,
+      "offset_divisions": 0,
+      "configuration": {
+        "collection_rotation": 0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nGen": -2,
+            "nPer": 1
+          },
+          "upper": {
+            "nGen": -2,
+            "nPer": 2
+          }
+        },
+        "generator_cents": 720.0,
+        "mode_rotation": 0,
+        "period_cents": 1200.0,
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "schema": "melostaff-v3",
+        "tonic_ambit": "tonic-bounded"
+      }
+    },
+    {
+      "measure_index": 2,
+      "offset_divisions": 3,
+      "configuration": {
+        "collection_rotation": 0,
+        "embedding": {
+          "large_steps": 5,
+          "small_steps": 2
+        },
+        "extent": {
+          "lower": {
+            "nGen": -2,
+            "nPer": 1
+          },
+          "upper": {
+            "nGen": -2,
+            "nPer": 2
+          }
+        },
+        "generator_cents": 720.0,
+        "mode_rotation": 5,
+        "period_cents": 1200.0,
+        "scale": [
+          "M2",
+          "m2",
+          "M2",
+          "M2",
+          "M2",
+          "m2",
+          "M2"
+        ],
+        "schema": "melostaff-v3",
+        "tonic_ambit": "tonic-bounded"
+      }
+    }
+  ]
+}

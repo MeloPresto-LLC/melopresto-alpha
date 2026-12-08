@@ -1,0 +1,12 @@
+[package]
+name = "dt-sound"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-synth = { path = "../dt-synth" }
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Authored V5 conformance input: initial Re0 D-flat4, Middle C = C4; the event is an exact structural interval. -->
+<score-partwise version="4.0" xmlns:melo="urn:melopresto:musicxml:5">
+  <melo:reference-timeline><melo:initial-pitch step="D" alter="-1" octave="4"/><melo:relative-key-change numerator="1" denominator="2" step="A" alter="-1" octave="4"/></melo:reference-timeline>
+  <part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list>
+  <part id="P1"><measure number="1"><attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time>
+    <melo:staff-state><melo:scale><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step></melo:scale><melo:collection-rotation>0</melo:collection-rotation><melo:mode-rotation>0</melo:mode-rotation><melo:generator-cents>700</melo:generator-cents><melo:period-cents>1200</melo:period-cents><melo:embedding large-steps="5" small-steps="2"/><melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/><melo:tonic-ambit>tonic-bounded</melo:tonic-ambit></melo:staff-state>
+  </attributes><note><rest/><duration>4</duration><type>whole</type></note></measure></part>
+</score-partwise>

@@ -1,0 +1,26 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "ob-xf-nightly",
+  "display_name": "OB-Xf nightly (1.1)",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "OB-Xf", "firmware_prefix": "1.1.", "route_prefix": "vst3"},
+  "facts": [
+    {"domain": "protocols", "key": "vst3_note_events", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly.measured.json#t0_key69_plain"},
+    {"domain": "microtuning", "key": "vst3_note_on_tuning", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly.measured.json#t1_key69_noteon_tuning_plus50"},
+    {"domain": "microtuning", "key": "vst3_tuning_expression", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly.measured.json#t3_key69_expr_plus50_at_start"},
+    {"domain": "microtuning", "key": "mpe", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mpe_enable", "value": "configuration_message", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly.measured.json#t9_two_channels_two_bends"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_semitones", "value": 12, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly_mpe.measured.json#m3_mpe_range_set_to_1200"},
+    {"domain": "microtuning", "key": "mpe_pitch_bend_range_settable", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly_mpe.measured.json#m3_mpe_range_set_to_1200"},
+    {"domain": "ordering", "key": "mpe_pitch_bend_follows_note_on", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly_mpe.measured.json#m1_mpe_bend_before_note; sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "ordering", "key": "note_identity", "value": "channel_and_key", "evidence": "sdk/conformance/realtime-export/results/stage1-probe/ob-xf-nightly_mpe.measured.json#m2_mpe_bend_after_note"},
+    {"domain": "microtuning", "key": "mts_esp_client", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/ob-xf-nightly-mts.measured.json#s1_mts_all_keys_plus50; sdk/conformance/realtime-export/results/stage4-probe/ob-xf-nightly-mts.measured.json#s3_mts_one_key_minus31"},
+    {"domain": "microtuning", "key": "mts_esp_held_note_follows", "value": false, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/ob-xf-nightly-mts.measured.json#s2_mts_held_note_retuned"},
+    {"domain": "microtuning", "key": "mts_esp_per_channel", "value": true, "evidence": "sdk/conformance/realtime-export/results/stage4-probe/ob-xf-nightly-mts.measured.json#s7_mts_one_channel_table"},
+    {"domain": "ordering", "key": "mts_esp_note_identity", "value": "key", "evidence": "sdk/conformance/realtime-export/results/stage4-probe/ob-xf-nightly-mts.measured.json#s4_mts_two_channels_two_tunings; sdk/conformance/realtime-export/results/stage4-probe/ob-xf-nightly-mts.measured.json#s7_mts_one_channel_table"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/results/stage1-facts.json#ob-xf-nightly", "sdk/conformance/realtime-export/results/stage1-e2e.json#ob-xf-nightly", "sdk/conformance/realtime-export/results/stage4-facts.json#ob-xf-nightly"]
+}

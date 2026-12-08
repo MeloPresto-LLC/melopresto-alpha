@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-audio-output"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+workspace = "../../../Libraries/melo"
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+melo-audio-contracts = {path="../contracts"}
+melo-api = {path="../../../Libraries/melo/crates/melo-api"}
+melo-realtime-session = {path="../../realtime-export/session"}
+serde_json = { version = "1", features = ["float_roundtrip"] }
+serde = { version = "1", features = ["derive"] }
+libloading = "0.8"
+timestretch = "=0.15.0"
+symphonia = { version = "=0.5.5", default-features = false, features = ["wav", "pcm", "ogg", "vorbis"] }
+sha2 = "0.10.9"
+[target.'cfg(target_os = "macos")'.dependencies]
+coreaudio-sys = {version="0.2.18", default-features=false, features=["audio_toolbox", "core_audio"]}
+mach2 = "0.4"

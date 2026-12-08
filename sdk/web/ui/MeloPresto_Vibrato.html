@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!--
+  MeloPresto Vibrato  —  a MeloPresto-restyled reproduction of 2032's "p Vibrato" control.
+
+  WHAT THIS IS
+  ------------
+  A standalone, double-clickable component for the vibrato controls found in
+  Dynamic Tonality 2032 (Prechtl & Milne), reproduced as a clean, reusable,
+  MeloPresto-styled control — faithful in BEHAVIOR, not in pixels.
+
+  In 2032, `p Vibrato` retunes the string filter coefficients at control rate:
+      pitch_multiplier = 1 + amount * fadeIn(attack_ms) * sin(2*pi*speed_hz*t)
+  This UI owns only the three raw 2032 scalars (amount, attack_ms, speed_hz);
+  the fade-in, sine, and coefficient retuning live at the engine boundary.
+
+  CANONICAL STATE (the slice this component emits)
+  ------------------------------------------------
+      { "amount": <0..0.03>, "attack_ms": <0..5000 ms>, "speed_hz": <0.5..14 Hz> }
+  Subscribe via  vibrato.onChange(state => ...)  to drive an engine later.
+
+  SOURCES (read-only, verified)
+  -----------------------------
+    2032 varnames: VibratoAmount, VibratoAttack, VibratoSpeed (multislider,
+      "s vibrato"). Ranges from 2032.mxf setminmax (see DESCRIPTOR comments).
+
+  This file intentionally touches none of the engine/build files, and uses no
+  network, fetch, localStorage, or external CSS/JS/fonts — it opens by double-click.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeloPresto Vibrato</title>
+
+<!-- ===================== JUI KIT (verbatim from _Common_Conventions.md) ===================== -->
+<style>
+:root{
+  --card:#fff; --ink:#1d2330; --muted:#6b7486; --line:#e3e7ef;
+  --accent:#3b6fe0; --accent-soft:#eaf0fd; --track:#eef1f7;
+  --major:#6f9bff; --minor:#ff8fb4; --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);
+  line-height:1.45;display:flex;justify-content:center;padding:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+  width:100%;max-width:560px}
+.panel h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.ctl{margin-bottom:13px}
+.ctl>label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.ctl .hint{color:var(--muted);font-weight:400;font-size:11px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;color:var(--ink);
+  padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.inline{display:flex;gap:10px}.inline .ctl{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:7px 4px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.readout{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+pre.state{margin:8px 0 0;background:#0f1422;color:#cfe0ff;border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:12px;overflow:auto}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;vertical-align:middle}
+</style>
+<script>
+const JUI = {
+  svg(tag, attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]); return e; },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  clone(v){ return typeof structuredClone==="function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)); },
+  scalar(v){ while(Array.isArray(v)) v = v.length ? v[0] : null; return v; }
+};
+</script>
+<!-- =================== END JUI KIT =================== -->
+
+<!-- Component-local cosmetics only (LFO indicator + slider readout layout). -->
+<style>
+.vib-row{display:flex;align-items:center;gap:12px}
+.vib-row .vib-slider{flex:1}
+.vib-row .vib-val{flex:0 0 84px;text-align:right;font-family:var(--mono);font-size:13px;font-weight:600}
+.lfo-wrap{display:flex;align-items:center;gap:9px;margin:2px 0 15px}
+.lfo-wrap .lfo-cap{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+svg.lfo{display:block;background:var(--track);border:1px solid var(--line);border-radius:8px}
+.lfo-dot{fill:var(--accent)}
+.lfo-wave{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.55}
+.lfo-mid{stroke:var(--line);stroke-width:1}
+</style>
+</head>
+<body>
+  <div class="panel" id="panel">
+    <h1>MeloPresto Vibrato <span class="pill">2032 · p Vibrato · restyled</span></h1>
+    <p class="sub">Control-rate pitch modulation: <code>1 + amount &middot; fadeIn(attack) &middot; sin(2&pi; &middot; speed &middot; t)</code>. Emits raw 2032 scalars; the LFO shape lives in the engine.</p>
+
+    <div id="mount"></div>
+
+    <pre class="state" id="state"></pre>
+  </div>
+
+<!-- BEGIN MELO_COMPONENT_CLASS: MeloVibrato -->
+<script>
+"use strict";
+/* ----------------------------------------------------------------------------
+   MeloVibrato — three sliders (amount, attack_ms, speed_hz) with numeric
+   readouts and an optional cosmetic LFO indicator.
+
+   Faithful to 2032's `p Vibrato`: retunes string filter coefficients at control
+   rate as  pitch_multiplier = 1 + amount * fadeIn(attack_ms) * sin(2*pi*speed*t).
+   This component owns ONLY the raw 2032 scalars; the fade/sine/retune transform
+   is an engine-boundary concern and is NOT applied to state here.
+
+   API (per _Common_Conventions.md):
+     static KEY / OWNS / DEFAULTS / DESCRIPTOR / SOURCE_MAP
+     constructor(mountEl, opts)   getState()   setState(partial,{emit:false})
+     onChange(fn)->this           reset({emit:true})
+   getState() returns the inner slice (NOT { vibrato: slice }).
+---------------------------------------------------------------------------- */
+class MeloVibrato {
+  static KEY = "vibrato";
+  static OWNS = ["vibrato.*"];
+
+  // Neutral defaults for this unit (vibrato off, mid factory shape).
+  static DEFAULTS = { amount: 0, attack_ms: 1015.09436, speed_hz: 5.339622 };
+
+  // Ranges recovered from 2032.mxf `setminmax` on the three multisliders:
+  //   VibratoAmount setminmax [0.0, 0.029999999329448]  -> 0 .. 0.03
+  //   VibratoSpeed  setminmax [0.5, 14.0]               -> 0.5 .. 14
+  //   VibratoAttack setminmax [200.0, 2000.0]           -> see attack_ms note.
+  static DESCRIPTOR = {
+    "vibrato.amount": {
+      label: "Amount", min: 0, max: 0.03, step: 0.0001, default: 0,
+      unit: "", source: "VibratoAmount (2032.mxf setminmax [0,0.03])",
+      help: "Raw 2032 modulation depth. 0 = no vibrato."
+    },
+    "vibrato.attack_ms": {
+      // The 2032.mxf slider itself is [200,2000] and factory presets span
+      // ~302..2000 ms. The wider 0..5000 range is a MeloPresto extension.
+      label: "Attack", min: 0, max: 5000, step: 1, default: 1015.09436,
+      unit: "ms", source: "VibratoAttack (MeloPresto extension 0..5000; 2032 UI [200,2000])",
+      help: "Fade-in time before vibrato reaches full depth. Values outside 200..2000 ms are MeloPresto extensions."
+    },
+    "vibrato.speed_hz": {
+      label: "Speed", min: 0.5, max: 14, step: 0.01, default: 5.339622,
+      unit: "Hz", source: "VibratoSpeed (2032.mxf setminmax [0.5,14])",
+      help: "LFO rate of the pitch modulation."
+    }
+  };
+
+  static SOURCE_MAP = {
+    VibratoAmount: "vibrato.amount",
+    VibratoAttack: "vibrato.attack_ms",
+    VibratoSpeed: "vibrato.speed_hz"
+  };
+
+  // Map a leaf key in state to its DESCRIPTOR entry path.
+  static _descFor(key) { return MeloVibrato.DESCRIPTOR["vibrato." + key]; }
+
+  constructor(mountEl, opts = {}) {
+    this.mount = mountEl;
+    this.listeners = [];
+    this.state = JUI.clone(MeloVibrato.DEFAULTS);
+    this._fields = {};          // key -> { range, num, valEl }
+    this._raf = 0;
+    this._t0 = 0;
+
+    this._build();
+
+    // Allow an initial state via opts.state (silent), then render.
+    if (opts && opts.state && typeof opts.state === "object") {
+      this.setState(opts.state, { emit: false });
+    } else {
+      this._syncInputs();
+      this._renderState();
+    }
+    this._startLFO();
+  }
+
+  // ---- DOM construction ----------------------------------------------------
+  _build() {
+    const order = ["amount", "attack_ms", "speed_hz"];
+    for (const key of order) {
+      const d = MeloVibrato._descFor(key);
+      const wrap = document.createElement("div");
+      wrap.className = "ctl";
+
+      const lab = document.createElement("label");
+      lab.setAttribute("for", "vib-" + key);
+      lab.innerHTML = d.label + ' <span class="hint">' +
+        (d.unit ? d.unit + " · " : "") + d.help + "</span>";
+      wrap.appendChild(lab);
+
+      const row = document.createElement("div");
+      row.className = "vib-row";
+
+      const range = document.createElement("input");
+      range.type = "range";
+      range.className = "vib-slider";
+      range.id = "vib-" + key;
+      range.min = d.min; range.max = d.max; range.step = d.step;
+      row.appendChild(range);
+
+      const num = document.createElement("input");
+      num.type = "number";
+      num.className = "vib-val";
+      num.min = d.min; num.max = d.max; num.step = d.step;
+      num.style.flex = "0 0 96px";
+      row.appendChild(num);
+
+      wrap.appendChild(row);
+      this.mount.appendChild(wrap);
+
+      const onEdit = (raw) => {
+        let v = parseFloat(raw);
+        if (!isFinite(v)) v = d.default;
+        this._apply(key, v, { emit: true });
+      };
+      range.addEventListener("input", () => onEdit(range.value));
+      num.addEventListener("input", () => onEdit(num.value));
+
+      this._fields[key] = { range, num };
+    }
+
+    // Optional cosmetic LFO indicator (purely visual; never touches state).
+    const lfoWrap = document.createElement("div");
+    lfoWrap.className = "lfo-wrap";
+    const cap = document.createElement("span");
+    cap.className = "lfo-cap";
+    cap.textContent = "LFO";
+    const s = JUI.svg("svg", { class: "lfo", viewBox: "0 0 240 40", width: 240, height: 40 });
+    s.appendChild(JUI.svg("line", { class: "lfo-mid", x1: 0, y1: 20, x2: 240, y2: 20 }));
+    this._lfoWave = JUI.svg("path", { class: "lfo-wave", d: "" });
+    s.appendChild(this._lfoWave);
+    this._lfoDot = JUI.svg("circle", { class: "lfo-dot", cx: 6, cy: 20, r: 3.5 });
+    s.appendChild(this._lfoDot);
+    lfoWrap.appendChild(cap);
+    lfoWrap.appendChild(s);
+    this.mount.appendChild(lfoWrap);
+    this._lfoSvg = s;
+  }
+
+  // ---- update path ---------------------------------------------------------
+  // Clamp + assign one leaf; shared by user edits and setState.
+  _apply(key, value, { emit = false } = {}) {
+    const d = MeloVibrato._descFor(key);
+    if (!d) return;
+    let v = JUI.clamp(Number(value), d.min, d.max);
+    if (!isFinite(v)) v = d.default;
+    this.state[key] = v;
+    this._syncOne(key);
+    this._renderState();
+    if (emit) this._emit();
+  }
+
+  // ---- public API ----------------------------------------------------------
+  getState() { return JUI.clone(this.state); }
+
+  setState(partial, options = {}) {
+    const emit = options.emit === true; // defaults false
+    if (partial && typeof partial === "object") {
+      for (const key of Object.keys(MeloVibrato.DEFAULTS)) {
+        if (Object.prototype.hasOwnProperty.call(partial, key)) {
+          const d = MeloVibrato._descFor(key);
+          let v = JUI.clamp(Number(JUI.scalar(partial[key])), d.min, d.max);
+          if (!isFinite(v)) v = this.state[key];
+          this.state[key] = v;
+        }
+      }
+    }
+    this._syncInputs();
+    this._renderState();
+    if (emit) this._emit();
+    return this;
+  }
+
+  onChange(fn) { if (typeof fn === "function") this.listeners.push(fn); return this; }
+
+  reset(options = {}) {
+    const emit = options.emit !== false; // defaults true
+    this.state = JUI.clone(MeloVibrato.DEFAULTS);
+    this._syncInputs();
+    this._renderState();
+    if (emit) this._emit();
+    return this;
+  }
+
+  // ---- view sync -----------------------------------------------------------
+  _syncInputs() {
+    for (const key of Object.keys(this._fields)) this._syncOne(key);
+  }
+  _syncOne(key) {
+    const f = this._fields[key];
+    if (!f) return;
+    const d = MeloVibrato._descFor(key);
+    const v = this.state[key];
+    f.range.value = v;
+    // Numeric box: short, human display without trailing-zero noise.
+    f.num.value = MeloVibrato._fmt(v, d);
+  }
+
+  static _fmt(v, d) {
+    if (d.step >= 1) return String(Math.round(v));
+    // derive decimals from step (e.g. 0.0001 -> 4)
+    const dec = Math.min(6, Math.max(0, Math.round(-Math.log10(d.step))));
+    return parseFloat(v.toFixed(dec)).toString();
+  }
+
+  _renderState() {
+    const el = document.getElementById("state");
+    if (el) el.textContent = JSON.stringify({ vibrato: this.state }, null, 2);
+  }
+
+  _emit() {
+    const snap = this.getState();
+    this.listeners.forEach((fn) => fn(snap));
+  }
+
+  // ---- optional cosmetic LFO animation (rAF; respects reduced motion) ------
+  _startLFO() {
+    if (!this._lfoSvg) return;
+    const reduce = typeof window !== "undefined" && window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Static preview snapshot (also the rendered frame under reduced motion).
+    this._drawLFO(0);
+    if (reduce) return; // honor reduced motion: leave it static, no rAF loop.
+    if (typeof requestAnimationFrame !== "function") return;
+    this._t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    const tick = (now) => {
+      const t = (now - this._t0) / 1000;
+      this._drawLFO(t);
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+
+  // Draw the cosmetic waveform + travelling dot. Visual only; reads state but
+  // writes nothing back to it, so it cannot affect getState()/verification.
+  _drawLFO(t) {
+    const W = 240, H = 40, mid = H / 2;
+    const amp = (this.state.amount / 0.03) * (mid - 4); // 0..(mid-4) px
+    const f = this.state.speed_hz;
+    // One static cycle of the wave across the width, scaled by amount.
+    const N = 60;
+    let dPath = "";
+    for (let i = 0; i <= N; i++) {
+      const x = (i / N) * W;
+      const phase = (i / N) * 2 * Math.PI * 2; // show 2 cycles of shape
+      const y = mid - amp * Math.sin(phase);
+      dPath += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+    }
+    this._lfoWave.setAttribute("d", dPath);
+    // Travelling dot uses real speed_hz for tempo (cosmetic only).
+    const dotX = ((t * f) % 1) * W;
+    const dotY = mid - amp * Math.sin((dotX / W) * 2 * Math.PI * 2);
+    this._lfoDot.setAttribute("cx", dotX.toFixed(1));
+    this._lfoDot.setAttribute("cy", dotY.toFixed(1));
+  }
+
+  destroy() { if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0; }
+}
+</script>
+<!-- END MELO_COMPONENT_CLASS: MeloVibrato -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<script>
+"use strict";
+// Demo harness — instantiate once and expose for console / future wiring.
+// The aggregator (MeloPresto_InstrumentPanel) copies ONLY the marked class block,
+// not this harness.
+window.meloVibrato = new MeloVibrato(document.getElementById("mount"))
+  .onChange((s) => {
+    // Wire here later, e.g. engine.setVibrato(s). For now the JSON readout shows it.
+  });
+</script>
+<!-- END MELO_COMPONENT_DEMO -->
+</body>
+</html>

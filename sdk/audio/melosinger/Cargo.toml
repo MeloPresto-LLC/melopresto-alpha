@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+[package]
+name = "melosinger"
+version = "0.3.1"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+# MeloSinger's own workspace: the instrument, and the instrument under
+# MeloPresto Support (`support/`).
+[workspace]
+members = ["support"]
+[lib]
+crate-type = ["staticlib", "rlib"]
+[build-dependencies]
+melo-api = { path = "../../../Libraries/melo/crates/melo-api" }

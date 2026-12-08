@@ -1,0 +1,96 @@
+{
+ "name": "Dexed",
+ "vendor": "Digital Suburban",
+ "sdk_version": "VST 3.8.0",
+ "has_note_expression_controller": false,
+ "note_expressions": [],
+ "has_midi_mapping": true,
+ "sample_rate": 48000,
+ "plugin_file": "Dexed.vst3",
+ "measured": [
+  {
+   "name": "m0_mpe_no_range_message",
+   "what": "MPE switched on by message, NO bend-range message; key 69 on member channel 1 and on member channel 2, bends sent before the note-ons sized for a 4800-cent range (+50 and -31.2 cents if the range is 4800; +25 and -15.6 if it is 2400)",
+   "peak": 0.270494,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.0,
+     "cents_from_key": -0.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.81,
+     "cents_from_key": -0.75
+    }
+   ]
+  },
+  {
+   "name": "m1_mpe_bend_before_note",
+   "what": "MPE switched on by message; key 69 on member channel 1 bent +50 cents and key 69 on member channel 2 bent -31.2 cents, bends sent BEFORE the note-ons",
+   "peak": 0.270494,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.0,
+     "cents_from_key": -0.0
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 439.81,
+     "cents_from_key": -0.75
+    }
+   ]
+  },
+  {
+   "name": "m2_mpe_bend_after_note",
+   "what": "MPE still on; same two notes, bends reset first, then sent 20 ms AFTER the note-ons",
+   "peak": 0.250236,
+   "early_0.3_0.9s": [
+    {
+     "hz": 446.369,
+     "cents_from_key": 24.88
+    },
+    {
+     "hz": 436.0,
+     "cents_from_key": -15.81
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 436.035,
+     "cents_from_key": -15.67
+    },
+    {
+     "hz": 446.228,
+     "cents_from_key": 24.33
+    }
+   ]
+  },
+  {
+   "name": "m3_mpe_range_set_to_1200",
+   "what": "MPE on; bend range set by message to 1200 cents on both member channels; same two notes, bends sized for 1200 cents and sent 20 ms after the note-ons (+50 and -31.2 if the range message is obeyed; +200 and -124.8 if the range stayed 4800)",
+   "peak": 0.257769,
+   "early_0.3_0.9s": [
+    {
+     "hz": 424.422,
+     "cents_from_key": -62.41
+    },
+    {
+     "hz": 466.135,
+     "cents_from_key": 99.89
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 424.519,
+     "cents_from_key": -62.01
+    },
+    {
+     "hz": 466.163,
+     "cents_from_key": 100.0
+    }
+   ]
+  }
+ ]
+}

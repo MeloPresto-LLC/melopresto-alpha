@@ -1,0 +1,830 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://melopresto.com/schemas/realtime-export/v1",
+  "title": "MeloPresto Real-Time Export canonical data",
+  "description": "Structural schema for the five collections under Specs/RealTimeExport. Structure only: the cross-file, independence, separate-hand, projection-recomputation, B9 and B12 rules are enforced by tools/check_realtime_export.py, which is the operative validator.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/sources"
+    },
+    {
+      "$ref": "#/$defs/records"
+    },
+    {
+      "$ref": "#/$defs/testVectors"
+    },
+    {
+      "$ref": "#/$defs/behaviorContractMap"
+    },
+    {
+      "$ref": "#/$defs/implementationContract"
+    }
+  ],
+  "$defs": {
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value",
+        "status",
+        "tradeoff",
+        "source",
+        "ratification_test"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "status": {
+          "type": "string",
+          "enum": [
+            "preferred",
+            "considered",
+            "rejected"
+          ]
+        },
+        "tradeoff": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ratification_test": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rows"
+      ],
+      "title": "manifest.json",
+      "properties": {
+        "schema_version": {
+          "const": "melo-realtime-export/v1"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "wave",
+              "question",
+              "minimum_records",
+              "load_bearing",
+              "required_source_kinds",
+              "deliverables",
+              "status",
+              "notes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-E][0-9]{2}$"
+              },
+              "wave": {
+                "type": "string",
+                "enum": [
+                  "inventory",
+                  "gather",
+                  "verify"
+                ]
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minimum_records": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "load_bearing": {
+                "type": "boolean"
+              },
+              "required_source_kinds": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "deliverables": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "inventoried",
+                  "gathered",
+                  "verified",
+                  "consolidated",
+                  "gap"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rows"
+      ],
+      "title": "data/sources.json",
+      "properties": {
+        "schema_version": {
+          "const": "melo-realtime-export/v1"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "publisher",
+              "version",
+              "publication_date",
+              "accessed_date",
+              "source_kind",
+              "independence_group",
+              "location",
+              "locator",
+              "found_by",
+              "verified_by",
+              "rights_class",
+              "rights_route",
+              "rights_notes",
+              "notes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publication_date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "accessed_date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "owner_directive",
+                  "repo_code",
+                  "repo_spec",
+                  "official_standard",
+                  "official_documentation",
+                  "reference_implementation",
+                  "vendor_documentation",
+                  "academic_source",
+                  "computed_observation"
+                ]
+              },
+              "independence_group": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "found_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verified_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rights_class": {
+                "type": "string",
+                "enum": [
+                  "own_work",
+                  "citation",
+                  "fact",
+                  "formula",
+                  "restated_rule",
+                  "public_documentation",
+                  "restricted"
+                ]
+              },
+              "rights_route": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "PROVENANCE.md",
+                    "THIRD_PARTY_NOTICES.md"
+                  ]
+                }
+              },
+              "rights_notes": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rows"
+      ],
+      "title": "data/records.json",
+      "properties": {
+        "schema_version": {
+          "const": "melo-realtime-export/v1"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "domain",
+              "subject",
+              "claim_class",
+              "decision_state",
+              "evidence_state",
+              "code_status",
+              "statement",
+              "value",
+              "units",
+              "valid_range",
+              "load_bearing",
+              "contested",
+              "confidence",
+              "source",
+              "alternatives",
+              "consumers",
+              "test_ids",
+              "notes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "domain": {
+                "type": "string",
+                "enum": [
+                  "internal",
+                  "shared",
+                  "midi1",
+                  "midi2_ump",
+                  "midi_ci_px",
+                  "osc",
+                  "comparator",
+                  "contract"
+                ]
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claim_class": {
+                "type": "string",
+                "enum": [
+                  "observed",
+                  "derived",
+                  "normative_external",
+                  "binding_requirement",
+                  "design_recommendation"
+                ]
+              },
+              "decision_state": {
+                "type": "string",
+                "enum": [
+                  "n/a",
+                  "binding",
+                  "ratified",
+                  "proposed",
+                  "decision_pending",
+                  "rejected"
+                ]
+              },
+              "evidence_state": {
+                "type": "string",
+                "enum": [
+                  "inventoried",
+                  "gathered",
+                  "verified",
+                  "contested"
+                ]
+              },
+              "code_status": {
+                "type": "string",
+                "enum": [
+                  "implemented",
+                  "latent",
+                  "absent",
+                  "not_applicable"
+                ]
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {},
+              "units": {
+                "type": "string",
+                "minLength": 1
+              },
+              "valid_range": {
+                "type": "string",
+                "minLength": 1
+              },
+              "load_bearing": {
+                "type": "boolean"
+              },
+              "contested": {
+                "type": "boolean"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "source": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "value",
+                    "status",
+                    "tradeoff",
+                    "source",
+                    "ratification_test"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {},
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "preferred",
+                        "considered",
+                        "rejected"
+                      ]
+                    },
+                    "tradeoff": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "ratification_test": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "consumers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "test_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "testVectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rows"
+      ],
+      "title": "data/test-vectors.json",
+      "properties": {
+        "schema_version": {
+          "const": "melo-realtime-export/v1"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "projection",
+              "description",
+              "behavior_ids",
+              "record_ids",
+              "source",
+              "inputs",
+              "expected",
+              "expected_disposition",
+              "oracle",
+              "notes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "positive",
+                  "boundary",
+                  "negative",
+                  "falsification"
+                ]
+              },
+              "projection": {
+                "type": "string",
+                "enum": [
+                  "shared",
+                  "midi1",
+                  "midi2_ump",
+                  "osc",
+                  "cross_projection"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "behavior_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^BHV-[0-9]{2}$"
+                }
+              },
+              "record_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "inputs": {
+                "type": "object"
+              },
+              "expected": {
+                "type": "object"
+              },
+              "expected_disposition": {
+                "type": "string",
+                "enum": [
+                  "emit",
+                  "omit",
+                  "error",
+                  "state_only",
+                  "not_applicable"
+                ]
+              },
+              "oracle": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "behaviorContractMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rows"
+      ],
+      "title": "data/behavior-contract-map.json",
+      "properties": {
+        "schema_version": {
+          "const": "melo-realtime-export/v1"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "behavior",
+              "projections",
+              "requirement_ids",
+              "record_ids",
+              "contract_symbols",
+              "test_vector_ids",
+              "source",
+              "status",
+              "notes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^BHV-[0-9]{2}$"
+              },
+              "behavior": {
+                "type": "string",
+                "minLength": 1
+              },
+              "projections": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "shared",
+                    "midi1",
+                    "midi2_ump",
+                    "osc",
+                    "cross_projection",
+                    "not_applicable"
+                  ]
+                }
+              },
+              "requirement_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "record_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contract_symbols": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "CapabilityStatus",
+                    "CompatibilityReport",
+                    "DtDefinition",
+                    "DtSnapshot",
+                    "DtTuning",
+                    "ExportDiagnostic",
+                    "ExportEvent",
+                    "ExportState",
+                    "ExpressionSnapshot",
+                    "LatticePoint",
+                    "LegacyControlMap",
+                    "OutputCapabilities",
+                    "OutputMode",
+                    "ReceiverCategory",
+                    "SchedulerPolicy",
+                    "SoundingPitch",
+                    "TemperamentFingerprint",
+                    "VoiceId"
+                  ]
+                }
+              },
+              "test_vector_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "planned",
+                  "specified",
+                  "verified",
+                  "blocked"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "implementationField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required",
+        "units",
+        "meaning"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "implementationContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rows"
+      ],
+      "title": "data/implementation-contract.json",
+      "properties": {
+        "schema_version": {
+          "const": "melo-realtime-export/v1"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "owner",
+              "values",
+              "fields",
+              "statement",
+              "source"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "enum",
+                  "structure",
+                  "invariant"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/implementationField"
+                }
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

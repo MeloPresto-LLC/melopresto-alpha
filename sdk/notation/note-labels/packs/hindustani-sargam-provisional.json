@@ -1,0 +1,63 @@
+{
+  "schema": "note-label-pack/31NoteClassNames",
+  "id": "hindustani-sargam-provisional",
+  "display_name": "Hindustani sargam provisional",
+  "tradition": "Hindustani sargam MeloPresto extension",
+  "description": "Provisional MeloPresto extension using sargam roots with komal/tivra direction markers.",
+  "language": "hi",
+  "script": "Latn",
+  "direction": "ltr",
+  "canonical_basis": "31NoteClassNames",
+  "pitch_model": "relative-movable",
+  "labels": {
+    "Fu": "Ma↓↓",
+    "Du": "Sa↓↓",
+    "Su": "Pa↓↓",
+    "Ru": "Re↓↓",
+    "Lu": "Dha↓↓",
+    "Mu": "Ga↓↓",
+    "Tu": "Ni↓↓",
+    "Fe": "Ma↓",
+    "De": "Sa↓",
+    "Se": "Pa↓",
+    "Ra": "Re↓",
+    "Le": "Dha↓",
+    "Me": "Ga↓",
+    "Te": "Ni↓",
+    "Fa": "Ma",
+    "Do": "Sa",
+    "So": "Pa",
+    "Re": "Re",
+    "La": "Dha",
+    "Mi": "Ga",
+    "Ti": "Ni",
+    "Fi": "Ma↑",
+    "Di": "Sa↑",
+    "Si": "Pa↑",
+    "Ri": "Re↑",
+    "Li": "Dha↑",
+    "My": "Ga↑",
+    "Ty": "Ni↑",
+    "Fy": "Ma↑↑",
+    "Dy": "Sa↑↑",
+    "Sy": "Pa↑↑",
+    "Ry": "Re↑↑",
+    "Ly": "Dha↑↑",
+    "Mw": "Ga↑↑",
+    "Tw": "Ni↑↑"
+  },
+  "source_notes": [
+    "Derived from Results_NoteNameResearch.md section 3.1.",
+    "Symmetrizing komal/tivra across all seven roots is a MeloPresto design extension beyond standard usage.",
+    "Research table used the old m5=+10 Di canonical reference; this pack keys that note class as Ty."
+  ],
+  "rights": {
+    "copyright": "2026 Jim Plamondon",
+    "license": "Apache-2.0",
+    "source": "MeloPresto research-derived display pack"
+  },
+  "review_status": "provisional",
+  "provenance": [
+    "Plans/Results_NoteNameResearch.md section 3.1"
+  ]
+}

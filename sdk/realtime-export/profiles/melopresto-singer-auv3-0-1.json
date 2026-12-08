@@ -1,0 +1,17 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "melopresto-singer-auv3-0-1",
+  "display_name": "MeloPresto Singer (AUv3 plug-in in MeloPresto Jammer 0.1)",
+  "profile_kind": "built_in",
+  "category": "melo_compatible",
+  "voice_allocation_policy": "omit_new_note",
+  "voice_count": 32,
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "1635085685:1399418471:1298492527", "firmware_prefix": "0x00010000", "route_prefix": "auv3"},
+  "facts": [
+    {"domain": "protocols", "key": "auv3_midi_ump", "value": true, "evidence": "sdk/examples/melopresto-jammer-kotlin/iosApp/InstrumentExtension/MeloPrestoInstrumentAudioUnit.mm#AudioUnitMIDIProtocol"},
+    {"domain": "protocols", "key": "midi2", "value": true, "evidence": "sdk/examples/melopresto-jammer-kotlin/iosApp/InstrumentExtension/MeloPrestoInstrumentAudioUnit.mm#AURenderEventMIDIEventList"},
+    {"domain": "microtuning", "key": "melo_native_midi2", "value": true, "evidence": "sdk/apps/melopresto-synth-aap/plugin/ios/src/lib.rs#MeloPrestoInstrument::render; sdk/apps/melopresto-synth-aap/plugin/src/plugin.rs#Instance::render"}
+  ],
+  "source_evidence": ["sdk/apps/melopresto-synth-aap/plugin/ios/src/lib.rs#actual_synth_and_singer_engines_render_a_midi_note", "sdk/examples/melopresto-jammer-kotlin/iosApp/InstrumentExtension/MeloPrestoInstrumentAudioUnit.mm"]
+}

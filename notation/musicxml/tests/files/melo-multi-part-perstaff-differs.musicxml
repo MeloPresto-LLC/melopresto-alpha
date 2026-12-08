@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0" xmlns:melo="urn:melopresto:musicxml:4">
+  <work><work-title>Four JiMS parts differing only in the per-staff fields</work-title></work>
+  <identification>
+    <encoding><software>MeloPresto musicxml-melo fixtures (owner ruling 2026-08-22: the shared-timeline comparison omits the per-staff fields)</software></encoding>
+  </identification>
+  <part-list>
+    <score-part id="P1"><part-name>Soprano (MeloStaff)</part-name></score-part>
+    <score-part id="P2"><part-name>Alto (MeloStaff)</part-name></score-part>
+    <score-part id="P3"><part-name>Tenor (MeloStaff)</part-name></score-part>
+    <score-part id="P4"><part-name>Bass (MeloStaff)</part-name></score-part>
+  </part-list>
+  <part id="P1">
+  <measure number="1">
+    <attributes>
+      <divisions>4</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>0</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>A</step><octave>4</octave></pitch>
+      <melo:pitch n-per="0" n-gen="3"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  <measure number="2">
+    <attributes>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>5</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>A</step><octave>4</octave></pitch>
+      <melo:pitch n-per="0" n-gen="3"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  </part>
+  <part id="P2">
+  <measure number="1">
+    <attributes>
+      <divisions>4</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>0</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>E</step><octave>4</octave></pitch>
+      <melo:pitch n-per="0" n-gen="1"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  <measure number="2">
+    <attributes>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>5</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="1" lower-n-gen="-2" upper-n-per="2" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>E</step><octave>4</octave></pitch>
+      <melo:pitch n-per="0" n-gen="1"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  </part>
+  <part id="P3">
+  <measure number="1">
+    <attributes>
+      <divisions>4</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>0</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="0" lower-n-gen="-2" upper-n-per="1" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>B</step><octave>3</octave></pitch>
+      <melo:pitch n-per="-1" n-gen="5"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  <measure number="2">
+    <attributes>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>5</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="0" lower-n-gen="-2" upper-n-per="1" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>B</step><octave>3</octave></pitch>
+      <melo:pitch n-per="-1" n-gen="5"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  </part>
+  <part id="P4">
+  <measure number="1">
+    <attributes>
+      <divisions>4</divisions>
+      <time><beats>4</beats><beat-type>4</beat-type></time>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>0</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="0" lower-n-gen="-2" upper-n-per="1" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>D</step><octave>3</octave></pitch>
+      <melo:pitch n-per="-1" n-gen="0"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  <measure number="2">
+    <attributes>
+      <melo:staff-state>
+        <melo:scale>
+          <melo:step>M2</melo:step><melo:step>m2</melo:step><melo:step>M2</melo:step>
+          <melo:step>M2</melo:step><melo:step>M2</melo:step><melo:step>m2</melo:step>
+          <melo:step>M2</melo:step>
+        </melo:scale>
+        <melo:collection-rotation>0</melo:collection-rotation>
+        <melo:mode-rotation>5</melo:mode-rotation>
+        <melo:generator-cents>700.0</melo:generator-cents>
+        <melo:period-cents>1200.0</melo:period-cents>
+        <melo:embedding large-steps="5" small-steps="2"/>
+        <melo:extent lower-n-per="0" lower-n-gen="-2" upper-n-per="1" upper-n-gen="-2"/>
+        <melo:tonic-ambit>tonic-bounded</melo:tonic-ambit>
+      </melo:staff-state>
+    </attributes>
+    <note>
+      <pitch><step>D</step><octave>3</octave></pitch>
+      <melo:pitch n-per="-1" n-gen="0"/>
+      <duration>16</duration>
+      <type>whole</type>
+    </note>
+  </measure>
+  </part>
+</score-partwise>

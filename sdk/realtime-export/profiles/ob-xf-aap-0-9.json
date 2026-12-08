@@ -1,0 +1,20 @@
+{
+  "schema_version": "melo-receiver-profile/v2",
+  "profile_id": "ob-xf-aap-0-9",
+  "display_name": "OB-Xf (AAP port 0.9)",
+  "profile_kind": "built_in",
+  "category": "legacy",
+  "voice_allocation_policy": "omit_new_note",
+  "basic_midi_policy": "polyphonic_quantized",
+  "endpoint_match": {"stable_id_prefix": "org.androidaudioplugin.ports.juce.ob_xf/juceaap:ob-xf", "firmware_prefix": "1.0.0 (34)", "route_prefix": "aap"},
+  "facts": [
+    {"domain": "protocols", "key": "aap_midi_ump", "value": true, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.ready.cases.ready_note"},
+    {"domain": "microtuning", "key": "mpe", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.mpe_mcm_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.mpe_mcm_rpn0_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.channel_bend_range12_after.offset"},
+    {"domain": "microtuning", "key": "channel_pitch_bend_range_semitones", "value": 2, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi1_channel_bend_range2.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi1_channel_bend_range2.offset"},
+    {"domain": "ordering", "key": "note_identity", "value": "key", "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi1_channel_bend_range2.pair"},
+    {"domain": "microtuning", "key": "midi2_note_on_pitch", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_note_pitch_attribute.offset"},
+    {"domain": "microtuning", "key": "midi2_per_note_pitch_bend", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_bend_before.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_bend_after.offset; sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_bend_after.held_change"},
+    {"domain": "microtuning", "key": "midi2_registered_per_note_pitch", "value": false, "evidence": "sdk/conformance/realtime-export/android-aap/results/part1-summary.json#apps.ob_xf.pitch.verdicts.midi2_per_note_pitch_7_25.offset"}
+  ],
+  "source_evidence": ["sdk/conformance/realtime-export/android-aap/results/part1-facts.json#ob-xf-aap-0-9", "sdk/conformance/realtime-export/android-aap/results/part2-e2e.json#ob-xf-aap-0-9"]
+}

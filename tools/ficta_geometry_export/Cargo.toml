@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ficta-geometry-export"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+publish = false
+workspace = "../../Libraries/melo"
+
+[dependencies]
+melo-api = { path = "../../Libraries/melo/crates/melo-api" }
+serde_json = "1"

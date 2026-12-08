@@ -1,0 +1,13 @@
+[package]
+name = "melo-intervals"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+dt-lattice = { path = "../dt-lattice" }
+melo-octave = { path = "../melo-octave" }
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-vst3-staff-profile"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Builds the VST3 Dynamic Tonality tuning-profile transaction for a MeloPresto Staff state from the state's three tuning numbers."
+workspace = "../../../Libraries/melo"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+melo-api = { path = "../../../Libraries/melo/crates/melo-api" }
+melo-vst3 = { path = "../../../Libraries/melo/crates/melo-vst3" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

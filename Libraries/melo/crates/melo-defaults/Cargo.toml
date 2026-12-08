@@ -1,0 +1,11 @@
+[package]
+name = "melo-defaults"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+
+[dependencies]
+
+[lib]
+path = "src/lib.rs"

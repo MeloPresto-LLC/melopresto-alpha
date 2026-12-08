@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MeloPresto MEI customization - ODD (One Document Does-it-all) SOURCE.
+
+  This document records the MeloPresto customization of MEI 5.1 in MEI's own
+  customization language (a TEI ODD referencing the MEI source modules), per
+  the MEI Guidelines' customization recommendation. It is the normative
+  statement of the profile; the runnable validation artifacts are generated
+  by `make schemas` from the same declarations this ODD documents:
+  vendor/mei/mei-CMN.rng (official, unmodified, hash-pinned) composed with
+  customization/melo-mei-extension.rng via tools/gen_schema.py, plus the
+  transpiled customization/melo-mei.sch. Processing this ODD through the
+  standard MEI/TEI toolchain (Roma / TEI Stylesheets odd2relax) yields an
+  equivalent grammar; that toolchain is not vendored here, so the ODD is the
+  documented profile and gen_schema.py is the reproducible generator of
+  record. If the two ever disagree, the generated schema that `make test`
+  enforces is authoritative and this ODD must be corrected.
+-->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>MeloPresto MEI: an MEI 5.1 Common Music Notation customization for the
+          MusicXML-to-MeloPresto Project</title>
+        <respStmt>
+          <resp>owner</resp>
+          <name>Jim Plamondon (MeloPresto)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Distributed with the mei-melo repository. MEI schema material is
+          used under the Educational Community License 2.0 (ECL-2.0); see
+          vendor/mei/PROVENANCE.md.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Derived from the Music Encoding Initiative (MEI) release 5.1,
+          Common Music Notation profile.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <head>The MeloPresto MEI profile</head>
+      <p>A MeloPresto MEI instance is a valid unmodified MEI 5.1 CMN document. The
+        customization does not remove or alter any MEI element; it (1) pins
+        the content of <ident>extMeta</ident> to exactly one
+        <ident>jm:record</ident> in the versioned namespace
+        <ident>urn:melopresto:mei:1</ident>, whose grammar admits verbatim elements
+        of the MeloPresto MusicXML extension namespace
+        <ident>urn:melopresto:musicxml:5</ident>; (2) declares the controlled
+        vocabulary of customization/melo-taxonomy.xml and requires typed
+        annotations (<ident>melo-tonic-ambit</ident>,
+        <ident>melo-melody-part</ident>, <ident>melo-tonal-state</ident>,
+        <ident>melo-adjudication</ident>, <ident>melo-focused-review</ident>)
+        and typed harmony (<ident>melo-chord-name</ident>) to classify into
+        it; and (3) adds the cross-namespace Schematron constraints of
+        customization/melo-mei.sch for links, cardinality, timing,
+        uniqueness, and native-projection agreement. The complete carrier
+        table and per-fact authority assignments are the normative content of
+        spec/MAPPING.md.</p>
+      <schemaSpec ident="mei-melo" start="mei" source="mei-CMN">
+        <moduleRef key="MEI"/>
+        <moduleRef key="MEI.cmn"/>
+        <moduleRef key="MEI.harmony"/>
+        <moduleRef key="MEI.header"/>
+        <moduleRef key="MEI.lyrics"/>
+        <moduleRef key="MEI.shared"/>
+        <!-- extMeta content pinned to the MeloPresto extension grammar -->
+        <elementSpec ident="extMeta" mode="change">
+          <content>
+            <rng:externalRef href="melo-mei-extension.rng"/>
+          </content>
+        </elementSpec>
+      </schemaSpec>
+    </body>
+  </text>
+</TEI>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Canonical MeloPresto Staff glyph specimen (generated file).
+     Provenance: Constructed programmatically for the JiMS Foundation, 2026-08-13, from the documented geometric rules in melo-staff/src/glyphs.rs (tool: this Rust source; author of record: Jim Plamondon, JiMS Foundation; construction executed by Claude under owner direction). No third-party outline was traced or copied.
+     Regenerate: cargo run -p staff-glyph-export (writes crates/melo-staff/assets/glyphs/) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1160" width="2000" height="1160">
+<rect width="2000" height="1160" fill="white"/>
+<text x="1000" y="46" font-family="sans-serif" font-size="36" text-anchor="middle" fill="black">MeloPresto Staff canonical glyph set — specimen (melostaff-v1)</text>
+<line x1="30" y1="100.0" x2="490" y2="100.0" stroke="black" stroke-width="6.0"/>
+<line x1="30" y1="160.0" x2="490" y2="160.0" stroke="#bbbbbb" stroke-width="6.0"/>
+<line x1="30" y1="220.0" x2="490" y2="220.0" stroke="#bbbbbb" stroke-width="6.0"/>
+<line x1="30" y1="280.0" x2="490" y2="280.0" stroke="#bbbbbb" stroke-width="6.0"/>
+<line x1="30" y1="340.0" x2="490" y2="340.0" stroke="#bbbbbb" stroke-width="6.0"/>
+<line x1="30" y1="400.0" x2="490" y2="400.0" stroke="#bbbbbb" stroke-width="6.0"/>
+<line x1="30" y1="460.0" x2="490" y2="460.0" stroke="black" stroke-width="6.0"/>
+<g transform="translate(60,80) scale(0.4)"><path fill="white" stroke="black" stroke-width="15.0" d="M 800.0 50.0 A 600.0 450.0 0 0 0 800.0 950.0 A 450.0 450.0 0 0 1 800.0 50.0 Z"/></g>
+<text x="260" y="540" font-family="sans-serif" font-size="30" text-anchor="middle" fill="black">Crescent clef (horns point to Do)</text>
+<g transform="translate(540,80) scale(0.4)"><path fill="none" stroke="black" stroke-width="40.0" d="M 500.0 240.0 L 760.0 500.0 L 500.0 760.0 L 240.0 500.0 Z"/></g>
+<text x="740" y="540" font-family="sans-serif" font-size="30" text-anchor="middle" fill="black">Tonic indicator (marks the current tonic)</text>
+<g transform="translate(1020,80) scale(0.4)"><path fill="black" d="M 500.0 300.8 L 730.0 699.2 L 270.0 699.2 Z"/></g>
+<text x="1220" y="540" font-family="sans-serif" font-size="30" text-anchor="middle" fill="black">Sharp notehead</text>
+<g transform="translate(1500,80) scale(0.4)"><path fill="black" d="M 500.0 699.2 L 270.0 300.8 L 730.0 300.8 Z"/></g>
+<text x="1700" y="540" font-family="sans-serif" font-size="30" text-anchor="middle" fill="black">Flat notehead</text>
+<g transform="translate(60,600) scale(0.4)"><path fill="black" d="M 500.0 217.2 L 782.8 500.0 L 500.0 782.8 L 217.2 500.0 Z"/></g>
+<text x="260" y="1060" font-family="sans-serif" font-size="30" text-anchor="middle" fill="black">Double-sharp notehead</text>
+<g transform="translate(540,600) scale(0.4)"><path fill="black" d="M 300.0 300.0 L 700.0 300.0 L 700.0 700.0 L 300.0 700.0 Z"/></g>
+<text x="740" y="1060" font-family="sans-serif" font-size="30" text-anchor="middle" fill="black">Double-flat notehead</text>
+<text x="1000" y="1130" font-family="sans-serif" font-size="18" text-anchor="middle" fill="black">Rights-clean geometric constructions; no third-party outline traced or copied. See assets README for rules and provenance.</text>
+</svg>

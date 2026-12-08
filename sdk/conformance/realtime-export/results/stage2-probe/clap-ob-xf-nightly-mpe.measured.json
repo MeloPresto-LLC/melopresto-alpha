@@ -1,0 +1,96 @@
+{
+ "format": "CLAP",
+ "name": "OB-Xf",
+ "vendor": "Surge Synth Team",
+ "version": "1.1.0.692",
+ "note_dialects_supported": 2,
+ "note_dialect_preferred": 2,
+ "sample_rate": 48000,
+ "plugin_file": "OB-Xf.clap",
+ "measured": [
+  {
+   "name": "k0_midi_mpe_as_loaded_2400",
+   "what": "no MPE configuration message; bends one sample after the note-ons, sized for 2400 cents (+50 and -31.2 if MPE is on as loaded with that range; +100 and -62.4 if the range is 4800)",
+   "peak": 0.130392,
+   "early_0.3_0.9s": [
+    {
+     "hz": 438.928,
+     "cents_from_key": -4.22
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 438.93,
+     "cents_from_key": -4.22
+    }
+   ]
+  },
+  {
+   "name": "k1_midi_mpe_bend_before",
+   "what": "MPE configuration message sent; bends 5 ms before the note-ons, sized for 4800 cents",
+   "peak": 0.194162,
+   "early_0.3_0.9s": [
+    {
+     "hz": 440.188,
+     "cents_from_key": 0.74
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 440.299,
+     "cents_from_key": 1.17
+    }
+   ]
+  },
+  {
+   "name": "k2_midi_mpe_bend_after",
+   "what": "MPE on; bends one sample after the note-ons, sized for 4800 cents",
+   "peak": 0.235528,
+   "early_0.3_0.9s": [
+    {
+     "hz": 452.496,
+     "cents_from_key": 48.48
+    },
+    {
+     "hz": 432.367,
+     "cents_from_key": -30.29
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 452.493,
+     "cents_from_key": 48.47
+    },
+    {
+     "hz": 432.377,
+     "cents_from_key": -30.26
+    }
+   ]
+  },
+  {
+   "name": "k3_midi_mpe_range_1200",
+   "what": "MPE on; bend range set to 1200 cents by message on both member channels; bends one sample after the note-ons, sized for 1200 cents",
+   "peak": 0.242452,
+   "early_0.3_0.9s": [
+    {
+     "hz": 432.304,
+     "cents_from_key": -30.55
+    },
+    {
+     "hz": 453.343,
+     "cents_from_key": 51.72
+    }
+   ],
+   "late_1.2_1.8s": [
+    {
+     "hz": 432.294,
+     "cents_from_key": -30.59
+    },
+    {
+     "hz": 453.337,
+     "cents_from_key": 51.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  JiMS MusicXML extension schema, namespace urn:jims:musicxml:2 (V2: adds first-class tonic-extent; the repeated-staff-state container is unchanged from v1 and carries the M2 mid-score mode-change convention).
+
+  Transports the JiMS Kernel's JiMStaff v1 semantics (repository jims, crate
+  jims-staff, contract jimstaff-v1, pinned at merge commit b6c4f9dcc4). This
+  schema validates structure and ranges only; every musical fact is derived
+  by the Kernel and carried here verbatim. See schema/jims-extension.md.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jims="urn:jims:musicxml:2"
+           targetNamespace="urn:jims:musicxml:2"
+           elementFormDefault="qualified" attributeFormDefault="unqualified">
+
+  <xs:simpleType name="interval-label">
+    <xs:annotation><xs:documentation>A jims-intervals label such as M2, m2, A1, d5, P8.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string"><xs:pattern value="[mMAdP][0-9]{1,2}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="n-gen">
+    <xs:annotation><xs:documentation>Generator coordinate within the 35-class vocabulary (jims-note-class contract 31NoteClassNames).</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:integer"><xs:minInclusive value="-17"/><xs:maxInclusive value="17"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="normalized-time">
+    <xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="1"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="resource-role">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="source"/><xs:enumeration value="master"/><xs:enumeration value="arrangement"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="sha-256">
+    <xs:restriction base="xs:string"><xs:pattern value="[0-9a-f]{64}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="staff-state">
+    <xs:annotation><xs:documentation>JiMStaff state at a MusicXML attribute-change position. Fields mirror the Kernel's JiMStaffStateV2; an absent reference means none; an absent tonic-extent mirrors an undeclared Option in the Kernel state (V2 evidence vectors declare it explicitly).</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="scale">
+          <xs:complexType>
+            <xs:sequence><xs:element name="step" type="jims:interval-label" maxOccurs="unbounded"/></xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="collection-rotation" type="xs:integer"/>
+        <xs:element name="mode-rotation" type="xs:nonNegativeInteger"/>
+        <xs:element name="generator-cents" type="xs:decimal"/>
+        <xs:element name="period-cents" type="xs:decimal"/>
+        <xs:element name="embedding">
+          <xs:complexType>
+            <xs:attribute name="large-steps" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="small-steps" type="xs:positiveInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="extent">
+          <xs:complexType>
+            <xs:attribute name="lower-do-register" type="xs:integer" use="required"/>
+            <xs:attribute name="period-count" type="xs:positiveInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="tonic-extent" minOccurs="0">
+          <xs:annotation><xs:documentation>The per-span tonic-extent token (owner criterion 2026-08-13), derived at authoring and saved: tonic-bounded (authentic, two bounding tonic instances) or tonic-centered (plagal, three instances). First-class in JiMStaffStateV2; consumed by staff-frame derivation as the declared extent.</xs:documentation></xs:annotation>
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="tonic-bounded"/>
+              <xs:enumeration value="tonic-centered"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="reference" minOccurs="0">
+          <xs:complexType>
+            <xs:choice>
+              <xs:element name="reference-pitch">
+                <xs:complexType><xs:attribute name="key-number" type="xs:integer" use="required"/></xs:complexType>
+              </xs:element>
+              <xs:element name="pitch-class">
+                <xs:simpleType><xs:restriction base="xs:integer"><xs:minInclusive value="0"/><xs:maxInclusive value="11"/></xs:restriction></xs:simpleType>
+              </xs:element>
+              <xs:element name="frequency-hz">
+                <xs:simpleType><xs:restriction base="xs:decimal"><xs:minExclusive value="0"/></xs:restriction></xs:simpleType>
+              </xs:element>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="number" type="xs:positiveInteger"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="pitch">
+    <xs:annotation><xs:documentation>Authoritative JiMS note identity. The standard pitch element beside it is a Kernel-derived compatibility projection, never authoritative over this identity.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:attribute name="n-per" type="xs:integer" use="required"/>
+      <xs:attribute name="n-gen" type="jims:n-gen" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="tuning-trajectory">
+    <xs:annotation><xs:documentation>Printed continuous tuning. Standard direction placement, offset, staff targeting, and divisions establish score time; segments carry duration, endpoint generator cents, and interpolation.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="segment" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="control" minOccurs="0" maxOccurs="2">
+                <xs:complexType>
+                  <xs:attribute name="time" type="jims:normalized-time" use="required"/>
+                  <xs:attribute name="value-cents" type="xs:decimal" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="duration-divisions" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="start-cents" type="xs:decimal" use="required"/>
+            <xs:attribute name="end-cents" type="xs:decimal" use="required"/>
+            <xs:attribute name="interpolation" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="linear"/><xs:enumeration value="cubic-bezier"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="provenance">
+    <xs:annotation><xs:documentation>Source/master/arrangement traceability. fallback-profile="strict" requires every JiMS-identified note to carry its Kernel-produced standard pitch projection.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="resource" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="role" type="jims:resource-role" use="required"/>
+                <xs:attribute name="uri" type="xs:anyURI" use="required"/>
+                <xs:attribute name="media-type" type="xs:string" use="required"/>
+                <xs:attribute name="sha-256" type="jims:sha-256"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="fallback-profile">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="strict"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

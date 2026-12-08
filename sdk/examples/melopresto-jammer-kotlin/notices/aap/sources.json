@@ -1,0 +1,18 @@
+{
+  "library": "androidaudioplugin-release.aar of atsushieno/aap-core 0.12.2",
+  "library_sha256": "0044a47e6c443959bf80a2a439f2578ae2b7d6d96741cb4dbd59c58e773616ca",
+  "files": [
+    {
+      "file": "aap-core-LICENSE.txt",
+      "component": "AAP (Audio Plugins For Android) host library, MIT licence",
+      "url": "https://github.com/atsushieno/aap-core/blob/cfd220babd200e59a938829ef7536c0a3bef788a/LICENSE",
+      "sha256": "566625926ed437f3c6bf72569b0448d8fb7a00db122eb762f59cf251cf687af5"
+    },
+    {
+      "file": "cmidi2-LICENSE.txt",
+      "component": "cmidi2, compiled into the library's libandroidaudioplugin.so, MIT licence",
+      "url": "https://github.com/atsushieno/cmidi2/blob/40ef2c8fd89366d7a38c5376a4953ddf7f582895/LICENSE",
+      "sha256": "fb71070b034dcd465e39156a27d7509da27fcd26b4a57cd811d458033069f06c"
+    }
+  ]
+}

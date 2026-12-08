@@ -1,0 +1,13 @@
+# Pinned MeloStaff conformance vectors
+
+`musicxml_conformance_v1.json` is a pinned copy of the JiMS Kernel's checked conformance-vector fixture, exported from repository `jims` at merge commit `50ed9e9a75b0f70d77d830d453682378cef3f560` (pull request 322, `Make JiMS note projection state-aware`), crate `melo-staff`, contract version `melostaff-v1`.
+
+Regenerate in the Kernel with `cargo run -p melo-staff --example export_conformance` and re-pin by copying the fixture here together with the new Kernel commit identifier. This repository compares transported values against these vectors; it never re-implements the Kernel's arithmetic.
+
+# Pinned change-event vectors (V3)
+
+`melo_change_events_v3.json` is the JiMS Kernel's output of `cargo run -p melo-api --example musicxml_v3 -- vectors <manifest.json>` over the six Milestone-5 acceptance timelines of the MuseScore fork (`jims-evidence/m5-acceptance/v3-manifest.json` in repository `melopresto-score`), exported from repository `jims` at merge commit `1f21503` (pull request 196, workstream `ws_jims_musicxml_change_events_v3_20260816`). Each case is the tuple (old `melo:staff-state`, new `melo:staff-state`, `melo:change`) exactly as the Kernel serializes it; the oracle `tests/melo_change_events.py` compares fixtures against these tuples after XML canonicalization and never re-derives a change. Regenerate in the Kernel and re-pin here together with the new Kernel commit identifier.
+
+# Canonical enrichment vectors (V5)
+
+`melo_enrichment_v5.json` is generated in the repository `melopresto` (commit `0a9358c`) with `cargo run --locked -p melo-musicxml-conversion --example musicxml_v5 -- vectors <schema-repository>/tests/vectors/melo_enrichment_v5_manifest.json`, run from `Libraries/melo/`. The example program lives in the SDK crate `sdk/notation/musicxml-conversion`, which calls the Kernel through `melo-api`. Its source documents and explicitly authored canonical timelines are retained under `source-v5/`; no legacy absolute-reference record is converted or inferred. The vectors were regenerated and verified byte-for-byte at Kernel commit `481da736c5b4c9e137712e000f85eab56bfc6d8f`. Owner acceptance and coordinated integration remain separate gates. Each complete enriched document is compared after XML canonicalization by `tests/melo_change_events.py`; this repository performs no pitch or interval arithmetic. The three fixtures cover 12-edo (the tuning that divides the octave into 12 equal steps), 7-edo and 5-edo, a full tie across a relative key change, and a later mode change. The vector file verifies transport and placement; it is not an application-audio receipt.

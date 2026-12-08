@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!--
+  MeloPresto Reverb  —  a MeloPresto-restyled reproduction of 2032's "Reverb and Level" reverb stage.
+
+  WHAT THIS IS
+  ------------
+  A standalone, double-clickable MeloPresto-canonical control component for the three
+  reverb parameters of Dynamic Tonality 2032's stereo freeverb~:
+      reverb_mix         dry/wet            (2032 varname "ReverbMix")
+      reverb_room_size   freeverb room size (2032 varname "ReverbRoomSize")
+      reverb_damping     freeverb damping   (2032 varname "ReverbDamping")
+  Faithful in BEHAVIOR, not in pixels.
+
+  CANONICAL STATE  (raw 2032 scalar values, all normalized 0..1)
+  --------------------------------------------------------------
+      { "reverb_mix": 0.15, "reverb_room_size": 0.5, "reverb_damping": 0.3 }
+  In 2032 these three controls are multisliders with setminmax [0.0, 1.0] and
+  store a single scalar each (the leading element of the stored [value] array).
+  Subscribe via  reverb.onChange(state => ...)  to drive an engine later.
+
+  ENGINE CONSTANTS (intentionally NOT exposed here)
+  -------------------------------------------------
+  freeverb~'s fixed internals — comb-filter spread (23), the damping scale
+  (0.4), and the fixed input gain (0.015) — live at the engine boundary, not in
+  this UI. Only the three player-facing 0..1 controls appear here.
+
+  This file uses no localStorage, no fetch, no network, and no external
+  CSS/JS/fonts — it opens by double-click.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MeloPresto Reverb</title>
+
+<!-- ============================== JUI KIT (verbatim) ============================== -->
+<style>
+:root{
+  --card:#fff; --ink:#1d2330; --muted:#6b7486; --line:#e3e7ef;
+  --accent:#3b6fe0; --accent-soft:#eaf0fd; --track:#eef1f7;
+  --major:#6f9bff; --minor:#ff8fb4; --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--sans);
+  line-height:1.45;display:flex;justify-content:center;padding:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+  width:100%;max-width:560px}
+.panel h1{font-size:16px;margin:0 0 2px;letter-spacing:.2px}
+.panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.ctl{margin-bottom:13px}
+.ctl>label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.ctl .hint{color:var(--muted);font-weight:400;font-size:11px}
+select,input[type=number]{width:100%;font:inherit;font-size:13px;color:var(--ink);
+  padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.inline{display:flex;gap:10px}.inline .ctl{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink);font:inherit;font-size:12.5px;
+  padding:7px 4px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.readout{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+pre.state{margin:8px 0 0;background:#0f1422;color:#cfe0ff;border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:12px;overflow:auto}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;vertical-align:middle}
+</style>
+<script>
+const JUI = {
+  svg(tag, attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]); return e; },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  clone(v){ return typeof structuredClone==="function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)); },
+  scalar(v){ while(Array.isArray(v)) v = v.length ? v[0] : null; return v; }
+};
+</script>
+<!-- ============================ END JUI KIT (verbatim) ============================ -->
+
+<!-- a few demo-only layout helpers; the component itself uses only the JUI kit above -->
+<style>
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type=range]{flex:1}
+.range-row .val{font-family:var(--mono);font-size:13px;font-weight:600;
+  min-width:48px;text-align:right;color:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px}
+.demo-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.demo-bar button{border:1px solid var(--line);background:#fff;color:var(--ink);
+  font-size:11.5px;padding:5px 9px;border-radius:999px;cursor:pointer}
+.demo-bar button:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- BEGIN MELO_COMPONENT_CLASS: MeloReverb -->
+<script>
+"use strict";
+/* ----------------------------------------------------------------------------
+   MeloReverb — the three player-facing reverb controls of 2032's stereo
+   freeverb~ ("Reverb and Level" stage), as a reusable MeloPresto-canonical component.
+
+   Owns effects.* : reverb_mix, reverb_room_size, reverb_damping (all 0..1).
+   Emits only its inner slice. Engine-side freeverb constants (spread 23,
+   damping scale 0.4, gain 0.015) are NOT modelled here.
+---------------------------------------------------------------------------- */
+class MeloReverb {
+  static KEY = "effects";
+  static OWNS = ["effects.*"];
+
+  // Kernel live defaults. Factory presets such as the Harpsichord (mix 0.204,
+  // room 0.315, damping 0.676) are loaded via setState by the host/aggregator;
+  // this DEFAULTS slice is the reset target.
+  static DEFAULTS = {
+    reverb_mix: 0.15,
+    reverb_room_size: 0.5,
+    reverb_damping: 0.3,
+  };
+
+  static DESCRIPTOR = {
+    "effects.reverb_mix": {
+      label: "Reverb mix", min: 0, max: 1, step: 0.001, default: 0.15, unit: "",
+      source: "2032 ReverbMix (multislider, setminmax [0,1])",
+      help: "Dry/wet balance: 0% = fully dry, 100% = fully wet.",
+    },
+    "effects.reverb_room_size": {
+      label: "Room size", min: 0, max: 1, step: 0.001, default: 0.5, unit: "",
+      source: "2032 ReverbRoomSize (multislider, setminmax [0,1])",
+      help: "freeverb~ room size: small (short tail) to large (long tail).",
+    },
+    "effects.reverb_damping": {
+      label: "Damping", min: 0, max: 1, step: 0.001, default: 0.3, unit: "",
+      source: "2032 ReverbDamping (multislider, setminmax [0,1])",
+      help: "freeverb~ high-frequency damping: bright tail to damped tail.",
+    },
+  };
+
+  // Secondary load path: raw 2032Presets.json PascalCase fields -> canonical paths.
+  static SOURCE_MAP = {
+    "LCDScreen::ReverbMix": "effects.reverb_mix",
+    "LCDScreen::ReverbRoomSize": "effects.reverb_room_size",
+    "LCDScreen::ReverbDamping": "effects.reverb_damping",
+  };
+
+  constructor(mountEl, opts = {}) {
+    this.mount = typeof mountEl === "string" ? document.querySelector(mountEl) : mountEl;
+    this.listeners = [];
+    this.state = JUI.clone(MeloReverb.DEFAULTS);
+    this._inputs = {};      // key -> range input
+    this._vals = {};        // key -> readout span
+    this._build();
+    if (opts.state) this.setState(opts.state, { emit: false });
+    this._sync();
+  }
+
+  // --- helpers -------------------------------------------------------------
+  static _descFor(key) { return MeloReverb.DESCRIPTOR["effects." + key]; }
+
+  // Clamp + round a single value to its descriptor (range 0..1, step 0.001).
+  static _coerce(key, v) {
+    const d = MeloReverb._descFor(key);
+    let n = JUI.scalar(v);                 // accept [value] arrays -> leading scalar
+    n = Number(n);
+    if (!Number.isFinite(n)) return null;
+    n = JUI.clamp(n, d.min, d.max);
+    const inv = 1 / d.step;                // snap to step grid (0.001), keep 0..1 exact
+    n = Math.round(n * inv) / inv;
+    return JUI.clamp(n, d.min, d.max);
+  }
+
+  static _fmtPct(v) { return Math.round(v * 100) + "%"; }
+
+  // --- DOM ------------------------------------------------------------------
+  _build() {
+    const order = ["reverb_mix", "reverb_room_size", "reverb_damping"];
+    const ends = {
+      reverb_mix: ["dry", "wet"],
+      reverb_room_size: ["small", "large"],
+      reverb_damping: ["bright tail", "damped tail"],
+    };
+    this.mount.innerHTML = "";
+    for (const key of order) {
+      const d = MeloReverb._descFor(key);
+
+      const ctl = document.createElement("div");
+      ctl.className = "ctl";
+
+      const label = document.createElement("label");
+      label.textContent = d.label;
+      const hint = document.createElement("span");
+      hint.className = "hint";
+      hint.textContent = " " + ends[key][0] + " → " + ends[key][1];
+      label.appendChild(hint);
+      ctl.appendChild(label);
+
+      const row = document.createElement("div");
+      row.className = "range-row";
+
+      const range = document.createElement("input");
+      range.type = "range";
+      range.min = String(d.min);
+      range.max = String(d.max);
+      range.step = String(d.step);
+      range.setAttribute("aria-label", d.label);
+      range.title = d.help;
+      range.addEventListener("input", () => {
+        this._set(key, range.value, true);
+      });
+
+      const val = document.createElement("span");
+      val.className = "val";
+
+      row.appendChild(range);
+      row.appendChild(val);
+      ctl.appendChild(row);
+
+      const ed = document.createElement("div");
+      ed.className = "ends";
+      const e0 = document.createElement("span"); e0.textContent = ends[key][0];
+      const e1 = document.createElement("span"); e1.textContent = ends[key][1];
+      ed.appendChild(e0); ed.appendChild(e1);
+      ctl.appendChild(ed);
+
+      this.mount.appendChild(ctl);
+      this._inputs[key] = range;
+      this._vals[key] = val;
+    }
+  }
+
+  // Single-key update used by user edits (emit:true) and internal sync.
+  _set(key, raw, emit) {
+    const n = MeloReverb._coerce(key, raw);
+    if (n === null) return;
+    this.state[key] = n;
+    this._sync();
+    if (emit) this._emit();
+  }
+
+  // Push current state to the controls + readouts (never emits).
+  _sync() {
+    for (const key in this._inputs) {
+      const v = this.state[key];
+      const inp = this._inputs[key];
+      if (inp.value !== String(v)) inp.value = String(v);
+      this._vals[key].textContent = MeloReverb._fmtPct(v);
+    }
+    if (this._onSync) this._onSync(this.getState());
+  }
+
+  _emit() {
+    const snap = this.getState();
+    this.listeners.forEach((fn) => fn(snap));
+  }
+
+  // --- public API -----------------------------------------------------------
+  getState() { return JUI.clone(this.state); }
+
+  // Deep-merge known keys only, clamp to DESCRIPTOR, update UI; emit only if asked.
+  setState(partial, options = {}) {
+    const emit = options.emit === true;
+    if (partial && typeof partial === "object") {
+      for (const key in MeloReverb.DEFAULTS) {
+        if (!Object.prototype.hasOwnProperty.call(partial, key)) continue;
+        const n = MeloReverb._coerce(key, partial[key]);
+        if (n !== null) this.state[key] = n;
+      }
+    }
+    this._sync();
+    if (emit) this._emit();
+    return this;
+  }
+
+  onChange(fn) { if (typeof fn === "function") this.listeners.push(fn); return this; }
+
+  reset(options = {}) {
+    const emit = options.emit !== false;   // defaults true
+    this.state = JUI.clone(MeloReverb.DEFAULTS);
+    this._sync();
+    if (emit) this._emit();
+    return this;
+  }
+}
+</script>
+<!-- END MELO_COMPONENT_CLASS: MeloReverb -->
+
+<!-- BEGIN MELO_COMPONENT_DEMO -->
+<div class="panel" id="panel">
+  <h1>MeloPresto Reverb <span class="pill">2032 freeverb · restyled</span></h1>
+  <p class="sub">Dry/wet mix, room size and damping for 2032's stereo <code>freeverb~</code> — reproduced as a reusable MeloPresto component, faithful in behavior. Engine constants (spread, damping scale, gain) stay engine-side.</p>
+
+  <div class="demo-bar" id="demoBar"></div>
+  <div id="mount"></div>
+
+  <div class="readout">
+    <pre class="state" id="state"></pre>
+  </div>
+</div>
+
+<script>
+"use strict";
+// One demo instance. Factory presets (raw 2032Presets.json scalars) shown as
+// quick-set buttons so the round-trip is visible; "Reset" restores DEFAULTS.
+const meloReverb = new MeloReverb(document.getElementById("mount"));
+
+(function demoHarness(){
+  const stateEl = document.getElementById("state");
+  const render = (s) => { stateEl.textContent = JSON.stringify({ effects: s }, null, 2); };
+  meloReverb._onSync = render;          // live mirror on every UI change
+  meloReverb.onChange(render);          // also fires on emitted user edits
+  render(meloReverb.getState());
+
+  const presets = [
+    ["Reset (defaults)", null],
+    ["Harpsichord", { reverb_mix: 0.203704, reverb_room_size: 0.314815, reverb_damping: 0.675926 }],
+    ["Pipes", { reverb_mix: 0.296296, reverb_room_size: 0.527778, reverb_damping: 0.185185 }],
+    ["End blown flute", { reverb_mix: 0.175926, reverb_room_size: 0.546296, reverb_damping: 1.0 }],
+    ["Dry", { reverb_mix: 0, reverb_room_size: 0.5, reverb_damping: 0.5 }],
+    ["Big hall", { reverb_mix: 0.6, reverb_room_size: 0.95, reverb_damping: 0.2 }],
+  ];
+  const bar = document.getElementById("demoBar");
+  presets.forEach(([label, slice]) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.addEventListener("click", () => {
+      if (slice === null) meloReverb.reset();          // emits
+      else meloReverb.setState(slice, { emit: true });
+    });
+    bar.appendChild(b);
+  });
+})();
+</script>
+<!-- END MELO_COMPONENT_DEMO -->
+
+</body>
+</html>

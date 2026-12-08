@@ -1,0 +1,20 @@
+[package]
+name = "dt-synth"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+description = "MeloPresto Synth DSP core: platform-agnostic real-time synthesis engine for MeloPresto."
+
+[dependencies]
+libm = { version = "0.2", optional = true }
+
+[features]
+default = ["exact"]
+# `exact` uses libm sin/cos/exp for coefficient/setup math (matches CNMAT/2032). The
+# realtime sample loop stays allocation-free and platform-neutral either way. Disable
+# (`--no-default-features`) for the fast-approximation fallback.
+exact = ["dep:libm"]
+
+[lib]
+path = "src/lib.rs"

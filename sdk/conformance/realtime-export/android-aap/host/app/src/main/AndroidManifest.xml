@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: 2026 Jim Plamondon
+SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- MeloPresto Synth's service, in MeloPresto Jammer's package, admits only apps signed with MeloPresto
+         Jammer's certificate that hold this permission; the measuring host is built with the same debug key. -->
+    <uses-permission android:name="com.melopresto.jammer.permission.BIND_MELOPRESTO_SYNTH" />
+
+    <!-- Lets the host see installed AAP (Audio Plugins For Android) plug-in services. -->
+    <queries>
+        <intent>
+            <action android:name="org.androidaudioplugin.AudioPluginService.V4" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="AAP measuring host"
+        android:largeHeap="true">
+        <activity
+            android:name=".MeasureActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

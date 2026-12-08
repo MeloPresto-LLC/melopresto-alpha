@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://melopresto.com/schemas/realtime-export/receiver-catalog-v1.json",
+  "title": "MeloPresto receiver catalog (the application profile array)",
+  "type": "array",
+  "minItems": 1,
+  "items": {"$ref": "https://melopresto.com/schemas/realtime-export/receiver-profile-v2.json"}
+}

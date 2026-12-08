@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "melo-pointer-tracker"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Pointer tracking over a MeloPresto button-field: press, hold, slide and release events from Kernel hit tests."
+workspace = "../../../Libraries/melo"
+
+[dependencies]
+melo-api = { path = "../../../Libraries/melo/crates/melo-api" }
+serde = { version = "1", features = ["derive"] }

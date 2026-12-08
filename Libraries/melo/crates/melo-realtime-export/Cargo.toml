@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Jim Plamondon
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "melo-realtime-export"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "MPL-2.0"
+description = "Protocol-neutral real-time export state, validation, scheduling, and compatibility reporting for MeloPresto."
+
+[dependencies]
+dt-tuning = { path = "../dt-tuning" }
+melo-defaults = { path = "../melo-defaults" }
+sha2 = "0.10.9"
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,44 @@
+{
+ "melosound_body_version": "0.1",
+ "name": "HUMAN CHEST CAVITY",
+ "source": "Dynamic Tonality 2032 \u2014 coll BodyModels (A. Milne & A. Prechtl)",
+ "engine": "modal resonator bank (CNMAT resonators~ model)",
+ "mode_format": [
+  "frequency_hz",
+  "gain",
+  "decay_rate"
+ ],
+ "n_modes": 6,
+ "modes": [
+  [
+   35.0,
+   1.0,
+   40.383018
+  ],
+  [
+   88.125,
+   0.286182,
+   96.387825
+  ],
+  [
+   61.176472,
+   0.281789,
+   97.857635
+  ],
+  [
+   50.0,
+   0.245713,
+   96.387085
+  ],
+  [
+   146.071426,
+   0.069401,
+   82.757858
+  ],
+  [
+   130.555557,
+   0.062138,
+   60.556641
+  ]
+ ]
+}
