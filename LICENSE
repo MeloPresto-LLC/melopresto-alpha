@@ -1,0 +1,10 @@
+# MeloPresto software licenses
+
+GPL where we must; MPL 2.0 to keep the MeloPresto Kernel's improvements public; Apache 2.0 where we can.
+
+- The canonical Kernel crates are licensed under the [Mozilla Public License 2.0](LICENSES/MPL-2.0.txt).
+- MeloPresto's first-party API, bindings, SDK and Jammer application code are licensed under the [Apache License 2.0](LICENSES/Apache-2.0.txt).
+- Check each file's SPDX identifier and each Rust crate's manifest for its applicable license. This file does not override individual notices or grant rights in separately licensed assets, data, or third-party material.
+- MeloPresto Score, distributed separately, retains MuseScore Studio's GPL-3.0-only license for the program. This repository does not change Score's notices or the terms for separately licensed assets.
+
+The [Rust dependency notices](RUST_THIRD_PARTY_NOTICES.md) are separate from notices for applications, assets, and other components.
