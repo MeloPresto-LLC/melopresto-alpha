@@ -1,0 +1,867 @@
+{
+  "$id": "urn:melopresto:song:4",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MeloPresto Song",
+  "description": "Generated from the canonical Rust document types. This schema validates interchange structure; the canonical melo-api parser additionally validates note identities, references, timing, arrangements and musical-state consistency.",
+  "type": "object",
+  "properties": {
+    "arrangements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Arrangement"
+      }
+    },
+    "artist": {
+      "type": "string"
+    },
+    "backing": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/BackingAsset"
+      }
+    },
+    "configuration_history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StaffConfigurationAt"
+      }
+    },
+    "duration_us": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "format_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 4,
+      "minimum": 0
+    },
+    "harmony": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/HarmonicEvent"
+      }
+    },
+    "license": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SongNote"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SongPart"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRecord"
+      }
+    },
+    "reference_timeline": {
+      "$ref": "#/$defs/ReferenceTimeline"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SongSection"
+      }
+    },
+    "song_id": {
+      "type": "string"
+    },
+    "source_duration_us": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "source_origin_us": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "state_map": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SongSourceState"
+      }
+    },
+    "tempo_map": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TempoChange"
+      }
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "song_id",
+    "title",
+    "artist",
+    "license",
+    "duration_us",
+    "source_duration_us",
+    "source_origin_us",
+    "parts",
+    "notes",
+    "sections",
+    "arrangements",
+    "tempo_map",
+    "reference_timeline",
+    "configuration_history",
+    "state_map",
+    "provenance"
+  ],
+  "$defs": {
+    "Arrangement": {
+      "type": "object",
+      "properties": {
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/Difficulty"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "level",
+        "event_ids"
+      ]
+    },
+    "BackingAsset": {
+      "type": "object",
+      "properties": {
+        "license": {
+          "type": "string"
+        },
+        "offset_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "part_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relative_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "relative_path",
+        "sha256",
+        "offset_us",
+        "license",
+        "part_ids"
+      ]
+    },
+    "Difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard",
+        "expert"
+      ]
+    },
+    "DtDefinitionDto": {
+      "type": "object",
+      "properties": {
+        "canonical_mapping": {
+          "type": "string"
+        },
+        "comma_monzos": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "maxItems": 5,
+            "minItems": 5
+          }
+        },
+        "generator_monzo": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxItems": 5,
+          "minItems": 5
+        },
+        "informative_name": {
+          "type": "string"
+        },
+        "period_monzo": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxItems": 5,
+          "minItems": 5
+        },
+        "prime_basis": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0
+          },
+          "maxItems": 5,
+          "minItems": 5
+        },
+        "prime_limit": {
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "subgroup_basis_monzos": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "maxItems": 5,
+            "minItems": 5
+          }
+        }
+      },
+      "required": [
+        "informative_name",
+        "prime_basis",
+        "period_monzo",
+        "generator_monzo",
+        "comma_monzos",
+        "subgroup_basis_monzos",
+        "canonical_mapping",
+        "prime_limit"
+      ]
+    },
+    "HarmonicEvent": {
+      "type": "object",
+      "properties": {
+        "analysis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chord_tones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StructuralNote"
+          }
+        },
+        "duration_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "onset_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "root": {
+          "$ref": "#/$defs/StructuralNote"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "onset_us",
+        "duration_us",
+        "root",
+        "chord_tones"
+      ]
+    },
+    "LatticeDeltaV1": {
+      "description": "A lattice delta `(nPer, nGen)`.",
+      "type": "object",
+      "properties": {
+        "nGen": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "nPer": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "nPer",
+        "nGen"
+      ]
+    },
+    "LatticePositionV1": {
+      "description": "One position in the unbounded MeloPresto pitch lattice.",
+      "type": "object",
+      "properties": {
+        "nGen": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "nPer": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "nPer",
+        "nGen"
+      ]
+    },
+    "MosEmbeddingV1": {
+      "description": "Finite Moment-of-Symmetry embedding selection, validated through\n`dt_geometry::IsotoneLaneDefinition::mos_embedding`.",
+      "type": "object",
+      "properties": {
+        "large_steps": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "small_steps": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        }
+      },
+      "required": [
+        "large_steps",
+        "small_steps"
+      ]
+    },
+    "PartRole": {
+      "type": "string",
+      "enum": [
+        "melody",
+        "harmony",
+        "bass",
+        "percussion",
+        "other"
+      ]
+    },
+    "ReferenceTimeline": {
+      "description": "The sole stored reference authority: one initial spelling plus relative events.",
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelativeKeyEvent"
+          }
+        },
+        "initial": {
+          "$ref": "#/$defs/SpelledPitch"
+        },
+        "schema": {
+          "$ref": "#/$defs/ReferenceTimelineVersion"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "initial",
+        "events"
+      ]
+    },
+    "ReferenceTimelineVersion": {
+      "type": "string",
+      "enum": [
+        "melostaff-reference-v1"
+      ]
+    },
+    "RelativeKeyEvent": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/ScoreTime"
+        },
+        "interval": {
+          "$ref": "#/$defs/LatticeDeltaV1"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "interval"
+      ]
+    },
+    "ScoreTime": {
+      "description": "Exact nonnegative score time, normalized without floating point.",
+      "type": "object",
+      "properties": {
+        "denominator": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "numerator": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "numerator",
+        "denominator"
+      ]
+    },
+    "SongNote": {
+      "type": "object",
+      "properties": {
+        "duration_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "id": {
+          "type": "string"
+        },
+        "note": {
+          "$ref": "#/$defs/StructuralNote"
+        },
+        "onset_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "part_id": {
+          "type": "string"
+        },
+        "strength": {
+          "type": "number",
+          "format": "float"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "part_id",
+        "onset_us",
+        "duration_us",
+        "note",
+        "strength"
+      ]
+    },
+    "SongPart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/PartRole"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role"
+      ]
+    },
+    "SongPerformance": {
+      "type": "object",
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/DtDefinitionDto"
+        },
+        "effective_sequence": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/TemperamentFingerprintDto"
+        },
+        "schema_version": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "tone_diamond_x": {
+          "type": "number",
+          "format": "float"
+        },
+        "tone_diamond_y": {
+          "type": "number",
+          "format": "float"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "definition",
+        "fingerprint",
+        "effective_sequence",
+        "tone_diamond_x",
+        "tone_diamond_y"
+      ]
+    },
+    "SongSection": {
+      "type": "object",
+      "properties": {
+        "end_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "start_us": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "start_us",
+        "end_us"
+      ]
+    },
+    "SongSourceState": {
+      "type": "object",
+      "properties": {
+        "at_us": {
+          "description": "Original source performance time, retained when making excerpts.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "performance": {
+          "$ref": "#/$defs/SongPerformance"
+        },
+        "require_gesture": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "source_at": {
+          "$ref": "#/$defs/ScoreTime"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at_us",
+        "source_at",
+        "revision",
+        "require_gesture",
+        "performance"
+      ]
+    },
+    "SourceRecord": {
+      "type": "object",
+      "properties": {
+        "license": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "transformation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sha256",
+        "license",
+        "transformation"
+      ]
+    },
+    "SpelledPitch": {
+      "description": "Conventional pitch-class spelling and octave; middle C = C4.\nThe keyboard/frequency projection is derived, never a stored identity.",
+      "type": "object",
+      "properties": {
+        "alter": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "octave": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "step": {
+          "type": "string",
+          "maxLength": 1,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "alter",
+        "octave"
+      ]
+    },
+    "StaffConfigurationAt": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/ScoreTime"
+        },
+        "configuration": {
+          "$ref": "#/$defs/StaffConfigurationV3"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "configuration"
+      ]
+    },
+    "StaffConfigurationV3": {
+      "description": "Persisted per-staff configuration. Reference authority lives once in the\ncomposition's ReferenceTimeline; effective state is reconstructed (API-002).",
+      "type": "object",
+      "properties": {
+        "collection_rotation": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "embedding": {
+          "$ref": "#/$defs/MosEmbeddingV1"
+        },
+        "extent": {
+          "$ref": "#/$defs/StaffExtentV1"
+        },
+        "generator_cents": {
+          "type": "number",
+          "format": "double"
+        },
+        "mode_rotation": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "period_cents": {
+          "type": "number",
+          "format": "double"
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schema": {
+          "$ref": "#/$defs/StaffConfigurationVersion"
+        },
+        "tone_diamond": {
+          "description": "The Tone Diamond point in effect from this configuration on, beside\nthe generator and the period (owner decision 2026-11-17). Absent\nmeans no point is stated (`KERN-020`).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToneDiamondPointV1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tonic_ambit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TonicAmbitV1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "scale",
+        "collection_rotation",
+        "mode_rotation",
+        "generator_cents",
+        "period_cents",
+        "embedding",
+        "extent"
+      ]
+    },
+    "StaffConfigurationVersion": {
+      "type": "string",
+      "enum": [
+        "melostaff-v3"
+      ]
+    },
+    "StaffExtentV1": {
+      "description": "Finite displayed extent, expressed by its inclusive lower and upper\nlattice positions. Neither endpoint is required to be Do.",
+      "type": "object",
+      "properties": {
+        "lower": {
+          "$ref": "#/$defs/LatticePositionV1"
+        },
+        "upper": {
+          "$ref": "#/$defs/LatticePositionV1"
+        }
+      },
+      "required": [
+        "lower",
+        "upper"
+      ]
+    },
+    "StructuralNote": {
+      "type": "object",
+      "properties": {
+        "n_gen": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "n_per": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "n_per",
+        "n_gen"
+      ]
+    },
+    "TemperamentFingerprintDto": {
+      "type": "object",
+      "properties": {
+        "algorithm_version": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "canonical_identity": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0
+          },
+          "maxItems": 32,
+          "minItems": 32
+        }
+      },
+      "required": [
+        "algorithm_version",
+        "canonical_identity",
+        "sha256"
+      ]
+    },
+    "TempoChange": {
+      "type": "object",
+      "properties": {
+        "at_us": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "bpm": {
+          "type": "number",
+          "format": "double"
+        },
+        "denominator": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "numerator": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at_us",
+        "bpm",
+        "numerator",
+        "denominator"
+      ]
+    },
+    "ToneDiamondPointV1": {
+      "description": "A Tone Diamond point `(x, y)`: `x` from 0 to 100, `y` from -100 to 100,\ninside the diamond. Its ranges and the inside-the-diamond rule are\n[`DtTuning`]'s; this type states the point and holds no second copy of\nthem. Only `y` changes a note's frequency: it pulls each note toward the\ntemperament's just-intonation pitch.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "format": "float"
+        },
+        "y": {
+          "type": "number",
+          "format": "float"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ]
+    },
+    "TonicAmbitV1": {
+      "description": "How a melody ranges relative to its tonic. The balance may be quite uneven.\nNeither category requires a particular span or limits the displayed pitches.",
+      "oneOf": [
+        {
+          "description": "Every melody that is not tonic-centered. It often lies mainly between successive tonics and may extend beyond them.",
+          "type": "string",
+          "const": "tonic-bounded"
+        },
+        {
+          "description": "The melody reaches well below and above a tonic in roughly comparable measure. The tonic need not be the midpoint.",
+          "type": "string",
+          "const": "tonic-centered"
+        }
+      ]
+    }
+  }
+}
