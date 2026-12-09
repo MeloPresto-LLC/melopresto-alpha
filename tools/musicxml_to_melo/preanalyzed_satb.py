@@ -63,6 +63,7 @@ def discover_musicxml_melo_root(explicit: Path | None = None) -> Path:
             for parent in (base, *base.parents):
                 candidates.extend(
                     (
+                        parent / "notation" / "musicxml",
                         parent / "GitHub" / "musicxml-melo",
                         parent / "musicxml-melo",
                         parent.parent / "musicxml-melo",
