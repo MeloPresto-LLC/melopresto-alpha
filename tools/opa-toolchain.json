@@ -1,0 +1,15 @@
+{
+  "version": "1.23.0",
+  "assets": {
+    "opa_darwin_arm64_static": {
+      "name": "opa_darwin_arm64_static",
+      "sha256": "d20ed65d9aefffa419eb59a270f95f00104d98177649c292eb2761eaa1e03651",
+      "url": "https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_darwin_arm64_static"
+    },
+    "opa_linux_amd64_static": {
+      "name": "opa_linux_amd64_static",
+      "sha256": "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a",
+      "url": "https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static"
+    }
+  }
+}
