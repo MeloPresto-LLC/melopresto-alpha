@@ -1,0 +1,97 @@
+name: Alpha cloud verification
+on:
+  push:
+    branches: [alpha-cloud-rehearsal-2026-12-09]
+permissions:
+  contents: read
+env:
+  ALPHA_SHA: 4eb5099961da3f247ce1277272fbcfca41fba444
+  AAP_SHA: 0044a47e6c443959bf80a2a439f2578ae2b7d6d96741cb4dbd59c58e773616ca
+jobs:
+  jammer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: android
+            os: ubuntu-latest
+          - target: ios
+            os: xcode-27
+    name: Jammer / ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 4eb5099961da3f247ce1277272fbcfca41fba444
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - name: Set up Android dependencies
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$ALPHA_SHA"
+          sdkmanager --install 'platforms;android-36' 'ndk;28.2.13676358'
+          cargo install --locked cargo-ndk --version 4.1.2
+          curl --fail --location --retry 3 https://github.com/atsushieno/aap-core/releases/download/v0.12.2/androidaudioplugin-release.aar -o "$RUNNER_TEMP/androidaudioplugin-release.aar"
+          echo "$AAP_SHA  $RUNNER_TEMP/androidaudioplugin-release.aar" | shasum -a 256 -c
+          echo "ORG_GRADLE_PROJECT_aapCoreAar=$RUNNER_TEMP/androidaudioplugin-release.aar" >> "$GITHUB_ENV"
+      - name: Test and assemble Android APK
+        if: matrix.target == 'android'
+        working-directory: sdk/examples/melopresto-jammer-kotlin
+        run: |
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
+      - name: Build iOS simulator and unsigned device targets
+        if: matrix.target == 'ios'
+        working-directory: sdk/examples/melopresto-jammer-kotlin/iosApp
+        run: |
+          xcodebuild -version
+          brew list xcodegen >/dev/null || brew install xcodegen
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          ./build_ios.sh simulator
+          ./build_ios.sh device
+          find . -path '*Products/*' -name '*.appex' -print
+  mac-plugins:
+    strategy:
+      fail-fast: false
+      matrix:
+        instrument: [MeloSinger, MeloPrestoSynth]
+    name: Mac VST3 / ${{ matrix.instrument }}
+    runs-on: macos-26
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 4eb5099961da3f247ce1277272fbcfca41fba444
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - name: Fetch the pinned Steinberg toolkit
+        run: |
+          test "$(git rev-parse HEAD)" = "$ALPHA_SHA"
+          git clone --depth 1 --branch v3.8.1_build_84 --recurse-submodules --shallow-submodules https://github.com/steinbergmedia/vst3sdk "$RUNNER_TEMP/vst3sdk"
+          test "$(git -C "$RUNNER_TEMP/vst3sdk" rev-parse HEAD)" = 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+      - name: Build and validate MeloSinger
+        if: matrix.instrument == 'MeloSinger'
+        working-directory: sdk/audio/melosinger
+        run: ./build.sh "$RUNNER_TEMP/vst3sdk" "$RUNNER_TEMP/melosinger"
+      - name: Build and validate MeloPresto Synth
+        if: matrix.instrument == 'MeloPrestoSynth'
+        working-directory: Libraries/melo
+        run: |
+          cargo build --locked --release -p melo-synth-bridge --lib
+          cmake -S hosts/vst3 -B "$RUNNER_TEMP/melosynth" -G Ninja -DCMAKE_BUILD_TYPE=Release -DMELO_SYNTH_BUILD_PLUGIN=ON -DMELO_SYNTH_VST3_SDK_DIR="$RUNNER_TEMP/vst3sdk"
+          cmake --build "$RUNNER_TEMP/melosynth" --target MeloPrestoSynth validator --parallel 3
+          plugin="$(find "$RUNNER_TEMP/melosynth" -type d -name MeloPrestoSynth.vst3 -print -quit)"
+          validator="$(find "$RUNNER_TEMP/melosynth" -type f -name validator -print -quit)"
+          test -d "$plugin" && test -x "$validator"
+          "$validator" "$plugin"
