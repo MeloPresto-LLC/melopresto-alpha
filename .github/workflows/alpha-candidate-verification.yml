@@ -1,0 +1,120 @@
+name: Clean Alpha candidate verification
+on:
+  push:
+    branches: [alpha-candidate-verification-2026-12-09]
+permissions:
+  contents: read
+env:
+  CANDIDATE: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+jobs:
+  jammer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sdk: linux
+            runner: ubuntu-latest
+          - sdk: mac
+            runner: xcode-27
+    name: Jammer / ${{ matrix.sdk }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - name: Install and prefetch the pinned dependencies
+        env:
+          SDK_OS: ${{ matrix.sdk }}
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          export ANDROID_HOME="$RUNNER_TEMP/android" ANDROID_SDK_ROOT="$RUNNER_TEMP/android"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fL --retry 3 "https://dl.google.com/android/repository/commandlinetools-$SDK_OS-14742923_latest.zip" -o "$RUNNER_TEMP/android-tools.zip"
+          unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$ANDROID_HOME/cmdline-tools"
+          manager="$ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager"
+          (set +o pipefail; yes | "$manager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null)
+          "$manager" --sdk_root="$ANDROID_HOME" --install 'platforms;android-36' 'ndk;28.2.13676358' 'build-tools;34.0.0' 'build-tools;36.0.0'
+          cargo install --locked cargo-ndk --version 4.1.2
+          cargo fetch --locked --manifest-path Libraries/melo/Cargo.toml
+          python -m pip install jsonschema
+          curl -fL --retry 3 https://github.com/atsushieno/aap-core/releases/download/v0.12.2/androidaudioplugin-release.aar -o "$RUNNER_TEMP/aap.aar"
+          echo "0044a47e6c443959bf80a2a439f2578ae2b7d6d96741cb4dbd59c58e773616ca  $RUNNER_TEMP/aap.aar" | shasum -a 256 -c
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\nORG_GRADLE_PROJECT_aapCoreAar=%s\n' "$ANDROID_HOME" "$ANDROID_SDK_ROOT" "$RUNNER_TEMP/aap.aar" >> "$GITHUB_ENV"
+      - name: Build Android debug APK
+        if: matrix.sdk == 'linux'
+        working-directory: sdk/examples/melopresto-jammer-kotlin
+        run: |
+          ./gradlew --no-daemon :app:assembleDebug
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
+      - name: Test Android from the clean checkout
+        if: matrix.sdk == 'linux'
+        working-directory: sdk/examples/melopresto-jammer-kotlin
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+      - name: Build iOS simulator and unsigned device targets
+        if: matrix.sdk == 'mac'
+        working-directory: sdk/examples/melopresto-jammer-kotlin/iosApp
+        run: |
+          brew list xcodegen >/dev/null || brew install xcodegen
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          ./build_ios.sh simulator
+          ./build_ios.sh device
+  converter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - name: Verify the documented example with its declared requirements
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install -r tools/musicxml_to_melo/requirements.txt
+          cargo build --locked --release --manifest-path Libraries/melo/Cargo.toml -p melo-api --example chord_name
+          python -m tools.musicxml_to_melo.cli stock tools/tests/fixtures/stock_musicxml_c_major.musicxml --output "$RUNNER_TEMP/demo.melo.musicxml" --analysis "$RUNNER_TEMP/demo.analysis.json"
+          test -s "$RUNNER_TEMP/demo.melo.musicxml" && test -s "$RUNNER_TEMP/demo.analysis.json"
+  synth-format:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - name: Build and independently validate the VST3 bundle format
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          git clone --depth 1 --branch v3.8.1_build_84 --recurse-submodules --shallow-submodules https://github.com/steinbergmedia/vst3sdk "$RUNNER_TEMP/vst3sdk"
+          test "$(git -C "$RUNNER_TEMP/vst3sdk" rev-parse HEAD)" = 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+          cd Libraries/melo
+          cargo build --locked --release -p melo-synth-bridge --lib
+          cmake -S hosts/vst3 -B "$RUNNER_TEMP/melosynth" -G Ninja -DCMAKE_BUILD_TYPE=Release -DMELO_SYNTH_BUILD_PLUGIN=ON -DMELO_SYNTH_VST3_SDK_DIR="$RUNNER_TEMP/vst3sdk"
+          cmake --build "$RUNNER_TEMP/melosynth" --target MeloPrestoSynth validator --parallel 3
+          plugin="$RUNNER_TEMP/melosynth/VST3/Release/MeloPresto Synth.vst3"
+          validator="$RUNNER_TEMP/melosynth/bin/Release/validator"
+          test -d "$plugin"
+          test -x "$validator"
+          "$validator" "$plugin"
