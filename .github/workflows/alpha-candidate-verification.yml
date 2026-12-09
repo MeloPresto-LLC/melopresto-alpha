@@ -71,8 +71,8 @@ jobs:
           brew list xcodegen >/dev/null || brew install xcodegen
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
           ./build_ios.sh simulator
-          xcodebuild -project ../MeloPrestoJammer.xcodeproj -scheme MeloPrestoJammer -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
-          find DerivedData/Build/Products -type d -name "*.xctest" | grep -q .
+          xcodebuild -project MeloPrestoJammer.xcodeproj -scheme MeloPrestoJammer -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
+          test -n "$(find DerivedData/Build/Products -type d -name '*.xctest' -print -quit)"
           ./build_ios.sh device
   converter:
     runs-on: ubuntu-latest
