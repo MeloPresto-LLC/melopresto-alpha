@@ -1,0 +1,85 @@
+name: Jammer cloud verification
+on:
+  push:
+    branches: [jammer-cloud-rehearsal-2026-12-09]
+permissions:
+  contents: read
+jobs:
+  jammer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+            sdk_os: linux
+          - platform: ios
+            runner: xcode-27
+            sdk_os: mac
+    name: Jammer / ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 4eb5099961da3f247ce1277272fbcfca41fba444
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - name: Install the Android toolchain
+        shell: bash
+        env:
+          SDK_OS: ${{ matrix.sdk_os }}
+        run: |
+          test "$(git rev-parse HEAD)" = 4eb5099961da3f247ce1277272fbcfca41fba444
+          export ANDROID_HOME="$RUNNER_TEMP/android"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fL --retry 3 "https://dl.google.com/android/repository/commandlinetools-$SDK_OS-14742923_latest.zip" -o "$RUNNER_TEMP/android-tools.zip"
+          unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$ANDROID_HOME/cmdline-tools"
+          manager="$ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager"
+          (set +o pipefail; yes | "$manager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null)
+          "$manager" --sdk_root="$ANDROID_HOME" --install 'platforms;android-36' 'ndk;28.2.13676358' 'build-tools;34.0.0' 'build-tools;36.0.0'
+          cargo install --locked cargo-ndk --version 4.1.2
+          curl -fL --retry 3 https://github.com/atsushieno/aap-core/releases/download/v0.12.2/androidaudioplugin-release.aar -o "$RUNNER_TEMP/aap.aar"
+          echo "0044a47e6c443959bf80a2a439f2578ae2b7d6d96741cb4dbd59c58e773616ca  $RUNNER_TEMP/aap.aar" | shasum -a 256 -c
+          {
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "ANDROID_SDK_ROOT=$ANDROID_HOME"
+            echo "ORG_GRADLE_PROJECT_aapCoreAar=$RUNNER_TEMP/aap.aar"
+          } >> "$GITHUB_ENV"
+      - name: Assemble and checksum the Android APK
+        if: matrix.platform == 'android'
+        working-directory: sdk/examples/melopresto-jammer-kotlin
+        run: |
+          ./gradlew --no-daemon :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          sha256sum "$apk"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/apk-files.txt"
+          grep -Ei 'lib/.*(melo|singer|synth).*so$' "$RUNNER_TEMP/apk-files.txt"
+      - name: Run Android unit tests
+        if: matrix.platform == 'android'
+        working-directory: sdk/examples/melopresto-jammer-kotlin
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+      - name: Build un-signed iOS Simulator target
+        if: matrix.platform == 'ios'
+        working-directory: sdk/examples/melopresto-jammer-kotlin/iosApp
+        run: |
+          xcodebuild -version
+          brew list xcodegen >/dev/null || brew install xcodegen
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          ./build_ios.sh simulator
+          find DerivedData/Build/Products/Debug-iphonesimulator -name '*.appex' -print
+      - name: Build un-signed iPhone target
+        if: matrix.platform == 'ios'
+        working-directory: sdk/examples/melopresto-jammer-kotlin/iosApp
+        run: |
+          ./build_ios.sh device
+          find DerivedData/Build/Products/Debug-iphoneos -name '*.appex' -print
