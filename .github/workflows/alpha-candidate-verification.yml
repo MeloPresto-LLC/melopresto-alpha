@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  CANDIDATE: 831b369a79373f69fa003a7f65c3a2a73f53152f
+  CANDIDATE: 1e9664070bf6441c0a4ea642b93e96cd1cbcfe4e
 jobs:
   jammer:
     strategy:
