@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 831b369a79373f69fa003a7f65c3a2a73f53152f
+          ref: 1e9664070bf6441c0a4ea642b93e96cd1cbcfe4e
           persist-credentials: false
       - uses: actions/setup-java@v5
         with:
@@ -71,13 +71,15 @@ jobs:
           brew list xcodegen >/dev/null || brew install xcodegen
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
           ./build_ios.sh simulator
+          xcodebuild -project ../MeloPrestoJammer.xcodeproj -scheme MeloPrestoJammer -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
+          find DerivedData/Build/Products -type d -name "*.xctest" | grep -q .
           ./build_ios.sh device
   converter:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 831b369a79373f69fa003a7f65c3a2a73f53152f
+          ref: 1e9664070bf6441c0a4ea642b93e96cd1cbcfe4e
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -99,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 831b369a79373f69fa003a7f65c3a2a73f53152f
+          ref: 1e9664070bf6441c0a4ea642b93e96cd1cbcfe4e
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
         with:
