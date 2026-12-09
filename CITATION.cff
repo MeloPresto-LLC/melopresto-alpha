@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use MeloPresto Alpha in research, cite this repository and record the exact source revision used."
+type: software
+title: "MeloPresto Alpha"
+authors:
+  - name: "MeloPresto LLC"
+repository-code: "https://github.com/MeloPresto-LLC/melopresto-alpha"
+url: "https://www.melopresto.com/"

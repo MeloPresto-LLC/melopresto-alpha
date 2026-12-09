@@ -1,6 +1,8 @@
 # Convert a score to MeloPresto
 
-Run these commands from the Alpha source root. Use Python 3.13 and a Rust toolchain that can build the locked workspace.
+## Convert a MusicXML exercise
+
+Run these commands from the Alpha source root. Use Python 3.13 and a current stable Rust toolchain. Rust 1.85 does not support the integer midpoint used by the workspace; use at least Rust 1.87 for that API. The hosted build used stable Rust, not a minimum-version matrix.
 
 ```sh
 python3.13 -m venv .venv
@@ -12,6 +14,19 @@ python -m tools.musicxml_to_melo.cli stock tools/tests/fixtures/stock_musicxml_c
 ```
 
 This first-party example contains a short C-major exercise. The enriched output is Melo-MusicXML version 5. The analysis sidecar is a local working file and can contain names and paths from your machine. Inspect it before sharing. For more material, substitute a score you have permission to use; the converter does not check publication rights.
+
+## Validate the generated file
+
+Install `xmllint` (Debian: the `libxml2-utils` package) and install the [Schematron checker’s Python dependency](../notation/musicxml/README.md) in the activated environment. The conversion itself does not need SaxonC.
+
+```sh
+python -m pip install saxonche==13.0.0
+export XML_CATALOG_FILES="$PWD/notation/musicxml/schema/catalog.xml"
+xmllint --noout --schema notation/musicxml/schema/musicxml.xsd out/demo.melo.musicxml
+python notation/musicxml/tests/schematron.py notation/musicxml/tests/validations/melo.xsl out/demo.melo.musicxml
+```
+
+Both commands should exit successfully. For music files you intend to share in issues or pull requests, follow the [fixture-rights policy](CONVERTER-FIXTURE-RIGHTS.md).
 
 - [Melo-MusicXML](../notation/musicxml/README.md) documents the schema and ordinary MusicXML fallback.
 - [Melo-MEI](../notation/mei/README.md) documents the direct MEI conversion and validators.

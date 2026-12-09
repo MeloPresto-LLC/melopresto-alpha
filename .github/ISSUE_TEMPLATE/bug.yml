@@ -22,7 +22,7 @@ body:
     id: release
     attributes:
       label: Which release or source revision?
-      description: Copy the build name or exact source revision from the release notes.
+      description: Give the build name or the exact Git commit used.
     validations:
       required: true
   - type: input
@@ -36,7 +36,7 @@ body:
     id: steps
     attributes:
       label: What did you do?
-      description: Give the shortest sequence that reproduces the problem.
+      description: Give the shortest sequence that reproduces the problem. Any shared score, edition, recording, or analysis must be documented public domain or CC0-1.0. Include its source and rights.
     validations:
       required: true
   - type: textarea

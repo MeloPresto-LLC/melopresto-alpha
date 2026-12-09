@@ -8,4 +8,4 @@ Describe the test command and result, or the exact manual test and platform. If 
 
 ## Release impact
 
-Mention changes to build or install steps, dependencies, attribution, or included assets. Do not include secrets, private test data, or vulnerability details in a public pull request.
+Mention changes to build or install steps, dependencies, attribution, or included assets. For any shared music fixture, document the public-domain or CC0-1.0 source and rights for each score, edition, recording, or analysis. Do not include secrets, private test data, or vulnerability details in a public pull request.

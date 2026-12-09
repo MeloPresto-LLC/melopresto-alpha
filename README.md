@@ -1,26 +1,30 @@
 # MeloPresto Alpha
 
-MeloPresto is a music system for learning, playing and writing music. This repository is the starting point for testing the Alpha and reporting problems.
+MeloPresto is a free and open-source music system for learning, playing, and writing music. This repository is the starting point for the developer Alpha. It provides source builds; there are no prebuilt Alpha downloads described here.
 
-## Get a build
+## Start here
 
-This repository currently provides source builds. Start with [Build and test](docs/BUILD.md). If a package is listed later in [GitHub Releases](https://github.com/MeloPresto-LLC/melopresto-alpha/releases), use only the file named for your platform and check it against the release notes.
-
-| Component | What has been verified |
+| I want to… | Start with |
 | --- | --- |
-| MeloPresto Jammer for Android | The local debug build passed 309 tests and played both included synths in an Android emulator. The tested package has an Android debug signature, not a distribution signature. No physical phone install was verified. |
-| MeloPresto Jammer for iPhone | Local unsigned iPhone and simulator builds succeeded, both including MeloSinger and MeloPresto Synth. These are not installable downloads for testers. The current volume-button SHIFT uses an interface Apple does not document for app distribution. |
-| MeloSinger and MeloPresto Synth for Mac | Both local Apple silicon plug-ins passed the Virtual Studio Technology 3 (VST3) format validator. These are local test builds. No signed distribution installer or publicly downloadable package has been verified. |
-| MeloPresto Score for Mac | The connection to the shared MeloPresto code passed its local check. A full build from publicly available source and a clean Mac install have not been verified. |
+| Build MeloPresto Jammer | [Android](docs/BUILD.md#android-jammer) or [iPhone and iOS Simulator](docs/BUILD.md#iphone-jammer) |
+| Build MeloSinger or MeloPresto Synth | [Apple silicon VST3 plug-ins](docs/BUILD.md#desktop-instruments-on-mac); both instruments are also included in Jammer |
+| Build MeloPresto Score | [Separate public Score repository](https://github.com/MeloPresto-LLC/melopresto-score) and [tested macOS candidate](docs/BUILD.md#melopresto-score) |
+| Convert a score or use the notation formats | [Convert and validate a small MusicXML exercise](docs/CONVERT.md#convert-a-musicxml-exercise), then see the [three exchange forms](notation/examples/README.md) |
 
-See [Install and try](docs/INSTALL.md) for package and source-build paths, and [Build and test](docs/BUILD.md) for the developer commands. For normal Alpha use, follow the install steps in the release notes when a build appears. Do not change device-wide security settings to install an Alpha package.
+See [Install and try](docs/INSTALL.md) for smoke tests and the [MeloPresto Alpha wiki](https://github.com/MeloPresto-LLC/melopresto-alpha/wiki) for more context. No signed iPhone download or Mac installer has been verified.
 
-## Work with scores and notation
+## Where things live
 
-Start with the [TiMS-to-MeloPresto conversion guide](docs/CONVERT.md). The [notation example](notation/examples/README.md) lets you compare enriched Melo-MusicXML, ordinary MusicXML, and Melo-MEI without downloading a corpus.
+- [Libraries/melo](Libraries/melo/): shared Rust Kernel, API and native hosts.
+- [sdk/examples/melopresto-jammer-kotlin](sdk/examples/melopresto-jammer-kotlin/): Jammer app and iOS project.
+- [sdk/audio](sdk/audio/) and [Sounds](Sounds/): plug-in hosts, MeloSinger, and synth assets.
+- [notation](notation/), [Specs](Specs/) and [tools](tools/): exchange formats, schemas, samples, and converters.
 
-## Report a bug
+## Build evidence
 
-Search [Issues](https://github.com/MeloPresto-LLC/melopresto-alpha/issues) before creating a report. If the tracker is not available yet, use the published [MeloPresto feedback contact](https://www.melopresto.com/corrections/) for ordinary feedback. Include the component, build, device and operating system, steps to reproduce, expected result, and actual result. Remove personal information and credentials from screenshots or logs.
+- [Alpha hosted run](https://github.com/MeloPresto-LLC/melopresto-alpha/actions/runs/48241784817), source `1e9664070bf6441c0a4ea642b93e96cd1cbcfe4e`: Android debug build and unit-test job, converter example, MeloPresto Synth VST3 validator (47/47), and iOS Simulator app, Simulator UI-test bundle and unsigned device builds. The Simulator UI tests were compiled, not run. No physical phone installation or current Android synth measurement was verified by this run.
+- [Score hosted run](https://github.com/MeloPresto-LLC/melopresto-score/actions/runs/48225264999), Score source `64f25618dc0261408ee869fb89fff3ccadc79047` and public Alpha dependency `4eb5099961da3f247ce1277272fbcfca41fba444`: macOS build, PDF export, Melo-MEI import and a four-note MIDI import check. This is candidate evidence, not verification of Score’s default branch or a packaged installer.
 
-For contributions, see [CONTRIBUTING](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). For vulnerabilities or potentially sensitive reports, read [SECURITY](SECURITY.md) before posting anything.
+## Participate
+
+[Support](SUPPORT.md) explains where to ask questions or report problems. Read [Contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md), and the [security reporting policy](SECURITY.md). See [software licenses](LICENSE), [third-party notices](RUST_THIRD_PARTY_NOTICES.md), and [converter fixture rights](docs/CONVERTER-FIXTURE-RIGHTS.md) before redistributing material.
