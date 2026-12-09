@@ -2,7 +2,7 @@
 
 ## Convert a MusicXML exercise
 
-Run these commands from the Alpha source root. Use Python 3.13 and a current stable Rust toolchain. Rust 1.85 does not support the integer midpoint used by the workspace; use at least Rust 1.87 for that API. The hosted build used stable Rust, not a minimum-version matrix.
+Run these commands from the Alpha source root. Use Python 3.13 and Rust 1.87 or newer. The workspace uses the integer midpoint API introduced in Rust 1.87.
 
 ```sh
 python3.13 -m venv .venv
