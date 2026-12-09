@@ -4,7 +4,7 @@ Run commands from the Alpha source root unless directed otherwise. Use the exact
 
 ## Android Jammer
 
-The Android app needs Android 10 or later (API level 29). For a developer build, use the checked-in Gradle 8.10.2 wrapper, Android software development kit (SDK) platform 36, Android native development kit (NDK) 28.2.13676358, Java 17 or a compatible Java runtime, Rust with the `aarch64-linux-android` and `armv7-linux-androideabi` targets, and cargo-ndk. The local verification used Java 21, Rust 1.96.0 and cargo-ndk 4.1.2. Install dependencies before attempting an offline build.
+The Android app needs Android 10 or later (API level 29). For a developer build, use the checked-in Gradle 8.10.2 wrapper, Android software development kit (SDK) platform 36, Android native development kit (NDK) 28.2.13676358, Java 17 or a compatible Java runtime, Rust with the `aarch64-linux-android` and `armv7-linux-androideabi` targets, and cargo-ndk. The local verification used Java 21, Rust 1.96.0 and cargo-ndk 4.1.2. From the Alpha source root, prefetch the locked Rust dependencies with `cargo fetch --locked --manifest-path Libraries/melo/Cargo.toml`. The Gradle tasks inspect those dependencies offline. Install the Python package `jsonschema` to check the bundled synth’s receiver profile.
 
 Set `JAVA_HOME` to your JDK directory and `ANDROID_HOME` to your installed Android SDK directory before running Gradle.
 
