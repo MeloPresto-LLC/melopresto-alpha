@@ -1,0 +1,24 @@
+name: MeloPresto Synth cloud verification
+on:
+  push:
+    branches: [melosynth-cloud-rehearsal-2026-12-09]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 4eb5099961da3f247ce1277272fbcfca41fba444
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - name: Build and run the public VST3 test harness
+        env:
+          MELO_SYNTH_JOBS: '3'
+        run: |
+          test "$(git rev-parse HEAD)" = 4eb5099961da3f247ce1277272fbcfca41fba444
+          bash tools/test_melo_synth_vst3.sh
