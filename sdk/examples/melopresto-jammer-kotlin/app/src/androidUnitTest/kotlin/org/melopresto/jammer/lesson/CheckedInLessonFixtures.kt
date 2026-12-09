@@ -10,7 +10,7 @@ internal fun checkedInLessonFixtures(): File {
         candidate.resolve("Libraries/melo/Cargo.toml").isFile ||
             candidate.resolve(".git").exists()
     } ?: error("Could not find the checkout containing the Android tests: $workingDirectory")
-    val fixtures = alphaRoot.resolve("Libraries/melo/crates/melo-api/tests/fixtures/song-v2")
+    val fixtures = alphaRoot.resolve("sdk/examples/melopresto-jammer-kotlin/fixtures/lesson-tests")
     check(fixtures.isDirectory) { "Checked-in lesson fixtures missing at $fixtures" }
     return fixtures
 }

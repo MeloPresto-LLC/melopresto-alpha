@@ -25,6 +25,11 @@ for required_tool in cargo xcodegen xcodebuild; do
   command -v "$required_tool" >/dev/null || { echo "Missing $required_tool" >&2; exit 1; }
 done
 
+repo_dir="$(cd "$app_dir/../../../.." && pwd)"
+# Both plugins use a separate Cargo lockfile from the shared Kotlin inputs.
+cargo fetch --locked --manifest-path "$repo_dir/Libraries/melo/Cargo.toml"
+cargo fetch --locked --manifest-path "$repo_dir/sdk/apps/melopresto-synth-aap/plugin/ios/Cargo.toml"
+
 cd "$project_dir"
 ./gradlew :app:writeMeloSoundLibraryAsset :app:writeMeloReceiverProfilesAsset :app:copyAapNotices :app:copyMeloSingerNotices
 cd "$app_dir"
