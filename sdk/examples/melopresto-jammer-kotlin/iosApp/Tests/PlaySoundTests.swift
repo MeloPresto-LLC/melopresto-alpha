@@ -40,12 +40,16 @@ final class PlaySoundTests: XCTestCase {
     }
 
     func testSimulatedVolumeTapsDeliverNativePhasesWithoutChangingVolume() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("The XCTest volume keys require an iPhone device.")
+        #else
         let (app, probe) = try launchVolumeButtonCheck(mode: "taps")
         try verifyVolumeCheckpoint("Before simulated taps", in: app, probe: probe, up: "0/0", down: "0/0")
         XCUIDevice.shared.press(.volumeUp)
         try verifyVolumeCheckpoint("After simulated Volume Up tap", in: app, probe: probe, up: "1/1", down: "0/0")
         XCUIDevice.shared.press(.volumeDown)
         try verifyVolumeCheckpoint("After simulated Volume Down tap", in: app, probe: probe, up: "1/1", down: "1/1")
+        #endif
     }
 
     func testSharedShiftTransitionsShowOneUpperLeftLabelThenHideIt() throws {
@@ -82,6 +86,9 @@ final class PlaySoundTests: XCTestCase {
     }
 
     func testVolumeReleaseAfterReturningHome() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("The XCTest volume keys require an iPhone device.")
+        #else
         try XCTSkipUnless(ProcessInfo.processInfo.environment["MELO_QA_VOLUME_KEYS"] == "taps",
                           "Requires the private iPhone and the standard portrait field.")
         continueAfterFailure = false
@@ -101,6 +108,7 @@ final class PlaySoundTests: XCTestCase {
         XCTAssertNotNil(try buttonCoordinate("Play", in: app, capture: "Returned Home during hold"))
         XCUIDevice.shared.press(.volumeDown)
         try verifyVolumeCheckpoint("Release on Home", in: app, probe: probe, up: "0/0", down: "2/1", expectedShift: false)
+        #endif
     }
 
     func testPhysicalVolumeButtonsHoldAndOverlapOnIPhone() throws {

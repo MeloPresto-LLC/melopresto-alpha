@@ -9,7 +9,7 @@ The catalog is a JSON (JavaScript Object Notation) array of the existing [receiv
 
 ## Setup and publication
 
-Use the project's Python virtual environment with the dependencies installed by `tools/bootstrap_python_tools.sh` in the outer MeloPresto workspace. Run the following commands from this repository's root with that environment activated:
+Use a Python virtual environment with `jsonschema` and `referencing` installed. Run the following commands from this repository's root with that environment activated:
 
 ```sh
 python tools/bootstrap_opa.py --install
@@ -20,7 +20,7 @@ The first command explicitly downloads OPA. The release version, official downlo
 
 The second command runs the measured-build checks, validates every profile and publishes the array atomically. A failure preserves any previous output. Omitting `--output` validates without publishing. Validation never downloads an engine or resolves a schema over the network; a missing or untrusted engine, an undefined decision, malformed output or a timeout prevents publication.
 
-`tools/check_split_readiness.sh` runs the catalog tests and publication command. The GitHub Actions checks install the pinned engine explicitly, then retain the verified array as the `receiver-catalog` artifact only after the full gate succeeds. The array has the same structure and ordering as the application's bundled receiver profiles. This change does not add online discovery, an app updater or automatic application of downloaded settings.
+When running catalog verification in CI, install the pinned engine explicitly and retain the array only after the full gate succeeds. The array has the same structure and ordering as the application's bundled receiver profiles. This change does not add online discovery, an app updater or automatic application of downloaded settings.
 
 ## Authoring and evidence
 
@@ -54,8 +54,8 @@ The existing Rust profile validator remains responsible for runtime invariants. 
 ## Tests
 
 ```sh
-python -m pytest tools/tests/test_receiver_catalog.py -q
+python tools/receiver_catalog.py
 python sdk/conformance/realtime-export/probe/probe_to_facts.py --check
 ```
 
-The tests evaluate the real Rego policy against the current catalog and deliberate invalid variants. Process-boundary fault injection separately exercises engine failure handling. Successful publication must reproduce the application profile array; unsuccessful publication must preserve the previous bundle.
+The catalog check evaluates the Rego policy against the current profiles. The probe check additionally requires recorded measurements to match the source and build. A missing engine or stale measurement is a failed verification, not a passing check.
