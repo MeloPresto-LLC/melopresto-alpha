@@ -208,16 +208,7 @@ class LessonCoreTest {
     private fun loadSong(name: String): LessonSong =
         songDir().resolve(name).let { LessonSongParser.parse(it.readText(), it.name) }
 
-    private fun songDir(): File {
-        val userDir = checkNotNull(System.getProperty("user.dir")) { "user.dir missing" }
-        var current = File(userDir).absoluteFile
-        repeat(8) {
-            val songs = current.resolve("../../Songs").canonicalFile
-            if (songs.isDirectory) return songs
-            current = checkNotNull(current.parentFile) { "Songs directory not found from $userDir" }
-        }
-        error("Songs directory not found from $userDir")
-    }
+    private fun songDir(): File = checkedInLessonFixtures()
 
     private fun assertFailsMessage(fragment: String, block: () -> Unit) {
         val error = kotlin.runCatching(block).exceptionOrNull()

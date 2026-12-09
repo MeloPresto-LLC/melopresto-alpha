@@ -95,16 +95,7 @@ class LessonRealRustMappingTest {
             HosmFixture("tier-1440x720", 1440, 720, 5.45),
         )
 
-    private fun songDir(): File {
-        val userDir = checkNotNull(System.getProperty("user.dir")) { "user.dir missing" }
-        var current = File(userDir).absoluteFile
-        repeat(8) {
-            val songs = current.resolve("../../Songs").canonicalFile
-            if (songs.isDirectory) return songs
-            current = checkNotNull(current.parentFile) { "Songs directory not found from $userDir" }
-        }
-        error("Songs directory not found from $userDir")
-    }
+    private fun songDir(): File = checkedInLessonFixtures()
 }
 
 private data class HosmFixture(

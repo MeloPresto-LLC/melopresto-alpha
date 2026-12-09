@@ -4,7 +4,9 @@ Run commands from the Alpha source root unless directed otherwise. Use the exact
 
 ## Android Jammer
 
-The Android app needs Android 10 or later (API level 29). For a developer build, use the checked-in Gradle 8.10.2 wrapper, Android software development kit (SDK) platform 36, Android native development kit (NDK) 28.2.13676358, Java 17 or a compatible Java runtime, Rust with the `aarch64-linux-android` and `armv7-linux-androideabi` targets, and cargo-ndk. The local verification used Java 21, Rust 1.96.0 and cargo-ndk 4.1.2. Install dependencies before attempting an offline build.
+The Android app needs Android 10 or later (API level 29). For a developer build, use the checked-in Gradle 8.10.2 wrapper, Android software development kit (SDK) platform 36, Android native development kit (NDK) 28.2.13676358, Java 17 or a compatible Java runtime, Rust with the `aarch64-linux-android` and `armv7-linux-androideabi` targets, and cargo-ndk. The local verification used Java 21, Rust 1.96.0 and cargo-ndk 4.1.2. From the Alpha source root, prefetch the locked Rust dependencies with `cargo fetch --locked --manifest-path Libraries/melo/Cargo.toml`. The Gradle tasks inspect those dependencies offline. Install the Python package `jsonschema` to check the bundled synth’s receiver profile.
+
+Set `JAVA_HOME` to your JDK directory and `ANDROID_HOME` to your installed Android SDK directory before running Gradle.
 
 Jammer needs the Audio Plugins For Android (AAP) host library separately. Download `androidaudioplugin-release.aar` from [aap-core 0.12.2](https://github.com/atsushieno/aap-core/releases). Its SHA-256 checksum is `0044a47e6c443959bf80a2a439f2578ae2b7d6d96741cb4dbd59c58e773616ca`. Set `AAP_CORE_AAR` to the full path of that verified file. A fresh checkout still needs its normal Gradle and Cargo dependency downloads.
 
@@ -41,4 +43,4 @@ Both local plug-ins passed 47 validator checks each. MeloSinger passed 12 additi
 
 ## MeloPresto Score
 
-MeloPresto Score is a fork of MuseScore Studio. Upstream MuseScore build steps by themselves do not build MeloPresto Score. Follow the macOS build guide in the Score repository at the revision named in the release notes. It needs the exact corresponding Alpha Core revision. The full prior Mac build used a local Core copy and did not include the final Narrow Clef changes. Do not substitute an unrelated Core revision or a private credential.
+MeloPresto Score is a fork of MuseScore Studio. Upstream MuseScore build steps by themselves do not build MeloPresto Score. The [MeloPresto Score repository](https://github.com/MeloPresto-LLC/melopresto-score) is public. The [macOS build guide for the Alpha candidate](https://github.com/MeloPresto-LLC/melopresto-score/blob/64f25618dc0261408ee869fb89fff3ccadc79047/MACOS-BUILD.md) identifies the build prerequisites. Use Score revision `64f25618dc0261408ee869fb89fff3ccadc79047` with its [pinned public Alpha Core revision](https://github.com/MeloPresto-LLC/melopresto-alpha/tree/4eb5099961da3f247ce1277272fbcfca41fba444) for this rehearsal. The candidate is not a published installer. Do not substitute an unrelated Core revision or a private credential.

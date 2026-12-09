@@ -8,7 +8,7 @@ if(NOT EXISTS "${MELO_CLAP_SDK}/include/clap/clap.h")
   message(FATAL_ERROR "MELO_CLAP_SDK must point to the pinned CLAP headers")
 endif()
 # ODDSound's MTS-ESP master source (https://github.com/ODDSound/MTS-ESP, commit
-# f214739), fetched by tools/build_shujaa_audio.sh: the host can be the master
+# f214739), provided by a separate upstream checkout: the host can be the master
 # of ODDSound's shared tuning table.
 if(NOT EXISTS "${MELO_MTS_ESP_SDK}/Master/libMTSMaster.cpp")
   message(FATAL_ERROR "MELO_MTS_ESP_SDK must point to the pinned MTS-ESP sources")

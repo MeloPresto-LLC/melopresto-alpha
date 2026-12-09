@@ -6,7 +6,7 @@
  * synthesizers read it. The VST3 host and the CLAP host each include this
  * file once and compile ODDSound's master source (Master/libMTSMaster.cpp of
  * https://github.com/ODDSound/MTS-ESP, commit f214739) beside it; the source
- * is fetched by tools/build_shujaa_audio.sh and is not in this repository.
+ * comes from a separate upstream checkout and is not in this repository.
  *
  * A host never displaces a master that is already registered and never
  * resets ODDSound's library (MTS_Reinitialize is not called). Registering

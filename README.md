@@ -4,7 +4,7 @@ MeloPresto is a music system for learning, playing and writing music. This repos
 
 ## Get a build
 
-Look for the prerelease in [GitHub Releases](https://github.com/MeloPresto-LLC/melopresto-alpha/releases). Choose only a file explicitly listed for your device and operating system. A platform without a release asset does not have an installable package here. Release notes identify the exact source revision, supported systems, file hashes, and known limitations.
+This repository currently provides source builds. Start with [Build and test](docs/BUILD.md). If a package is listed later in [GitHub Releases](https://github.com/MeloPresto-LLC/melopresto-alpha/releases), use only the file named for your platform and check it against the release notes.
 
 | Component | What has been verified |
 | --- | --- |
