@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! A sound-producing component outside the Kernel places its own partials
 //! while it renders audio, and real-time audio code must not ask for new
-//! memory. This test counts allocations on the calling thread, the same way
-//! the spectral experiment's own test does.
+//! memory. This test counts allocations on the calling thread.
 use melo_api::{
     DtSnapshotDto, DtTuningDto, NotePartialsStorage, PartialShapingDto, TemperamentData,
 };

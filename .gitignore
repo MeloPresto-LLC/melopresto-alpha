@@ -1,0 +1,12 @@
+# Local build and test output
+.gradle/
+.venv/
+__pycache__/
+*.py[cod]
+/local.properties
+/sdk/examples/melopresto-jammer-kotlin/local.properties
+/sdk/examples/melopresto-jammer-kotlin/build/
+/sdk/examples/melopresto-jammer-kotlin/*/build/
+/sdk/examples/melopresto-jammer-kotlin/iosApp/DerivedData/
+/Libraries/melo/target/
+/out/

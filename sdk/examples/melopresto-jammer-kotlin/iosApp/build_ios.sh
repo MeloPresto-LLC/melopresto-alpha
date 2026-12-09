@@ -12,7 +12,8 @@ case "$sdk_kind" in
   *) echo "Usage: $0 [simulator|device]" >&2; exit 2 ;;
 esac
 
-export JAVA_HOME="${JAVA_HOME:-/Applications/Dev/Android Studio.app/Contents/jbr/Contents/Home}"
+: "${JAVA_HOME:?Set JAVA_HOME to the root of your JDK first}"
+export JAVA_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 if [[ ! -d "$ANDROID_HOME" ]]; then
