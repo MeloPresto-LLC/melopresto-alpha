@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  CANDIDATE: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+  CANDIDATE: 831b369a79373f69fa003a7f65c3a2a73f53152f
 jobs:
   jammer:
     strategy:
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+          ref: 831b369a79373f69fa003a7f65c3a2a73f53152f
           persist-credentials: false
       - uses: actions/setup-java@v5
         with:
@@ -77,7 +77,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+          ref: 831b369a79373f69fa003a7f65c3a2a73f53152f
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -99,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8cd7215c058c4ee5441629a0c5031ae07a0d0cb5
+          ref: 831b369a79373f69fa003a7f65c3a2a73f53152f
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
         with:
