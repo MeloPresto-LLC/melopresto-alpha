@@ -1,6 +1,6 @@
 # Build and test the MeloPresto Alpha
 
-Run commands from the Alpha source root unless directed otherwise. Use the exact source revision in the release notes. Previous local test results below describe the tested builds, not every combination of machine, platform, or release revision. See [Install and try](INSTALL.md) for when to build from source and what can be installed.
+Run commands from the Alpha source root unless directed otherwise. Record the exact Git commit you build. The [hosted build evidence](../README.md#build-evidence) and the local observations below apply only to the builds tested. See [Install and try](INSTALL.md) for when to build from source and what can be installed.
 
 ## Android Jammer
 

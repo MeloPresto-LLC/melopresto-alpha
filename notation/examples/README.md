@@ -9,7 +9,7 @@ Source for both input files: MeloPresto's MEI source revision `7c22da4d77085758a
 
 ## Validate the enriched example
 
-From the Alpha source root, with `xmllint` and Python with `saxonche` installed:
+From the Alpha source root, with `xmllint` and [the Schematron checker’s Python dependency](../../docs/CONVERT.md#validate-the-generated-file) installed:
 
 ```sh
 example=notation/examples/fixtures/works/melo-synthetic-003.melo.musicxml
