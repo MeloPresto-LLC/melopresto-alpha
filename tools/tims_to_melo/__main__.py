@@ -8,7 +8,7 @@
     python3 -m tools.tims_to_melo dispose   ...   explain one chord, rule by rule
     python3 -m tools.tims_to_melo parity    ...   check the two agree
 
-Naming a corpus is two of those, in order:
+For a DCML-format corpus, supply your own source files:
 
     python3 -m tools.tims_to_melo evidence \\
         --source-root <corpus> --output <evidence.json> \\
@@ -17,8 +17,10 @@ Naming a corpus is two of those, in order:
     python3 -m tools.tims_to_melo convert \\
         --source-root <corpus> --authority-root <output directory> \\
         --summary-output <conversion-summary.json> \\
-        --tonal-event-evidence <evidence.json> \\
-        --adjudications research/tims_to_melopresto/adjudications.json
+        --tonal-event-evidence <evidence.json>
+
+Adjudications are optional. Supply --adjudications only if you have an
+applicable decisions JSON file. No such file or research corpus is bundled.
 
 `convert` and `dispose` are two views of one pipeline rather than two
 implementations of it: both call `naming_pipeline.name_chord`, which applies

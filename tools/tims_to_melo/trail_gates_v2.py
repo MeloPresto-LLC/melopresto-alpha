@@ -34,7 +34,7 @@ Deterministic runner for the gates of
 Run (repo root, venv active):
     python3 -m tools.tims_to_melo.trail_gates_v2 \
         --source-root /path/to/distant_listening_corpus \
-        --adjudications research/tims_to_melopresto/adjudications.json \
+        --adjudications <local-adjudications.json> \
         --out Temp/trail-probe-v2/gates_results.json
 """
 

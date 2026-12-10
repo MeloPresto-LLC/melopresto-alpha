@@ -23,7 +23,7 @@ Command line, over the committed adjudication records and the corpus:
 
     python3 -m tools.tims_to_melo.surface_check \
         --source-root /path/to/distant_listening_corpus \
-        --adjudications research/tims_to_melopresto/adjudications.json \
+        --adjudications <local-adjudications.json> \
         --detail /path/to/surface-check-detail.json
 """
 

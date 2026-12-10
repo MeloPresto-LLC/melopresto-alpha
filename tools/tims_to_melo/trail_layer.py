@@ -40,7 +40,7 @@ Command line, consistent with the other tools in this directory::
         --fleet-dir <fitted-trail-artifact-directory> \\
         --source-root <read-only-corpus-snapshot> \\
         --authority-root <restricted-canonical-authority> \\
-        --adjudications research/tims_to_melopresto/adjudications.json \\
+        --adjudications <local-adjudications.json> \\
         --summary-output <summary-path>
 
 Every path is explicit and has no default, so restricted local data can never
