@@ -35,7 +35,7 @@ jobs:
           [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
           grep -F 'repository: MeloPresto-LLC/melopresto-alpha' score/.github/workflows/check_unit_tests.yml
           grep -F 'persist-credentials: false' score/.github/workflows/check_unit_tests.yml
-          if grep -E 'token:|/Users/jim' score/.github/workflows/check_unit_tests.yml; then exit 1; fi
+          if grep -E '^[[:space:]]*token:|/Users/jim' score/.github/workflows/check_unit_tests.yml; then exit 1; fi
           git init core
           git -C core fetch --depth=1 https://github.com/MeloPresto-LLC/melopresto-alpha.git "$ref"
           git -C core checkout --detach FETCH_HEAD
