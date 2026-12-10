@@ -1,0 +1,43 @@
+name: 'Check: public source reproducibility'
+on:
+  push:
+    branches: ['alpha-rehearsal/tims-public-20261210']
+permissions:
+  contents: read
+jobs:
+  tims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 673fbd01b8f5e6f92850fd7a70a00366c953d43e
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the pinned chord-name program and run the public conversion
+        run: |
+          test "$(git rev-parse HEAD)" = 673fbd01b8f5e6f92850fd7a70a00366c953d43e
+          cargo build --manifest-path Libraries/melo/Cargo.toml --locked --release -p melo-api --example chord_name
+          python -m unittest discover -s tools/tests -p test_tims_cli_smoke.py
+  score-checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Reproduce Score's pinned checkout without credentials
+        run: |
+          git init score
+          git -C score fetch --depth=1 https://github.com/MeloPresto-LLC/melopresto-score.git 80a6817eca324f9484c890f7f0925e9e03f1e172
+          git -C score checkout --detach FETCH_HEAD
+          ref="$(cat score/.github/alpha-core.sha)"
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          grep -F 'repository: MeloPresto-LLC/melopresto-alpha' score/.github/workflows/check_unit_tests.yml
+          grep -F 'persist-credentials: false' score/.github/workflows/check_unit_tests.yml
+          if grep -E 'token:|/Users/jim' score/.github/workflows/check_unit_tests.yml; then exit 1; fi
+          git init core
+          git -C core fetch --depth=1 https://github.com/MeloPresto-LLC/melopresto-alpha.git "$ref"
+          git -C core checkout --detach FETCH_HEAD
+          test "$(git -C core rev-parse HEAD)" = "$ref"
+          test -f core/Libraries/melo/crates/melo-musescore-bridge/Cargo.toml
