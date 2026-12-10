@@ -1,0 +1,271 @@
+name: Stage checked Alpha downloads
+on:
+  push:
+    branches: [alpha-rehearsal/downloads-rebuild-2026-12-10]
+permissions:
+  contents: read
+env:
+  CANDIDATE: a38c380ed80956f2987619fc38b93e669a208a62
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: a38c380ed80956f2987619fc38b93e669a208a62
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - name: Install and prefetch the pinned dependencies
+        env:
+          SDK_OS: linux
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          export ANDROID_HOME="$RUNNER_TEMP/android" ANDROID_SDK_ROOT="$RUNNER_TEMP/android"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fL --retry 3 "https://dl.google.com/android/repository/commandlinetools-$SDK_OS-14742923_latest.zip" -o "$RUNNER_TEMP/android-tools.zip"
+          unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$ANDROID_HOME/cmdline-tools"
+          manager="$ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager"
+          (set +o pipefail; yes | "$manager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null)
+          "$manager" --sdk_root="$ANDROID_HOME" --install 'platforms;android-36' 'ndk;28.2.13676358' 'build-tools;34.0.0' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-30;google_apis;x86_64'
+          cargo install --locked cargo-ndk --version 4.1.2
+          cargo fetch --locked --manifest-path Libraries/melo/Cargo.toml
+          python -m pip install jsonschema
+          curl -fL --retry 3 https://github.com/atsushieno/aap-core/releases/download/v0.12.2/androidaudioplugin-release.aar -o "$RUNNER_TEMP/aap.aar"
+          echo "0044a47e6c443959bf80a2a439f2578ae2b7d6d96741cb4dbd59c58e773616ca  $RUNNER_TEMP/aap.aar" | shasum -a 256 -c
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\nORG_GRADLE_PROJECT_aapCoreAar=%s\n' "$ANDROID_HOME" "$ANDROID_SDK_ROOT" "$RUNNER_TEMP/aap.aar" >> "$GITHUB_ENV"
+      - name: Build and unit-test the exact debug APK
+        working-directory: sdk/examples/melopresto-jammer-kotlin
+        shell: bash
+        run: |
+          ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest | tee "$RUNNER_TEMP/android-test.log"
+          python - <<'EOF'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          reports=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert reports, 'No unit-test reports'
+          counts={k:sum(int(ET.parse(path).getroot().get(k,'0')) for path in reports) for k in ['tests','failures','errors','skipped']}
+          assert counts['tests'] == 309 and not any(counts[k] for k in ['failures','errors','skipped']),counts
+          print('ANDROID UNIT TESTS:',counts)
+          EOF
+          mkdir -p "$RUNNER_TEMP/packages"
+          apk="$RUNNER_TEMP/packages/MeloPresto-Jammer-alpha-android-debug.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/apk-signature.log"
+          sha256sum "$apk"
+      - name: Install and launch that APK in a fresh Android emulator
+        shell: bash
+        run: |
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          manager="$ANDROID_HOME/cmdline-tools/cmdline-tools/bin/avdmanager"
+          echo no | "$manager" create avd --force -n release_smoke -k 'system-images;android-30;google_apis;x86_64'
+          emulator @release_smoke -port 5554 -wipe-data -no-snapshot -no-window -no-boot-anim -no-audio -gpu swiftshader_indirect >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -45 "$RUNNER_TEMP/emulator.log"' EXIT
+          export ANDROID_SERIAL=emulator-5554
+          timeout 300 adb wait-for-device
+          for i in {1..120}; do
+            test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 && break
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell getprop ro.product.cpu.abilist
+          adb shell pm list packages | grep -q '^package:com.melopresto.jammer' && exit 1
+          apk="$RUNNER_TEMP/packages/MeloPresto-Jammer-alpha-android-debug.apk"
+          sha256sum "$apk"
+          adb install "$apk"
+          adb shell input keyevent 82
+          pkg=com.melopresto.jammer
+          component="$(adb shell cmd package resolve-activity --brief "$pkg" | tail -1 | tr -d '\r')"
+          test "${component#"$pkg/"}" != "$component"
+          adb shell am start -W -n "$component" | tee "$RUNNER_TEMP/android-launch.log"
+          grep -q 'Status: ok' "$RUNNER_TEMP/android-launch.log"
+          sleep 8
+          test -n "$(adb shell pidof "$pkg" | tr -d '\r')"
+          adb shell dumpsys activity activities > "$RUNNER_TEMP/android-activity.log"
+          grep -E 'mResumedActivity|topResumedActivity' "$RUNNER_TEMP/android-activity.log" | grep -F "$pkg"
+          echo 'VERIFIED: clean Android emulator install and foreground launch of exact packaged APK'
+      - name: Include verified source and licensed dependency notices
+        run: |
+          p="$RUNNER_TEMP/packages"
+          cp LICENSE RUST_THIRD_PARTY_NOTICES.md "$p/"
+          cp -R LICENSES "$p/"
+          cp sdk/audio/melosinger/ATTRIBUTION.md "$p/MeloSinger-ATTRIBUTION.md"
+          mkdir "$p/MeloSinger-licenses"
+          cp -R sdk/audio/melosinger/licenses/. "$p/MeloSinger-licenses/"
+          printf '%s\n' "Exact corresponding source: https://github.com/MeloPresto-LLC/melopresto-alpha/tree/$CANDIDATE" 'Android developer preview with a debug signature; clean-install testing does not establish updates over differently signed builds.' > "$p/SOURCE.txt"
+          cp "$RUNNER_TEMP/apk-signature.log" "$p/"
+      - name: Seal packages for private review
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERTIFICATE'
+          -----BEGIN CERTIFICATE-----
+          MIIERzCCAq+gAwIBAgIUawN4F6Tpb1blHlYCXnKnXwBTe1kwDQYJKoZIhvcNAQEL
+          BQAwMzExMC8GA1UEAwwoTWVsb1ByZXN0byBBbHBoYSBwYWNrYWdlIHJldmlldyBl
+          bnZlbG9wZTAeFw0yNjEyMDkwOTExMDZaFw0yNjEyMTQwOTExMDZaMDMxMTAvBgNV
+          BAMMKE1lbG9QcmVzdG8gQWxwaGEgcGFja2FnZSByZXZpZXcgZW52ZWxvcGUwggGi
+          MA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQC8+AncUJw1ylr7zo+bpl4kuzGJ
+          sQhvwynQ9L9nQKuqz+/Hmo53ExbYkL7AFFvQsBvjGJ5h8eSFmWtpwdBRONiTbh66
+          00mVqsZ0LQtXNyezRoejsCpUOKTmug5mZ7hnWNirmVkizGf6+29V96eCBao7/dvn
+          M/6593MBnIV9cfu+dVe8D51yT1/DYZDQdhpcuVATGKMVlz45o6IRnGgL6Nu13gz+
+          AXMTkoZabuqoZABcHoYldSEH4+nPtAGPhZ5yy587lh1IWH/nrCyZz1wMaYDavJNf
+          zQR+n1XBZehcHczpjc1Z9U3wUUqhjVMJgjJPnQbqLTqaxYSQk0sfz4DDo/AhW3g9
+          +7Wwl61wuUig9hvvqMqnNXYjcdL+7qzbXtMiZqUFaD1IQ7zN+7NZ8UOIxZBMluEg
+          TcKAqzzCd8UG5t/NU39smV43wB991Z6iNxMmCH1/5hPLEzJt4KLVfbtBKMjnk8gT
+          +XOib8fbgwNfxPBDgc9//vtW26MfvQjwHy7PN6ECAwEAAaNTMFEwHQYDVR0OBBYE
+          FFR9WViqULFtsxDdoJX5h9Mt/xUDMB8GA1UdIwQYMBaAFFR9WViqULFtsxDdoJX5
+          h9Mt/xUDMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAIOTaPjS
+          17XP3tAqbcDMlCSC3nmTdkuswv5jS+597x0pm31yAxtdMQ+B+hJTZiu+amzb/LFV
+          8ZUDqRN6b8xBcA/QxoBhxl7EKdxUHDi92eAiBHtEpSA4O3o0w7AeOBwKh2kKPihF
+          aqhzJy3FgFKeOH7Ii5vFlz/QqM7R6EIFXldmwb8kFSPppYYOiPUIEk08w98T634W
+          q6paC7eel9ZlgDW5Grwk/6iEpL/p4/97NUyZi2RHk6+2ofZgsVJkm5bzeSBfxUNU
+          x/xWLj2+FAhSG6dynqFb9b8+rAX0VlVtyZLNpa3lS1THJo0lIAOdjHfFBRbGA1iG
+          9Zj5/YtW8PY7U3e5wrU82Fo0om3FiiaUlDs+WkqqjacyxBXkza7dzfVIcjiG5xro
+          SLnove0LLlyDA5fwfvflojZpQx4AEejhHz53MhC6DP9igkDcoE7cmvV04cZMYL12
+          JxkvBMcmRl+t+9p1uR8PtBzgpXf12uGBPb9U3bA2FYdb3xw/h0TKHfczHw==
+          -----END CERTIFICATE-----
+          CERTIFICATE
+          printf '%s\n' "$CANDIDATE" > "$RUNNER_TEMP/packages/COMMIT.txt"
+          (cd "$RUNNER_TEMP/packages"; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 shasum -a 256 > SHA256SUMS.txt)
+          tar -cf "$RUNNER_TEMP/packages.tar" -C "$RUNNER_TEMP/packages" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/packages.tar" -outform DER -out "$RUNNER_TEMP/sealed-alpha-android.cms" "$RUNNER_TEMP/recipient.pem"
+          test -s "$RUNNER_TEMP/sealed-alpha-android.cms"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-alpha-android
+          path: ${{ runner.temp }}/sealed-alpha-android.cms
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        instrument: [singer, synth]
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: a38c380ed80956f2987619fc38b93e669a208a62
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - name: Verify pinned public source and Steinberg SDK
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(uname -m)" = arm64
+          git clone --depth 1 --branch v3.8.1_build_84 --recurse-submodules --shallow-submodules https://github.com/steinbergmedia/vst3sdk "$RUNNER_TEMP/vst3sdk"
+          test "$(git -C "$RUNNER_TEMP/vst3sdk" rev-parse HEAD)" = 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+      - name: Build and validate MeloSinger
+        if: matrix.instrument == 'singer'
+        working-directory: sdk/audio/melosinger
+        run: ./build.sh "$RUNNER_TEMP/vst3sdk" "$RUNNER_TEMP/melosinger"
+      - name: Build MeloPresto Synth
+        if: matrix.instrument == 'synth'
+        working-directory: Libraries/melo
+        run: |
+          cargo build --locked --release -p melo-synth-bridge --lib
+          cmake -S hosts/vst3 -B "$RUNNER_TEMP/melosynth" -G Ninja -DCMAKE_BUILD_TYPE=Release -DMELO_SYNTH_BUILD_PLUGIN=ON -DMELO_SYNTH_VST3_SDK_DIR="$RUNNER_TEMP/vst3sdk"
+          cmake --build "$RUNNER_TEMP/melosynth" --target MeloPrestoSynth validator --parallel 3
+      - name: Package, freshly extract, and load the exact plug-in
+        env:
+          INSTRUMENT: ${{ matrix.instrument }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/packages" "$RUNNER_TEMP/payload" "$RUNNER_TEMP/clean"
+          if [[ "$INSTRUMENT" == singer ]]; then
+            plugin="$RUNNER_TEMP/melosinger/cmake/VST3/Release/MeloSinger.vst3"
+            validator="$RUNNER_TEMP/melosinger/cmake/bin/Release/validator"
+            archive=MeloSinger-alpha-mac-arm64-vst3.zip
+            cp sdk/audio/melosinger/ATTRIBUTION.md "$RUNNER_TEMP/payload/"
+            cp -R sdk/audio/melosinger/licenses "$RUNNER_TEMP/payload/MeloSinger-licenses"
+          else
+            plugin="$RUNNER_TEMP/melosynth/VST3/Release/MeloPresto Synth.vst3"
+            validator="$RUNNER_TEMP/melosynth/bin/Release/validator"
+            archive=MeloPresto-Synth-alpha-mac-arm64-vst3.zip
+            cp sdk/audio/melosinger/licenses/VST3-SDK-MIT.txt "$RUNNER_TEMP/payload/"
+          fi
+          test -d "$plugin"
+          test -x "$validator"
+          name="$(basename "$plugin")"
+          ditto "$plugin" "$RUNNER_TEMP/payload/$name"
+          codesign --force --sign - "$RUNNER_TEMP/payload/$name"
+          codesign --verify --strict --verbose=2 "$RUNNER_TEMP/payload/$name"
+          cp LICENSE RUST_THIRD_PARTY_NOTICES.md "$RUNNER_TEMP/payload/"
+          cp -R LICENSES "$RUNNER_TEMP/payload/"
+          printf '%s\n' "Exact corresponding source: https://github.com/MeloPresto-LLC/melopresto-alpha/tree/$CANDIDATE" 'Apple silicon VST3 developer preview; not notarized. Validator loading does not certify Gatekeeper or every DAW.' > "$RUNNER_TEMP/payload/SOURCE.txt"
+          zip="$RUNNER_TEMP/packages/$archive"
+          ditto -c -k --norsrc "$RUNNER_TEMP/payload" "$zip"
+          shasum -a 256 "$zip"
+          ditto -x -k "$zip" "$RUNNER_TEMP/clean"
+          extracted="$RUNNER_TEMP/clean/$name"
+          test -d "$extracted"
+          codesign --verify --strict --verbose=2 "$extracted"
+          codesign -dv --verbose=4 "$extracted" 2>&1 | grep "^Signature=adhoc$"
+          executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$extracted/Contents/Info.plist")"
+          test "$(lipo -archs "$extracted/Contents/MacOS/$executable")" = arm64
+          "$validator" "$extracted" | tee "$RUNNER_TEMP/archive-validator.log"
+          grep -E '47 tests passed, 0 tests failed' "$RUNNER_TEMP/archive-validator.log"
+          if [[ "$INSTRUMENT" == singer ]]; then
+            python3 sdk/audio/melosinger/verify_plugin_notes.py "$RUNNER_TEMP/melosinger/cmake/bin/Release/singer_host" "$extracted" "$RUNNER_TEMP/archive-note-check"
+          fi
+          echo 'VERIFIED: the extracted release plug-in passed the format validator'
+      - name: Seal packages for private review
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERTIFICATE'
+          -----BEGIN CERTIFICATE-----
+          MIIERzCCAq+gAwIBAgIUawN4F6Tpb1blHlYCXnKnXwBTe1kwDQYJKoZIhvcNAQEL
+          BQAwMzExMC8GA1UEAwwoTWVsb1ByZXN0byBBbHBoYSBwYWNrYWdlIHJldmlldyBl
+          bnZlbG9wZTAeFw0yNjEyMDkwOTExMDZaFw0yNjEyMTQwOTExMDZaMDMxMTAvBgNV
+          BAMMKE1lbG9QcmVzdG8gQWxwaGEgcGFja2FnZSByZXZpZXcgZW52ZWxvcGUwggGi
+          MA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQC8+AncUJw1ylr7zo+bpl4kuzGJ
+          sQhvwynQ9L9nQKuqz+/Hmo53ExbYkL7AFFvQsBvjGJ5h8eSFmWtpwdBRONiTbh66
+          00mVqsZ0LQtXNyezRoejsCpUOKTmug5mZ7hnWNirmVkizGf6+29V96eCBao7/dvn
+          M/6593MBnIV9cfu+dVe8D51yT1/DYZDQdhpcuVATGKMVlz45o6IRnGgL6Nu13gz+
+          AXMTkoZabuqoZABcHoYldSEH4+nPtAGPhZ5yy587lh1IWH/nrCyZz1wMaYDavJNf
+          zQR+n1XBZehcHczpjc1Z9U3wUUqhjVMJgjJPnQbqLTqaxYSQk0sfz4DDo/AhW3g9
+          +7Wwl61wuUig9hvvqMqnNXYjcdL+7qzbXtMiZqUFaD1IQ7zN+7NZ8UOIxZBMluEg
+          TcKAqzzCd8UG5t/NU39smV43wB991Z6iNxMmCH1/5hPLEzJt4KLVfbtBKMjnk8gT
+          +XOib8fbgwNfxPBDgc9//vtW26MfvQjwHy7PN6ECAwEAAaNTMFEwHQYDVR0OBBYE
+          FFR9WViqULFtsxDdoJX5h9Mt/xUDMB8GA1UdIwQYMBaAFFR9WViqULFtsxDdoJX5
+          h9Mt/xUDMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAIOTaPjS
+          17XP3tAqbcDMlCSC3nmTdkuswv5jS+597x0pm31yAxtdMQ+B+hJTZiu+amzb/LFV
+          8ZUDqRN6b8xBcA/QxoBhxl7EKdxUHDi92eAiBHtEpSA4O3o0w7AeOBwKh2kKPihF
+          aqhzJy3FgFKeOH7Ii5vFlz/QqM7R6EIFXldmwb8kFSPppYYOiPUIEk08w98T634W
+          q6paC7eel9ZlgDW5Grwk/6iEpL/p4/97NUyZi2RHk6+2ofZgsVJkm5bzeSBfxUNU
+          x/xWLj2+FAhSG6dynqFb9b8+rAX0VlVtyZLNpa3lS1THJo0lIAOdjHfFBRbGA1iG
+          9Zj5/YtW8PY7U3e5wrU82Fo0om3FiiaUlDs+WkqqjacyxBXkza7dzfVIcjiG5xro
+          SLnove0LLlyDA5fwfvflojZpQx4AEejhHz53MhC6DP9igkDcoE7cmvV04cZMYL12
+          JxkvBMcmRl+t+9p1uR8PtBzgpXf12uGBPb9U3bA2FYdb3xw/h0TKHfczHw==
+          -----END CERTIFICATE-----
+          CERTIFICATE
+          printf '%s\n' "$CANDIDATE" > "$RUNNER_TEMP/packages/COMMIT.txt"
+          (cd "$RUNNER_TEMP/packages"; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 shasum -a 256 > SHA256SUMS.txt)
+          tar -cf "$RUNNER_TEMP/packages.tar" -C "$RUNNER_TEMP/packages" .
+          "$(brew --prefix openssl@3)/bin/openssl" cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/packages.tar" -outform DER -out "$RUNNER_TEMP/sealed-alpha-${{ matrix.instrument }}.cms" "$RUNNER_TEMP/recipient.pem"
+          test -s "$RUNNER_TEMP/sealed-alpha-${{ matrix.instrument }}.cms"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-alpha-${{ matrix.instrument }}
+          path: ${{ runner.temp }}/sealed-alpha-${{ matrix.instrument }}.cms
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
