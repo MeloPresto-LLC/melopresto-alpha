@@ -1,6 +1,5 @@
 #![allow(non_snake_case)]
-//! Frame-derivation contract (MeloStaff Milestone 2, Phase 2 — the
-//! owner's partial-staves ruling, 2026-08-14, resolving gap J4.001):
+//! Frame-derivation contract for partial staves:
 //! MeloPresto has NO ledger lines. Out-of-frame notes get a partial stave
 //! extending only to a cut just beyond the note; the crescent clef is
 //! sliced horizontally at the cut and closed there; lines up to the cut
