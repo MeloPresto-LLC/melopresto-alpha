@@ -2,7 +2,7 @@
 
 ## Convert a MusicXML exercise
 
-Run these commands from the Alpha source root. Use Python 3.13 and a current stable Rust toolchain. Rust 1.85 does not support the integer midpoint used by the workspace; use at least Rust 1.87 for that API. The hosted build used stable Rust, not a minimum-version matrix.
+Run these commands from the Alpha source root. Use Python 3.13 and Rust 1.87 or newer. The workspace uses the integer midpoint API introduced in Rust 1.87.
 
 ```sh
 python3.13 -m venv .venv
@@ -20,7 +20,7 @@ This first-party example contains a short C-major exercise. The enriched output 
 Install `xmllint` (Debian: the `libxml2-utils` package) and install the [Schematron checker’s Python dependency](../notation/musicxml/README.md) in the activated environment. The conversion itself does not need SaxonC.
 
 ```sh
-python -m pip install saxonche==13.0.0
+python -m pip install -r notation/requirements-validation.txt
 export XML_CATALOG_FILES="$PWD/notation/musicxml/schema/catalog.xml"
 xmllint --noout --schema notation/musicxml/schema/musicxml.xsd out/demo.melo.musicxml
 python notation/musicxml/tests/schematron.py notation/musicxml/tests/validations/melo.xsl out/demo.melo.musicxml
