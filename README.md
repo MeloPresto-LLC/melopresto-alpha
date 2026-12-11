@@ -1,6 +1,6 @@
 # MeloPresto Alpha
 
-MeloPresto is a free and open-source music system for learning, playing, and writing music. This repository is the starting point for the developer Alpha. Build from source below, or check [GitHub Releases](https://github.com/MeloPresto-LLC/melopresto-alpha/releases) for published downloads and checksums.
+MeloPresto is a free and open-source music system for learning, playing, and writing music. This repository is the starting point for the developer Alpha. Start with the [Alpha downloads and checksums](https://github.com/MeloPresto-LLC/melopresto-alpha/releases/tag/alpha-2026-12-11-r2) or build from source below.
 
 ## Start here
 
@@ -11,7 +11,7 @@ MeloPresto is a free and open-source music system for learning, playing, and wri
 | Build MeloPresto Score | [Separate public Score repository](https://github.com/MeloPresto-LLC/melopresto-score) and [tested macOS candidate](docs/BUILD.md#melopresto-score) |
 | Convert a score or use the notation formats | [Convert and validate a small MusicXML exercise](docs/CONVERT.md#convert-a-musicxml-exercise), then see the [three exchange forms](notation/examples/README.md) |
 
-See [Install and try](docs/INSTALL.md) for smoke tests and the [MeloPresto Alpha wiki](https://github.com/MeloPresto-LLC/melopresto-alpha/wiki) for more context. For iPhone, use the source build instructions. The Apple silicon VST3 downloads are plug-in bundles, not a Mac installer.
+See [Install and try](docs/INSTALL.md) for smoke tests and the [MeloPresto Alpha wiki](https://github.com/MeloPresto-LLC/melopresto-alpha/wiki) for more context. For iPhone, use the source build instructions. The Apple silicon synth download is a disk image containing both VST3 plug-ins. Score has separate Apple silicon and Intel disk images.
 
 ## Where things live
 
