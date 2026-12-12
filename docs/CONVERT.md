@@ -32,3 +32,22 @@ Both commands should exit successfully. For music files you intend to share in i
 - [Melo-MEI](../notation/mei/README.md) documents the direct MEI conversion and validators.
 - [Melo-SmuFL](../notation/smufl/README.md) documents the proposed glyphs and implementation.
 - For corpus adapters, run `python -m tools.tims_to_melo --help` and the selected subcommand's `--help`. Input corpora and analyses must be supplied separately. The toolchain does not convey a license to any corpus.
+
+## Test TiMS chord conversion without a corpus
+
+With the Python environment and the Rust chord-name program from the MusicXML
+example above, run this from the repository root:
+
+```sh
+python -m unittest discover -s tools/tests -p test_tims_cli_smoke.py
+```
+
+The test creates a four-chord progression, runs the Rock-format adapter through
+the public command line and checks the four MeloPresto chord names. It uses no
+external score, annotations, or adjudication file. The adapter writes temporary
+files in its target corpus's format; these files are test outputs, not members
+of that corpus.
+
+To work with a real corpus, supply your own copy and any applicable adjudication
+file. The smoke test does not reproduce the corpus research or verify another
+adapter.
